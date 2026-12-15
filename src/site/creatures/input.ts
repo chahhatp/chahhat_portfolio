@@ -16,6 +16,8 @@ export interface CreatureInput {
   cards: readonly Rect[];
   /** Landing spots in page px: flower heads and card top edges. */
   perches: readonly Vec[];
+  /** Bottom edge of the meadow island in page px (petals fall from here), or null. */
+  meadowBottom: number | null;
 }
 
 /** Space between perches along a card's top edge, in px. */
@@ -42,9 +44,10 @@ function cardEdgePerches(cards: readonly Rect[]): Vec[] {
   });
 }
 
+const findMeadow = () => document.querySelector<HTMLElement>(MEADOW_PERCH_SELECTOR);
+
 /** Flower heads, rebuilt from the meadow's own seeded layout (no copied data). */
-function meadowPerches(): Vec[] {
-  const meadow = document.querySelector<HTMLElement>(MEADOW_PERCH_SELECTOR);
+function meadowPerches(meadow: HTMLElement | null): Vec[] {
   if (!meadow) return [];
   const scale = currentArtScale();
   const origin = pageRect(meadow);
@@ -66,6 +69,7 @@ export function createCreatureInput(): CreatureInput & { listen(): () => void } 
     taps: [] as Vec[],
     cards: [] as readonly Rect[],
     perches: [] as readonly Vec[],
+    meadowBottom: null as number | null,
     listen,
   };
 
@@ -74,8 +78,10 @@ export function createCreatureInput(): CreatureInput & { listen(): () => void } 
 
     // Card and meadow positions only change with layout, not with scroll.
     const refresh = () => {
+      const meadow = findMeadow();
       input.cards = [...document.querySelectorAll(AVOID_SELECTOR)].map(pageRect);
-      input.perches = [...meadowPerches(), ...cardEdgePerches(input.cards)];
+      input.perches = [...meadowPerches(meadow), ...cardEdgePerches(input.cards)];
+      input.meadowBottom = meadow ? pageRect(meadow).bottom : null;
     };
     const scheduleRefresh = () => {
       window.clearTimeout(refreshTimer);
