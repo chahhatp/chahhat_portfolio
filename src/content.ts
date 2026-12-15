@@ -417,11 +417,11 @@ export const content = {
   contact: {
     email: "chahhatp86@gmail.com",
     linkedin: "https://linkedin.com/in/chahhat-pandit-a28ab8131",
-    // No GitHub button for now. Add one later, once this site's repo is public.
+    // No GitHub button in the nav or contact card yet (spec §10b); the repo link lives in "How I built this".
     // Phone number intentionally left off the public site.
   },
   resumeUrl: "/resume.pdf",
-  sourceUrl: "[GitHub link to this site's code]",
+  sourceUrl: "https://github.com/chahhatp/chahhat_portfolio",
   // Not in spec §10: section headings and nav copy (spec §2, §2a, §2c).
   sections: {
     about: "About",
@@ -493,7 +493,7 @@ export const content = {
     intro:
       "A small web tool I designed and built. Pick a pattern, a palette and a seed, and the poster draws itself. Every poster has a number, so the same settings always make the same poster.",
     codeLink: "View the code on GitHub",
-    codeUrl: "[GitHub link to src/projects/poster-studio]",
+    codeUrl: "https://github.com/chahhatp/chahhat_portfolio/tree/main/src/projects/poster-studio",
     tool: {
       label: "Poster Studio, a working tool",
       appName: "Poster Studio",
@@ -657,7 +657,7 @@ const shapes = PATTERNS[settings.pattern](
     intro:
       "A plant-care app that knows when each plant is thirsty, so you don't have to remember. I took it from interviews to flows to a glass UI in greens and browns, then built the clickable prototype in React.",
     hint: "The phone works: water a plant, open one, or add your own.",
-    codeUrl: "[GitHub link to src/projects/rootine]",
+    codeUrl: "https://github.com/chahhatp/chahhat_portfolio/tree/main/src/projects/rootine",
     app: {
       label: "Rootine, a working prototype",
       clock: "9:41",
@@ -873,7 +873,7 @@ const shapes = PATTERNS[settings.pattern](
     },
   },
   // For absolute Open Graph image URLs once the site is live (spec §2b).
-  siteUrl: "[live site URL]",
+  siteUrl: "https://chahhatp.github.io/chahhat_portfolio/",
   // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.
   notFound: {
     title: "This butterfly flew away",

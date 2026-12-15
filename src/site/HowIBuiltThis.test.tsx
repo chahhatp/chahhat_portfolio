@@ -17,12 +17,12 @@ describe("HowIBuiltThis", () => {
     expect(copy.points.length).toBeLessThanOrEqual(6);
   });
 
-  it("shows the source placeholder as text, not a broken link", async () => {
+  it("links to the site's source code", async () => {
     render(<HowIBuiltThis />);
     await userEvent.click(screen.getByRole("button", { name: copy.trigger }));
     const dialog = screen.getByRole("dialog", { name: copy.title });
-    expect(within(dialog).queryByRole("link")).toBeNull();
-    expect(within(dialog).getByText(new RegExp(copy.sourceLabel))).toBeInTheDocument();
+    const link = within(dialog).getByRole("link", { name: copy.sourceLabel });
+    expect(link).toHaveAttribute("href", content.sourceUrl);
   });
 
   it("closes again", async () => {
