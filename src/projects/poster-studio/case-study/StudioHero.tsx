@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { content } from "@/content";
 import { GithubLink } from "@/site/caseStudy/GithubLink";
+import { EYEBROW } from "./styles";
 
 const copy = content.posterStudio;
 const labels = content.caseStudy.facts;
@@ -25,9 +26,7 @@ export function StudioHero({ project }: { project: StudioFacts }) {
   return (
     <header className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
       <div>
-        <p className="font-code text-xs font-medium tracking-[0.18em] text-primary uppercase">
-          {copy.eyebrow}
-        </p>
+        <p className={EYEBROW}>{copy.eyebrow}</p>
         <h1 className="mt-4 font-heading text-6xl leading-none font-extrabold tracking-tight md:text-8xl">
           {project.title}
         </h1>

@@ -1,6 +1,5 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { DataSamples } from "@/dev/DataSamples";
 import { FormSamples } from "@/dev/FormSamples";
@@ -12,7 +11,7 @@ import { samples, type ThemeSample } from "@/dev/samples";
  * reacts to the frame width (phone or desktop), not to the browser window.
  */
 export function ThemePanel({ theme }: { theme: ThemeSample }) {
-  const { buttons, badges, card } = samples;
+  const { buttons, badges } = samples;
 
   return (
     <section
@@ -39,14 +38,6 @@ export function ThemePanel({ theme }: { theme: ThemeSample }) {
             <Badge variant="chip">{badges.second}</Badge>
           </div>
         </Sample>
-
-        <Card className="backdrop-blur-[21px]">
-          <CardHeader>
-            <CardTitle className="font-heading text-xl">{card.title}</CardTitle>
-            <CardDescription>{card.description}</CardDescription>
-          </CardHeader>
-          <CardContent className="text-sm">{card.body}</CardContent>
-        </Card>
 
         <FormSamples />
         <DataSamples />

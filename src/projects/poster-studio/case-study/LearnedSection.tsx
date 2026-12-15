@@ -1,6 +1,6 @@
 import { content } from "@/content";
 import { SectionHeading } from "./SectionHeading";
-import { STUDIO_CARD } from "./studioStyles";
+import { STUDIO_CARD } from "./styles";
 
 const copy = content.posterStudio.learned;
 

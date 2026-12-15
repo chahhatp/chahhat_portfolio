@@ -32,10 +32,10 @@ export const BUTTERFLY_PALETTES = [
 ] as const;
 
 /** Art px per sprite pixel: small and large butterflies. */
-export const BUTTERFLY_SCALES = [1, 2] as const;
+const BUTTERFLY_SCALES = [1, 2] as const;
 /** Flap frames: wings open, then squashed to {@link NARROW_WIDTH} of their width. */
 export const FLAP_FRAMES = 2;
-export const NARROW_WIDTH = 0.6;
+const NARROW_WIDTH = 0.6;
 
 export interface ButterflyLook {
   readonly shape: number;

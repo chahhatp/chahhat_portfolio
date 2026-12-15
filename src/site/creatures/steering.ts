@@ -17,7 +17,7 @@ export interface Rect {
   readonly bottom: number;
 }
 
-export const ZERO: Vec = { x: 0, y: 0 };
+const ZERO: Vec = { x: 0, y: 0 };
 
 /**
  * Wander direction: a unit vector whose heading drifts smoothly with noise.
@@ -75,7 +75,7 @@ export function homeForce(y: number, homeY: number, band: number, strength: numb
   return -Math.sign(off) * strength * Math.min(1, (Math.abs(off) - band) / band);
 }
 
-export function contains(rect: Rect, point: Vec, margin = 0): boolean {
+function contains(rect: Rect, point: Vec, margin = 0): boolean {
   return (
     point.x >= rect.left - margin &&
     point.x <= rect.right + margin &&

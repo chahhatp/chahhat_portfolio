@@ -5,8 +5,8 @@ export type CursorPhase = "day" | "evening" | "night";
 export const CURSOR_PHASES: readonly CursorPhase[] = ["day", "evening", "night"];
 
 /** Day below 30% of the page height, night above 65%, evening between. */
-export const EVENING_FROM = 0.3;
-export const NIGHT_AFTER = 0.65;
+const EVENING_FROM = 0.3;
+const NIGHT_AFTER = 0.65;
 
 export function cursorPhase(progress: number): CursorPhase {
   if (progress < EVENING_FROM) return "day";

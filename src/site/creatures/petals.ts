@@ -18,15 +18,21 @@ export const PETAL_COLORS = ["#FFB3D1", "#FF8FB8", "#FFF0F6", "#FFE08A", "#FF6FB
 export const PETAL_SHAPES = [
   [["#"], ["#"]], // dot
   [["##"], ["#", "#"]], // sliver
-  [["#.", ".#"], [".#", "#."]], // diagonal pair
-  [["##", ".#"], ["#.", "##"]], // curled
+  [
+    ["#.", ".#"],
+    [".#", "#."],
+  ], // diagonal pair
+  [
+    ["##", ".#"],
+    ["#.", "##"],
+  ], // curled
 ] as const satisfies readonly (readonly [readonly string[], readonly string[]])[];
 export const PETAL_FRAMES = 2;
 
 export const PETAL_POOL = { desktop: 120, phone: 60 } as const;
 
 /** Behaviour numbers (not in the spec; chosen to read as gentle drifting). */
-export const PETAL = {
+const PETAL = {
   /** Fall speed, px/s. */
   fall: [25, 45],
   /** Sideways sway: amplitude (px) and angular speed (rad/s). */
@@ -39,9 +45,9 @@ export const PETAL = {
 } as const;
 
 /** Spawn attempts per px of scroll; at 1000 px/s that's ~40 tries a second. */
-export const SPAWN_PER_PX = 0.04;
+const SPAWN_PER_PX = 0.04;
 /** Scroll speeds above this (px/s) spawn no more than this does. */
-export const MAX_SPAWN_SCROLL = 3000;
+const MAX_SPAWN_SCROLL = 3000;
 /** Density at night: a few petals still drift down there. */
 export const NIGHT_FLOOR = 0.1;
 /** Density on and above the meadow, which petals fall from rather than into. */

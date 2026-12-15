@@ -2,7 +2,7 @@ import { pick, round2, scaleDensity } from "./math";
 import type { PatternFn, Shape } from "./types";
 
 /** 137.5°: the angle between seeds in a sunflower head. */
-export const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /**
  * Golden dots: a sunflower spiral (Vogel's model). Dot n sits at angle

@@ -66,8 +66,8 @@ export const FIREFLY = {
 } as const;
 
 /** A tap scatters creatures within this radius (px) and leaves a ripple. */
-export const TAP_RADIUS = 160;
-export const TAP_SPEED = 340;
+const TAP_RADIUS = 160;
+const TAP_SPEED = 340;
 export const RIPPLE_LIFE = 0.5;
 
 const SIDE_KICK = 90;

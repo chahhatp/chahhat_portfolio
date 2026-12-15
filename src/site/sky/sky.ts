@@ -56,7 +56,7 @@ export function interpolateStops(y: number): Rgb {
 }
 
 /** Vertical lookup offset: 2 octaves of value noise (spec §3, step 1). */
-export function skyWarp(x: number, y: number): number {
+function skyWarp(x: number, y: number): number {
   return (valueNoise(x, y, 70, 46, 1) - 0.5) * 56 + (valueNoise(x, y, 24, 16, 2) - 0.5) * 8;
 }
 

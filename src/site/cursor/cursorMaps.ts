@@ -10,7 +10,7 @@ export interface SpriteMap {
 
 /** Shared by the frog and its tapping hand. */
 export const FROG_INK = "#14141A";
-export const FROG_SPOT = "#2F8FFF";
+const FROG_SPOT = "#2F8FFF";
 const WHITE = "#FFFFFF";
 
 export const DART_FROG: SpriteMap = {

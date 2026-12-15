@@ -26,7 +26,7 @@ export interface AtlasLayout {
 }
 
 /** Keeps sheets well below every browser's canvas size limit. */
-export const MAX_SHEET_WIDTH = 1024;
+const MAX_SHEET_WIDTH = 1024;
 
 /** One empty column/row between frames so neighbours never bleed into each other. */
 const GAP = 1;

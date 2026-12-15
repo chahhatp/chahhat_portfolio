@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { content } from "@/content";
 import { SectionHeading } from "./SectionHeading";
 import { ButtonStates, SegmentedStates, TextFieldStates } from "./StateDemos";
-import { STUDIO_CARD } from "./studioStyles";
+import { STUDIO_CARD } from "./styles";
 
 const copy = content.posterStudio.designSystem;
 

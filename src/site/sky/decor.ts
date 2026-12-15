@@ -6,7 +6,7 @@ import { createRng, randomBetween } from "@/lib/rng";
 import { clamp01 } from "@/site/art/pixels";
 import { SKY_HEIGHT, skyDarkness } from "./sky";
 
-export const STAR_COLORS = ["#FFFFFF", "#FFF2B3", "#CFE3FF"] as const;
+const STAR_COLORS = ["#FFFFFF", "#FFF2B3", "#CFE3FF"] as const;
 export const STARS_FROM_Y = 430;
 
 export const SUN = { y: 322, sink: 28, radius: 13, glow: 7, edgeInset: 6 } as const;

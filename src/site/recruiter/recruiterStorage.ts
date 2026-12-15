@@ -3,29 +3,22 @@
  * `?mode=recruiter` so a link in a job application opens straight into it.
  * Pure: storage is passed in.
  */
+import { readFlag, writeFlag, type FlagStorage } from "@/lib/storageFlag";
 
 export const RECRUITER_KEY = "pixel-garden:recruiter-mode";
 export const MODE_PARAM = "mode";
-export const RECRUITER_PARAM_VALUE = "recruiter";
+const RECRUITER_PARAM_VALUE = "recruiter";
 
-export type ModeStorage = Pick<Storage, "getItem" | "setItem">;
+export type ModeStorage = FlagStorage;
 
 /** False when nothing is saved or storage is blocked. */
 export function readRecruiterMode(storage: ModeStorage | undefined): boolean {
-  try {
-    return storage?.getItem(RECRUITER_KEY) === "true";
-  } catch {
-    return false;
-  }
+  return readFlag(storage, RECRUITER_KEY);
 }
 
 /** Saves the mode; blocked storage only means it isn't remembered next visit. */
 export function writeRecruiterMode(storage: ModeStorage | undefined, active: boolean) {
-  try {
-    storage?.setItem(RECRUITER_KEY, String(active));
-  } catch {
-    // The mode still applies for this visit.
-  }
+  writeFlag(storage, RECRUITER_KEY, active);
 }
 
 export function isRecruiterLink(params: URLSearchParams): boolean {

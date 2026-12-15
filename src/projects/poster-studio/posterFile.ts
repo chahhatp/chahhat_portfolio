@@ -1,6 +1,6 @@
 import type { PosterSettings } from "./patterns/types";
 
-export const MAX_SEED = 9999;
+const MAX_SEED = 9999;
 export const TITLE_LIMIT = 22;
 export const DENSITY_MIN = 20;
 export const DENSITY_MAX = 100;

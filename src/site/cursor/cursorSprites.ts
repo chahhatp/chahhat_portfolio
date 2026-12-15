@@ -33,11 +33,11 @@ export interface CursorFrames {
 }
 
 export const OUTLINE = { color: "#FFFFFF", alpha: 0.9 } as const;
-export const FIREFLY_HALO = { radius: 3.5, alpha: 0.6 } as const;
-export const FIREFLY_HOVER_HALO = { radius: 5, alpha: 0.85 } as const;
+const FIREFLY_HALO = { radius: 3.5, alpha: 0.6 } as const;
+const FIREFLY_HOVER_HALO = { radius: 5, alpha: 0.85 } as const;
 const SPOT_GLOW = { radius: 1.5, mix: 0.35 } as const;
 /** Seconds per hover frame (tap, peck). */
-export const HOVER_FRAME_SECONDS = 0.18;
+const HOVER_FRAME_SECONDS = 0.18;
 
 /** One art pixel in map coordinates, with the map character that made it. */
 interface Cell extends Pixel {
@@ -74,7 +74,11 @@ function sunsetRim(cells: readonly Cell[]): Cell[] {
 export function mixHex(from: string, to: string, t: number): string {
   const a = hexToRgb(from);
   const b = hexToRgb(to);
-  const hex = a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0"));
+  const hex = a.map((v, i) =>
+    Math.round(v + (b[i] - v) * t)
+      .toString(16)
+      .padStart(2, "0"),
+  );
   return `#${hex.join("").toUpperCase()}`;
 }
 
@@ -142,10 +146,7 @@ function firefly(halo: { radius: number; alpha: number }): Sprite {
 
 function tapFrames(tint: (cells: readonly Cell[]) => Cell[]): Sprite[] {
   const hand = parseMap(FROG_HAND);
-  return [
-    finish(tint(hand)),
-    finish(tint(shiftRows(hand, TAP_HAND_LAST_ROW, 1, 1, "t"))),
-  ];
+  return [finish(tint(hand)), finish(tint(shiftRows(hand, TAP_HAND_LAST_ROW, 1, 1, "t")))];
 }
 
 const same = (cells: readonly Cell[]) => [...cells];

@@ -9,6 +9,8 @@ import "@fontsource/ibm-plex-mono/500.css";
 
 import { content } from "@/content";
 import { useDocumentMeta } from "@/lib/useDocumentMeta";
+import { CaseStudyTopBar } from "@/site/caseStudy/CaseStudyTopBar";
+import { ProjectPager } from "@/site/caseStudy/ProjectPager";
 import { CodeSection } from "./case-study/CodeSection";
 import { DecisionsSection } from "./case-study/DecisionsSection";
 import { DesignSystemSection } from "./case-study/DesignSystemSection";
@@ -17,8 +19,7 @@ import { LearnedSection } from "./case-study/LearnedSection";
 import { PersonasSection } from "./case-study/PersonasSection";
 import { ProblemSection } from "./case-study/ProblemSection";
 import { StudioHero } from "./case-study/StudioHero";
-import { StudioPager } from "./case-study/StudioPager";
-import { StudioTopBar } from "./case-study/StudioTopBar";
+import { STUDIO_PAGER, STUDIO_RESUME } from "./case-study/styles";
 import { PosterStudio } from "./PosterStudio";
 
 const SLUG = "poster-studio";
@@ -34,7 +35,11 @@ export default function PosterStudioPage() {
 
   return (
     <div className="theme-studio min-h-svh">
-      <StudioTopBar />
+      <CaseStudyTopBar
+        tone="ink"
+        title={content.posterStudio.topBar}
+        resumeClassName={STUDIO_RESUME}
+      />
       <main className="mx-auto flex max-w-[1180px] flex-col gap-20 px-4 py-12 sm:px-6 md:gap-28 md:py-16 lg:px-10">
         <StudioHero project={project} />
         <PosterStudio />
@@ -45,7 +50,7 @@ export default function PosterStudioPage() {
         <DesignSystemSection />
         <CodeSection />
         <LearnedSection />
-        <StudioPager slug={SLUG} />
+        <ProjectPager slug={SLUG} style={STUDIO_PAGER} />
       </main>
     </div>
   );

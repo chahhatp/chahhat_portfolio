@@ -6,6 +6,8 @@ import "@fontsource/manrope/700.css";
 
 import { content } from "@/content";
 import { useDocumentMeta } from "@/lib/useDocumentMeta";
+import { CaseStudyTopBar } from "@/site/caseStudy/CaseStudyTopBar";
+import { ProjectPager } from "@/site/caseStudy/ProjectPager";
 import { CodeSection } from "./case-study/CodeSection";
 import { DecisionsSection } from "./case-study/DecisionsSection";
 import { FlowSection } from "./case-study/FlowSection";
@@ -14,8 +16,7 @@ import { LearnedSection } from "./case-study/LearnedSection";
 import { PersonasSection } from "./case-study/PersonasSection";
 import { ProblemSection } from "./case-study/ProblemSection";
 import { RootineHero } from "./case-study/RootineHero";
-import { RootinePager } from "./case-study/RootinePager";
-import { RootineTopBar } from "./case-study/RootineTopBar";
+import { ROOTINE_PAGER } from "./case-study/styles";
 import { StatesSection } from "./case-study/StatesSection";
 import { VisualSystemSection } from "./case-study/VisualSystemSection";
 
@@ -30,7 +31,12 @@ export default function PlantAppPage() {
 
   return (
     <div className="theme-rootine relative min-h-svh overflow-x-clip">
-      <RootineTopBar />
+      <CaseStudyTopBar
+        tone="ink"
+        title={content.rootine.topBar}
+        className="theme-pixel"
+        resumeClassName="border-2 shadow-none"
+      />
       <LeafBackground />
       <main className="relative mx-auto flex max-w-[1180px] flex-col gap-20 px-4 py-10 sm:px-6 md:gap-28 md:py-16 lg:px-10">
         <RootineHero project={{ ...project, appName }} />
@@ -42,7 +48,7 @@ export default function PlantAppPage() {
         <VisualSystemSection />
         <CodeSection />
         <LearnedSection />
-        <RootinePager slug={SLUG} />
+        <ProjectPager slug={SLUG} style={ROOTINE_PAGER} />
       </main>
     </div>
   );

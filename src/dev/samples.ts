@@ -28,11 +28,6 @@ export const samples = {
     outline: "Outline",
   },
   badges: { title: "Badge", default: "Default", chip: "Chip", second: "Design + Build" },
-  card: {
-    title: "Card title",
-    description: "Card description in muted text.",
-    body: "[Card body placeholder]",
-  },
   field: {
     title: "Input + Label",
     label: "Plant name",
@@ -46,14 +41,6 @@ export const samples = {
     options: ["3 days", "5 days", "7 days", "14 days"],
   },
   slider: { title: "Slider", label: "Density" },
-  tabs: {
-    title: "Tabs",
-    items: [
-      { value: "morning", label: "Morning", body: "[Morning panel]" },
-      { value: "office", label: "Office", body: "[Office panel]" },
-      { value: "night", label: "Night", body: "[Night panel]" },
-    ],
-  },
   table: {
     title: "Table",
     caption: "Usability test [placeholder]",

@@ -8,7 +8,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { routes } from "@/routes";
 
 const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
@@ -20,9 +19,7 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <TooltipProvider>
-      <RouterProvider router={router} />
-      <Toaster />
-    </TooltipProvider>
+    <RouterProvider router={router} />
+    <Toaster />
   </StrictMode>,
 );

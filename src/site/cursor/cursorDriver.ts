@@ -10,7 +10,7 @@ import { CURSOR_PHASES, type CursorPhase } from "./cursorPhase";
 import { cursorFrames, hoverFrame, unionBounds, type CursorStyle } from "./cursorSprites";
 
 /** What counts as clickable for the hover frames (spec §7: links and buttons). */
-export const HOVER_SELECTOR = 'a[href], button, [role="button"]';
+const HOVER_SELECTOR = 'a[href], button, [role="button"]';
 
 export type PhaseCanvases = Record<CursorPhase, HTMLCanvasElement | null>;
 

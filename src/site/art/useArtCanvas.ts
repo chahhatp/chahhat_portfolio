@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { REDUCED_MOTION_QUERY } from "@/lib/useMediaQuery";
 import { ART_PX_DESKTOP, ART_PX_PHONE, DESKTOP_QUERY } from "./pixels";
 
 export interface ArtSize {
@@ -37,7 +38,6 @@ export interface ArtRenderer<Scene> {
   readonly followsScroll?: boolean;
 }
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 /** Longest step handed to `draw`, so a slow frame never makes physics jump. */
 export const MAX_FRAME_DT = 0.05;
 const RESIZE_DEBOUNCE_MS = 150;

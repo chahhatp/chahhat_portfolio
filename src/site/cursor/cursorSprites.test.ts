@@ -13,8 +13,7 @@ import {
   type CursorStyle,
 } from "./cursorSprites";
 
-const at = (sprite: Sprite, x: number, y: number) =>
-  sprite.find((p) => p.x === x && p.y === y);
+const at = (sprite: Sprite, x: number, y: number) => sprite.find((p) => p.x === x && p.y === y);
 const isOutline = (p: Pixel | undefined) => p?.color === OUTLINE.color && p.alpha === OUTLINE.alpha;
 const noHalo = (sprite: Sprite) => sprite.filter((p) => p.color !== FIREFLY_GLOW || !p.alpha);
 const colors = (sprite: Sprite) => new Set(sprite.map((p) => p.color));

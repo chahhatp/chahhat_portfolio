@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
-
-const EYEBROW = "font-code text-xs font-medium tracking-[0.18em] text-primary uppercase";
+import { EYEBROW } from "./styles";
 
 interface SectionHeadingProps {
   eyebrow: string;

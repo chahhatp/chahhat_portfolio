@@ -1,7 +1,7 @@
 import { content } from "@/content";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./SectionHeading";
-import { STUDIO_CARD } from "./studioStyles";
+import { STUDIO_CARD } from "./styles";
 
 const copy = content.posterStudio.problem;
 

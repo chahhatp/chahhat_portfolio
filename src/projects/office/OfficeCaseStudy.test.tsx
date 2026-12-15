@@ -40,7 +40,9 @@ describe.each(WORK_PROJECTS.map((p) => [p.title, p] as const))("%s case study", 
     const figures = screen.getAllByRole("figure");
     expect(figures).toHaveLength(project.visuals.length);
     project.visuals.forEach((visual, i) => {
-      expect(within(figures[i]).getByText(visual.caption, { selector: "span" })).toBeInTheDocument();
+      expect(
+        within(figures[i]).getByText(visual.caption, { selector: "span" }),
+      ).toBeInTheDocument();
       expect(within(figures[i]).getByText(copy.sampleData)).toBeInTheDocument();
     });
   });
