@@ -16,6 +16,12 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // Hard-edged pixel button: the shadow collapses as the button is pressed in.
+        pixel:
+          "min-h-11 rounded-none! border-4 border-foreground bg-primary text-primary-foreground shadow-[4px_4px_0_var(--foreground)] hover:bg-primary/90 active:translate-x-1 active:translate-y-1 active:shadow-none",
+        // Frosted surface for the Rootine glass UI (blur 21px, 1px border).
+        glass:
+          "min-h-11 border bg-card text-card-foreground backdrop-blur-[21px] hover:bg-accent hover:text-accent-foreground",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

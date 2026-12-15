@@ -16,6 +16,8 @@ const badgeVariants = cva(
           "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
+        // Skill, role and tag chips: follows the theme's radius and surface.
+        chip: "rounded-[var(--radius)] border-border bg-card px-2.5 py-1 text-card-foreground",
       },
     },
     defaultVariants: {

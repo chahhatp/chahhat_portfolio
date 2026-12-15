@@ -4,11 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * shadcn/ui base tokens (new-york, neutral). The per-page themes
- * (.theme-pixel, .theme-shirty, .theme-rootine, .theme-studio) override
- * these variables in step 2.
+ * shadcn/ui base tokens (new-york, neutral). The per-page themes below
+ * override them on a wrapper class.
  */
 :root {
+  --theme-font-heading: "Pixelify Sans", ui-monospace, monospace;
+  --theme-font-body: "Space Mono", ui-monospace, monospace;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -30,13 +31,125 @@
   --ring: oklch(0.708 0 0);
 }
 
+/*
+ * Per-page themes (spec §1). Values the spec names are used as given; the
+ * rest (muted, accent, input, destructive, *-foreground) are picked from the
+ * same palette so every pair keeps text contrast at 4.5:1 or more.
+ */
+
+/* Home + office pages: cream cards, ink, pink, square corners. */
+.theme-pixel {
+  --theme-font-heading: "Pixelify Sans", ui-monospace, monospace;
+  --theme-font-body: "Space Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --background: #fff8f0;
+  --foreground: #2b2d42;
+  --card: #fff8f0;
+  --card-foreground: #2b2d42;
+  --popover: #fff8f0;
+  --popover-foreground: #2b2d42;
+  --primary: #ff5fa2;
+  --primary-foreground: #2b2d42; /* white on this pink is only 2.8:1 */
+  --secondary: #ffd1e8;
+  --secondary-foreground: #2b2d42;
+  --muted: #f3e6d8;
+  --muted-foreground: #5a5c70;
+  --accent: #ffd1e8;
+  --accent-foreground: #2b2d42;
+  --destructive: #c2000b;
+  --border: #2b2d42;
+  --input: #2b2d42;
+  --ring: #2b2d42;
+}
+
+/* Keep It Shirty: cream, forest, heart pink, pill corners. */
+.theme-shirty {
+  --theme-font-heading: "Fraunces", Georgia, serif;
+  --theme-font-body: "DM Sans", system-ui, sans-serif;
+  --radius: 9999px;
+  --background: #fff3ed;
+  --foreground: #0e3a29;
+  --card: #ffffff;
+  --card-foreground: #0e3a29;
+  --popover: #ffffff;
+  --popover-foreground: #0e3a29;
+  --primary: #e0007a;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd6e8;
+  --secondary-foreground: #0e3a29;
+  --muted: #fbe3d9;
+  --muted-foreground: #3f6152;
+  --accent: #ffd6e8;
+  --accent-foreground: #0e3a29;
+  --destructive: #c2000b;
+  --border: #0e3a29;
+  --input: #0e3a29;
+  --ring: #e0007a;
+}
+
+/* Rootine: dark glass over the leaf ground, linen text, leaf actions. */
+.theme-rootine {
+  --theme-font-heading: "Instrument Serif", Georgia, serif;
+  --theme-font-body: "Manrope", system-ui, sans-serif;
+  --radius: 21px;
+  --background: #1c2618;
+  --foreground: #f4efe3;
+  --card: rgb(28 38 24 / 0.5);
+  --card-foreground: #f4efe3;
+  --popover: #1c2618;
+  --popover-foreground: #f4efe3;
+  --primary: #3f6b33;
+  --primary-foreground: #ffffff;
+  --secondary: #a9c49a;
+  --secondary-foreground: #2a1d12;
+  --muted: rgb(244 239 227 / 0.12);
+  --muted-foreground: #cfc8b6;
+  --accent: #a9c49a;
+  --accent-foreground: #2a1d12;
+  --destructive: #ffb3a1; /* the default red is 3.3:1 on this ground */
+  --border: rgb(244 239 227 / 0.28);
+  --input: rgb(244 239 227 / 0.28);
+  --ring: #f4efe3;
+}
+
+/* Poster Studio: paper, ink, signal blue, 8px corners. */
+.theme-studio {
+  --theme-font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --theme-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --radius: 8px;
+  --background: #f4f1ea;
+  --foreground: #161616;
+  --card: #ffffff;
+  --card-foreground: #161616;
+  --popover: #ffffff;
+  --popover-foreground: #161616;
+  --primary: #2d4bff;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e4da;
+  --secondary-foreground: #161616;
+  --muted: #e8e4da;
+  --muted-foreground: #55524a;
+  --accent: #dce2ff;
+  --accent-foreground: #161616;
+  --destructive: #c2000b;
+  --border: #161616;
+  --input: #161616;
+  --ring: #2d4bff;
+}
+
 @theme inline {
   --font-pixel: "Pixelify Sans", ui-monospace, monospace;
   --font-mono: "Space Mono", ui-monospace, monospace;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --font-heading: var(--theme-font-heading);
+  --font-body: var(--theme-font-body);
+  /*
+   * Same steps as shadcn, but safe at both ends: radius 0 (pixel) stays
+   * square, and a pill radius (shirty) doesn't turn cards into ovals.
+   */
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: min(calc(var(--radius) + min(var(--radius), 4px)), 1.5rem);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -63,5 +176,9 @@
   }
   body {
     @apply bg-background font-mono text-foreground;
+  }
+  /* In the base layer so utilities on the wrapper can still override it. */
+  :is(.theme-pixel, .theme-shirty, .theme-rootine, .theme-studio) {
+    @apply bg-background font-body text-foreground;
   }
 }
