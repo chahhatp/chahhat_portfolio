@@ -20,3 +20,6 @@ Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
   configurable: true,
   value: () => null,
 });
+
+// jsdom doesn't implement scrolling; ScrollRestoration and "Skip to work" call these.
+window.scrollTo = () => {};

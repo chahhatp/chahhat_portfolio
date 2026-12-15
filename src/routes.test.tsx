@@ -36,5 +36,6 @@ describe("routes", () => {
       "href",
       "/",
     );
+    expect(document.title).toBe(content.notFound.pageTitle);
   });
 });

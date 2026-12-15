@@ -1,5 +1,6 @@
 import type { RouteObject } from "react-router";
 import { content } from "@/content";
+import OfficeCaseStudy from "@/projects/office/OfficeCaseStudy";
 import CaseStudyPlaceholder from "@/site/CaseStudyPlaceholder";
 import Home from "@/site/Home";
 import NotFound from "@/site/NotFound";
@@ -23,7 +24,12 @@ export const routes: RouteObject[] = [
       { path: "/", element: <Home /> },
       ...content.projects.map((project) => ({
         path: project.route,
-        element: <CaseStudyPlaceholder slug={project.slug} />,
+        element:
+          project.group === "work" ? (
+            <OfficeCaseStudy slug={project.slug} />
+          ) : (
+            <CaseStudyPlaceholder slug={project.slug} />
+          ),
       })),
       ...devRoutes,
       { path: "*", element: <NotFound /> },

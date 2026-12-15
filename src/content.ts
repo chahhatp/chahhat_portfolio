@@ -1,3 +1,5 @@
+import type { WorkProject } from "@/projects/office/officeTypes";
+
 // All site copy. Source of truth: docs/portfolio-build-spec.md §10.
 // Unknown values stay as [bracketed placeholders]; never invent facts.
 
@@ -58,6 +60,7 @@ export const content = {
       group: "work",
       title: "Integrations Platform UI",
       cover: "/covers/marketplace.png",
+      coverAlt: "Pixel art: a little shop with integration boxes on its shelves",
       meta: "MasterControl · React, TypeScript, microservices (ADAPT platform)",
       result: "20 no-code integrations customers self-install",
       role: "Frontend lead for the Integrations tab: design + build",
@@ -74,20 +77,77 @@ export const content = {
         "Designed the backend data structures and translation data for marketplace listings.",
       ],
       visuals: [
-        "Redrawn marketplace grid with fake integrations",
-        "Setup flow: 2 steps",
-        "Status table + history panel",
-        "User flow diagram: browse → install → monitor",
+        {
+          kind: "marketplace",
+          caption: "Redrawn marketplace grid with fake integrations",
+          search: "Search integrations",
+          installLabel: "Install",
+          items: [
+            { name: "Acme ERP", category: "ERP", blurb: "Sync sample work orders" },
+            { name: "Globex HR", category: "HR", blurb: "Import sample employee records" },
+            { name: "Initech Labels", category: "Labeling", blurb: "Print sample labels" },
+            { name: "Umbrella LMS", category: "LMS", blurb: "Send sample training records" },
+            { name: "Stark CMMS", category: "CMMS", blurb: "Pull sample equipment data" },
+            { name: "Sample Database", category: "Database", blurb: "Read sample tables" },
+          ],
+        },
+        {
+          kind: "setup",
+          caption: "Setup flow: 2 steps",
+          steps: [
+            {
+              title: "1 · General",
+              fields: [
+                { label: "Name", value: "Acme ERP sync" },
+                { label: "Description", value: "Sample integration" },
+              ],
+            },
+            {
+              title: "2 · Configuration",
+              fields: [
+                { label: "Endpoint", value: "https://erp.example.com" },
+                { label: "Private key", value: "••••••••••••", secret: true },
+              ],
+            },
+          ],
+          secretNote: "Stored in AWS Secrets Manager, never sent back to the UI",
+        },
+        {
+          kind: "status",
+          caption: "Status table + history panel",
+          columns: ["Integration", "Status", "Last run"],
+          rows: [
+            ["Acme ERP sync", "Enabled", "Today 12:00"],
+            ["Globex HR import", "Enabled", "Today 11:30"],
+            ["Initech Labels", "Disabled", "Yesterday 17:05"],
+          ],
+          actions: ["Run now", "Disable"],
+          historyTitle: "Change history",
+          history: [
+            { who: "Sample User", what: "Enabled Acme ERP sync", when: "Mon 09:12" },
+            { who: "Sample Admin", what: "Updated the endpoint", when: "Fri 16:40" },
+          ],
+        },
+        {
+          kind: "flow",
+          caption: "User flow diagram: browse → install → monitor",
+          nodes: [
+            { label: "Browse", note: "by category, use cases, actions" },
+            { label: "Install", note: "General → Configuration" },
+            { label: "Monitor", note: "status, history, Run now" },
+          ],
+        },
       ],
       outcome: "20 self-installable integrations released to customers.",
       learned: ["[1–3 lessons in your words]"],
-    },
+    } satisfies WorkProject,
     {
       slug: "scheduled-integrations",
       route: "/work/scheduled-integrations",
       group: "work",
       title: "Scheduled Integrations",
       cover: "/covers/scheduled.png",
+      coverAlt: "Pixel art: a clock and a calendar",
       meta: "MasterControl · AWS EventBridge Scheduler, Lambda, Java/Spring Boot",
       result: "Plain-English schedules replace raw cron",
       role: "Designed and built end to end",
@@ -111,20 +171,58 @@ export const content = {
         "The IDs, configurations and data structures each scheduled run needs are stored in AWS Secrets Manager.",
       ],
       visuals: [
-        "Before/after: cron string vs. friendly picker",
-        "Architecture: Scheduler → Lambda → Engine",
-        "Schedule on/off + history entries",
+        {
+          kind: "beforeAfter",
+          caption: "Before/after: cron string vs. friendly picker",
+          before: { label: "Before", code: "0 0/30 * * * ?", note: "A 6-field cron expression" },
+          after: {
+            label: "After",
+            options: [
+              "Every 30 minutes",
+              "Every weekend",
+              "1st day of each month",
+              "nth day of each month",
+            ],
+            selected: 0,
+            note: "Plain-English options",
+          },
+        },
+        {
+          kind: "flow",
+          caption: "Architecture: Scheduler → Lambda → Engine",
+          nodes: [
+            { label: "Friendly picker", note: "React UI" },
+            { label: "Spring Boot", note: "choice → cron via AWS SDK" },
+            { label: "EventBridge Scheduler", note: "fires on time" },
+            { label: "Lambda", note: "triggers the run" },
+            { label: "Integration Engine", note: "runs the integration" },
+          ],
+        },
+        {
+          kind: "schedule",
+          caption: "Schedule on/off + history entries",
+          toggleLabel: "Schedule",
+          state: "On",
+          summary: "Every 30 minutes",
+          historyTitle: "History",
+          history: [
+            { who: "Sample User", what: "Turned the schedule on", when: "Mon 09:15" },
+            { who: "Sample User", what: "Changed to every 30 minutes", when: "Mon 09:14" },
+            { who: "Sample Admin", what: "Turned the schedule off", when: "Fri 18:02" },
+          ],
+        },
       ],
       outcome:
         "Customers schedule integrations in plain language, alongside manual and ERP-triggered runs.",
       learned: ["[1–3 lessons in your words]"],
-    },
+    } satisfies WorkProject,
     {
       slug: "integration-engine",
       route: "/work/integration-engine",
       group: "work",
       title: "Integration Engine",
       cover: "/covers/engine.png",
+      coverAlt: "Pixel art: conveyor belts moving data crates",
       meta: "MasterControl · Java, Spring Boot, AWS Fargate, SQL, Grafana, CloudWatch",
       result: "~10,000 workflow runs a day",
       role: "Backend engineer",
@@ -149,13 +247,42 @@ export const content = {
         "Added observability with Grafana dashboards and CloudWatch, and built reusable modules (MX, AQEM, TEMDB, CSV parser, logging).",
       ],
       visuals: [
-        "Architecture diagram: triggers → engine → Fargate tasks → sources",
-        "Sample JSON config (fake)",
-        "Redrawn monitoring dashboard",
+        {
+          kind: "flow",
+          caption: "Architecture diagram: triggers → engine → Fargate tasks → sources",
+          nodes: [
+            { label: "Triggers", items: ["Schedule", "Event", "Run now"] },
+            { label: "Integration Engine", note: "Spring Boot" },
+            { label: "Fargate tasks", note: "one container per integration" },
+            { label: "Sources", items: ["Amazon S3", "SSH server", "Oracle", "MongoDB"] },
+          ],
+        },
+        {
+          kind: "code",
+          caption: "Sample JSON config (fake)",
+          fileName: "sample-integration.json",
+          code: `{
+  "name": "Sample Integration",
+  "trigger": { "type": "schedule" },
+  "source": { "type": "s3", "bucket": "example-bucket" },
+  "transform": "map-sample-fields.js",
+  "target": "Sample Records",
+  "batchSize": 500
+}`,
+        },
+        {
+          kind: "dashboard",
+          caption: "Redrawn monitoring dashboard",
+          panels: [
+            { title: "Runs per hour", values: [3, 5, 4, 7, 6, 8, 5, 6], unit: "runs" },
+            { title: "Failed runs", values: [0, 1, 0, 0, 2, 0, 1, 0], unit: "runs" },
+            { title: "Run time", values: [4, 6, 5, 9, 7, 6, 5, 8], unit: "min" },
+          ],
+        },
       ],
       outcome: "~10,000 daily workflow executions, serving 20–30 customers after GA.",
       learned: ["[1–3 lessons in your words]"],
-    },
+    } satisfies WorkProject,
     // ---------- PERSONAL ----------
     {
       slug: "poster-studio",
@@ -340,9 +467,30 @@ export const content = {
   cursor: {
     normalCursor: "Normal cursor",
   },
+  // Not in spec §10: case-study page copy (spec §2b).
+  caseStudy: {
+    allWork: "← All work",
+    backToAll: "Back to all work",
+    previous: "← Previous project",
+    next: "Next project →",
+    pagerLabel: "More projects",
+    sections: {
+      problem: "The problem",
+      whatIDid: "What I did",
+      result: "Result",
+      learned: "What I learned",
+    },
+    facts: { role: "Role", timeline: "Timeline", team: "Team", tools: "Tools" },
+    confidential: "Visuals are recreated to respect confidentiality.",
+    sampleData: "Sample data",
+    titleSuffix: " · Chahhat Pandit",
+  },
+  // For absolute Open Graph image URLs once the site is live (spec §2b).
+  siteUrl: "[live site URL]",
   // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.
   notFound: {
     title: "This butterfly flew away",
+    pageTitle: "Page not found · Chahhat Pandit",
     homeLink: "Back to the garden",
   },
 };

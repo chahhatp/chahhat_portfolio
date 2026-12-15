@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { attachCursor, type PhaseCanvases } from "./cursorDriver";
-import { CURSOR_PHASES } from "./cursorPhase";
+import { CURSOR_PHASES, type CursorPhase } from "./cursorPhase";
 import type { CursorStyle } from "./cursorSprites";
 import { useCursorPhase } from "./useCursorPhase";
 
@@ -12,10 +12,17 @@ export const CUSTOM_CURSOR_CLASS = "custom-cursor";
  * The pixel cursor: one canvas per phase stacked on the pointer, cross-faded
  * over 250 ms. Decorative and click-through.
  */
-export function CursorLayer({ style }: { style: CursorStyle }) {
+interface CursorLayerProps {
+  style: CursorStyle;
+  /** Pin one phase instead of following the sky under the pointer. */
+  phase?: CursorPhase;
+}
+
+export function CursorLayer({ style, phase: pinned }: CursorLayerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvases = useRef<PhaseCanvases>({ day: null, evening: null, night: null });
-  const phase = useCursorPhase();
+  const skyPhase = useCursorPhase();
+  const phase = pinned ?? skyPhase;
 
   useEffect(() => {
     const root = rootRef.current;
