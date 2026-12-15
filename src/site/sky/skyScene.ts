@@ -14,10 +14,9 @@ import {
   type Cloud,
   type Star,
 } from "./decor";
-import { BAYER_4, SKY_HEIGHT, hexToRgb, renderSky } from "./sky";
-
-type Layer = HTMLCanvasElement;
-type Paint = { color: string; alpha: number } | null;
+import { paintedLayer, rgbaLayer, type Layer } from "@/site/art/layers";
+import { dithered } from "@/site/art/pixels";
+import { SKY_HEIGHT, renderSky } from "./sky";
 
 const SUN_DISC = "#FFE29A";
 const SUN_RIM = "#FFC56B";
@@ -35,33 +34,9 @@ export interface SkyScene {
   readonly clouds: readonly { cloud: Cloud; sprite: Layer }[];
 }
 
-/** Draws a sprite pixel by pixel into a fresh offscreen canvas. */
-function pixelLayer(width: number, height: number, paint: (x: number, y: number) => Paint) {
-  const layer = document.createElement("canvas");
-  layer.width = width;
-  layer.height = height;
-  const ctx = layer.getContext("2d");
-  if (!ctx) return layer;
-  const image = ctx.createImageData(width, height);
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const p = paint(x, y);
-      if (!p) continue;
-      const [r, g, b] = hexToRgb(p.color);
-      image.data.set([r, g, b, Math.round(p.alpha * 255)], (y * width + x) * 4);
-    }
-  }
-  ctx.putImageData(image, 0, 0);
-  return layer;
-}
-
-/** Ordered-dither test: true on roughly `strength` of the pixels. */
-const dithered = (x: number, y: number, strength: number) =>
-  (BAYER_4[y & 3][x & 3] + 0.5) / 16 < strength;
-
 function sunLayer(): Layer {
   const half = SUN.radius + SUN.glow;
-  return pixelLayer(half * 2 + 1, half * 2 + 1, (x, y) => {
+  return paintedLayer(half * 2 + 1, half * 2 + 1, (x, y) => {
     const d = Math.hypot(x - half, y - half);
     if (d <= SUN.radius - 1) return { color: SUN_DISC, alpha: 1 };
     if (d <= SUN.radius) return { color: SUN_RIM, alpha: 1 };
@@ -72,7 +47,7 @@ function sunLayer(): Layer {
 
 function moonLayer(): Layer {
   const half = MOON.radius + MOON.halo;
-  return pixelLayer(half * 2 + 1, half * 2 + 1, (x, y) => {
+  return paintedLayer(half * 2 + 1, half * 2 + 1, (x, y) => {
     const d = Math.hypot(x - half, y - half);
     const shadow = Math.hypot(x - half - 4, y - half + 2);
     if (d <= MOON.radius) {
@@ -86,7 +61,7 @@ function moonLayer(): Layer {
 function cloudLayer(cloud: Cloud): Layer {
   const inside = (x: number, y: number) =>
     cloud.puffs.some((p) => Math.hypot(x - p.dx, y - p.dy) <= p.r);
-  return pixelLayer(cloud.width, cloud.height, (x, y) => {
+  return paintedLayer(cloud.width, cloud.height, (x, y) => {
     if (inside(x, y + 2)) return { color: CLOUD_TOP, alpha: 1 };
     if (inside(x, y)) return { color: CLOUD_UNDERSIDE, alpha: 1 };
     return null;
@@ -94,18 +69,9 @@ function cloudLayer(cloud: Cloud): Layer {
 }
 
 export function createSkyScene(width: number): SkyScene {
-  const sky = document.createElement("canvas");
-  sky.width = width;
-  sky.height = SKY_HEIGHT;
-  const ctx = sky.getContext("2d");
-  if (ctx) {
-    const image = ctx.createImageData(width, SKY_HEIGHT);
-    image.data.set(renderSky(width, SKY_HEIGHT));
-    ctx.putImageData(image, 0, 0);
-  }
   return {
     width,
-    sky,
+    sky: rgbaLayer(width, SKY_HEIGHT, renderSky(width, SKY_HEIGHT)),
     sun: sunLayer(),
     moon: moonLayer(),
     stars: generateStars(width),

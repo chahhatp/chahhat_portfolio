@@ -3,6 +3,7 @@
  * Pure: positions are in art px on the 950-px reference sky.
  */
 import { createRng, randomBetween } from "@/lib/rng";
+import { clamp01 } from "@/site/art/pixels";
 import { SKY_HEIGHT, skyDarkness } from "./sky";
 
 export const STAR_COLORS = ["#FFFFFF", "#FFF2B3", "#CFE3FF"] as const;
@@ -111,8 +112,4 @@ export function starAlpha(star: Star, time: number, animate: boolean): number {
 /** Top row of the visible slice for a scroll progress (0 = day top, 1 = night bottom). */
 export function sliceOffset(progress: number, viewHeight: number): number {
   return Math.round(clamp01(progress) * Math.max(0, SKY_HEIGHT - viewHeight));
-}
-
-function clamp01(v: number): number {
-  return Math.min(1, Math.max(0, v));
 }

@@ -1,22 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { BAYER_4, hexToRgb } from "@/site/art/pixels";
 import {
-  BAYER_4,
   DITHER_STEP,
   SKY_STOPS,
   ditherChannel,
-  hexToRgb,
   interpolateStops,
   renderSky,
   skyDarkness,
-  valueNoise,
 } from "./sky";
-
-describe("hexToRgb", () => {
-  it("parses #RRGGBB", () => {
-    expect(hexToRgb("#F4FBFF")).toEqual([244, 251, 255]);
-    expect(hexToRgb("#0A0B1C")).toEqual([10, 11, 28]);
-  });
-});
 
 describe("interpolateStops", () => {
   it("returns each stop colour exactly at its y", () => {
@@ -36,14 +27,6 @@ describe("interpolateStops", () => {
   it("clamps above the top and below the bottom", () => {
     expect(interpolateStops(-40)).toEqual(hexToRgb("#F4FBFF"));
     expect(interpolateStops(2000)).toEqual(hexToRgb("#0A0B1C"));
-  });
-});
-
-describe("BAYER_4", () => {
-  it("holds every threshold 0–15 exactly once", () => {
-    expect([...BAYER_4.flat()].sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 16 }, (_, i) => i),
-    );
   });
 });
 
@@ -78,25 +61,6 @@ describe("ditherChannel", () => {
     let sum = 0;
     for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) sum += ditherChannel(100, x, y);
     expect(sum / 16).toBeCloseTo(100, 0);
-  });
-});
-
-describe("valueNoise", () => {
-  it("is deterministic and within [0, 1)", () => {
-    for (let i = 0; i < 200; i++) {
-      const n = valueNoise(i * 3.7, i * 1.3, 70, 46, 1);
-      expect(n).toBe(valueNoise(i * 3.7, i * 1.3, 70, 46, 1));
-      expect(n).toBeGreaterThanOrEqual(0);
-      expect(n).toBeLessThan(1);
-    }
-  });
-
-  it("changes smoothly between neighbouring pixels", () => {
-    for (let x = 0; x < 140; x++) {
-      expect(
-        Math.abs(valueNoise(x + 1, 10, 70, 46, 1) - valueNoise(x, 10, 70, 46, 1)),
-      ).toBeLessThan(0.05);
-    }
   });
 });
 

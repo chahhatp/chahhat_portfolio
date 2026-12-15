@@ -2,8 +2,7 @@
  * The noise-warped, dithered day → evening → night sky (spec §3).
  * Pure: no DOM, no React. Coordinates are in art pixels.
  */
-
-export type Rgb = readonly [number, number, number];
+import { bayerThreshold, hexToRgb, valueNoise, type Rgb } from "@/site/art/pixels";
 
 export interface SkyStop {
   /** Position in art px on the reference sky (height {@link SKY_HEIGHT}). */
@@ -32,21 +31,8 @@ export const SKY_STOPS: readonly SkyStop[] = [
   { y: 950, color: "#0A0B1C" },
 ];
 
-/** 4×4 Bayer ordered-dither matrix, values 0–15. */
-export const BAYER_4: readonly (readonly number[])[] = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-];
-
 /** Channel quantisation step (spec §3, step 3). */
 export const DITHER_STEP = 3;
-
-export function hexToRgb(hex: string): Rgb {
-  const value = Number.parseInt(hex.replace("#", ""), 16);
-  return [(value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff];
-}
 
 const STOP_RGB = SKY_STOPS.map((stop) => ({ y: stop.y, rgb: hexToRgb(stop.color) }));
 
@@ -69,31 +55,6 @@ export function interpolateStops(y: number): Rgb {
   ];
 }
 
-/** Integer lattice hash → [0, 1). */
-function latticeValue(ix: number, iy: number, seed: number): number {
-  let h = Math.imul(ix, 374761393) ^ Math.imul(iy, 668265263) ^ Math.imul(seed, 1274126177);
-  h = Math.imul(h ^ (h >>> 13), 1103515245);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
-const smoothstep = (t: number) => t * t * (3 - 2 * t);
-
-/** Smooth value noise in [0, 1) on a grid of `cellW` × `cellH` art px. */
-export function valueNoise(x: number, y: number, cellW: number, cellH: number, seed: number) {
-  const gx = x / cellW;
-  const gy = y / cellH;
-  const ix = Math.floor(gx);
-  const iy = Math.floor(gy);
-  const tx = smoothstep(gx - ix);
-  const ty = smoothstep(gy - iy);
-  const top =
-    latticeValue(ix, iy, seed) + (latticeValue(ix + 1, iy, seed) - latticeValue(ix, iy, seed)) * tx;
-  const bottom =
-    latticeValue(ix, iy + 1, seed) +
-    (latticeValue(ix + 1, iy + 1, seed) - latticeValue(ix, iy + 1, seed)) * tx;
-  return top + (bottom - top) * ty;
-}
-
 /** Vertical lookup offset: 2 octaves of value noise (spec §3, step 1). */
 export function skyWarp(x: number, y: number): number {
   return (valueNoise(x, y, 70, 46, 1) - 0.5) * 56 + (valueNoise(x, y, 24, 16, 2) - 0.5) * 8;
@@ -101,8 +62,7 @@ export function skyWarp(x: number, y: number): number {
 
 /** Quantise one channel to steps of 3 with the 4×4 Bayer threshold (spec §3, step 3). */
 export function ditherChannel(value: number, x: number, y: number): number {
-  const threshold = (BAYER_4[y & 3][x & 3] + 0.5) / 16;
-  return Math.min(255, Math.floor(value / DITHER_STEP + threshold) * DITHER_STEP);
+  return Math.min(255, Math.floor(value / DITHER_STEP + bayerThreshold(x, y)) * DITHER_STEP);
 }
 
 /**

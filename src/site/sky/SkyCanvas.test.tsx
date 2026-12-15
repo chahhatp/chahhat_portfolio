@@ -10,9 +10,4 @@ describe("SkyCanvas", () => {
     expect(wrapper).toHaveClass("pointer-events-none", "fixed");
     expect(wrapper?.querySelector("canvas")).toBeInTheDocument();
   });
-
-  it("mounts and unmounts cleanly without a 2D context", () => {
-    const { unmount } = render(<SkyCanvas />);
-    expect(() => unmount()).not.toThrow();
-  });
 });
