@@ -1,0 +1,303 @@
+// All site copy. Source of truth: docs/portfolio-build-spec.md §10.
+// Unknown values stay as [bracketed placeholders]; never invent facts.
+
+export const content = {
+  name: "Chahhat Pandit",
+  initials: "CP",
+  tagline: "Full-stack developer · I design what I build",
+  about: [
+    "I'm a full-stack developer who builds enterprise integration platforms end to end, from the screens customers click to the AWS services running behind them.",
+    "At MasterControl I built the integrations platform frontend from scratch and designed every screen in it, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",
+  ],
+  quickFacts: {
+    basedIn: "Pune, India",
+    education:
+      "MS Computer Science, San Diego State University (2024) · B.Tech Computer Engineering, Dr. Babasaheb Ambedkar Technological University (2020)",
+    experience: "~4 years (MasterControl, Persistent Systems)",
+    openTo: "Full-stack, frontend & design-engineer roles",
+  },
+  skills: {
+    fullstack: [
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "Java",
+      "Spring Boot",
+      "Node.js",
+      "Express",
+      "Python",
+      "Django",
+      "AWS (Lambda, EventBridge, Fargate, CloudWatch, Secrets Manager)",
+      "MySQL",
+      "DynamoDB",
+      "S3",
+      "Docker",
+      "Microservices",
+      "REST / OpenAPI",
+      "Event-driven workflows",
+      "Grafana",
+      "Jenkins",
+    ],
+    design: [
+      "Figma",
+      "Design tokens",
+      "UI design",
+      "No-code UX",
+      "Guided setup flows",
+      "shadcn/ui",
+      "Tailwind CSS",
+      "Pixel art",
+    ],
+    ai: ["Claude Code", "Cursor", "Codex", "Copilot", "MCP", "RAG"],
+  },
+  projects: [
+    // ---------- WORK (MasterControl) ----------
+    {
+      slug: "integrations-platform",
+      route: "/work/integrations-platform",
+      group: "work",
+      title: "Integrations Platform UI",
+      cover: "/covers/marketplace.png",
+      meta: "MasterControl · React, TypeScript, microservices (ADAPT platform)",
+      result: "20 no-code integrations customers self-install",
+      role: "Frontend lead for the Integrations tab: design + build",
+      timeline: "2024 – 2026",
+      team: "[team size]",
+      tools: ["React", "TypeScript", "Microservices", "AWS Secrets Manager", "Localization"],
+      problem:
+        "Customers needed to connect MasterControl to their ERP, HR, equipment, labeling, LMS, CMMS and database systems without writing code or waiting on engineers.",
+      whatIDid: [
+        "Built the integrations platform frontend from scratch on the ADAPT microservices platform and designed every screen in the Integrations tab.",
+        "Designed a no-code marketplace: browse by category, read use cases, available actions and installation requirements, then self-install.",
+        "Built a guided setup flow (General → Configuration). Credentials such as passkeys and private keys go to AWS Secrets Manager and are never sent back to the UI.",
+        "Built operational views: a searchable status table, execution history with filtering, logs and summaries, Run Now, enable/disable, and a change-history panel showing who changed what and when.",
+        "Designed the backend data structures and translation data for marketplace listings.",
+      ],
+      visuals: [
+        "Redrawn marketplace grid with fake integrations",
+        "Setup flow: 2 steps",
+        "Status table + history panel",
+        "User flow diagram: browse → install → monitor",
+      ],
+      outcome: "20 self-installable integrations released to customers.",
+      learned: ["[1–3 lessons in your words]"],
+    },
+    {
+      slug: "scheduled-integrations",
+      route: "/work/scheduled-integrations",
+      group: "work",
+      title: "Scheduled Integrations",
+      cover: "/covers/scheduled.png",
+      meta: "MasterControl · AWS EventBridge Scheduler, Lambda, Java/Spring Boot",
+      result: "Plain-English schedules replace raw cron",
+      role: "Designed and built end to end",
+      timeline: "[dates]",
+      team: "[team size]",
+      tools: [
+        "AWS EventBridge Scheduler",
+        "AWS Lambda",
+        "Java",
+        "Spring Boot",
+        "AWS SDK for Java",
+        "React",
+      ],
+      problem:
+        "Integrations could only run when triggered manually or from a customer's ERP. Scheduling them meant writing 6-field cron expressions, which non-technical customers can't be expected to do.",
+      whatIDid: [
+        "Designed the end-to-end workflow: EventBridge Scheduler invokes a Lambda that triggers each integration run.",
+        "Replaced raw cron with friendly options such as every 30 minutes, every weekend, or the 1st or nth day of each month.",
+        "The Spring Boot backend converts those choices into EventBridge cron expressions using the AWS SDK for Java.",
+        "Customers can start and stop schedules from the UI, and every change is recorded in the integration's history panel.",
+        "The IDs, configurations and data structures each scheduled run needs are stored in AWS Secrets Manager.",
+      ],
+      visuals: [
+        "Before/after: cron string vs. friendly picker",
+        "Architecture: Scheduler → Lambda → Engine",
+        "Schedule on/off + history entries",
+      ],
+      outcome:
+        "Customers schedule integrations in plain language, alongside manual and ERP-triggered runs.",
+      learned: ["[1–3 lessons in your words]"],
+    },
+    {
+      slug: "integration-engine",
+      route: "/work/integration-engine",
+      group: "work",
+      title: "Integration Engine",
+      cover: "/covers/engine.png",
+      meta: "MasterControl · Java, Spring Boot, AWS Fargate, SQL, Grafana, CloudWatch",
+      result: "~10,000 workflow runs a day",
+      role: "Backend engineer",
+      timeline: "2024 – 2026",
+      team: "[team size]",
+      tools: [
+        "Java",
+        "Spring Boot",
+        "AWS Fargate",
+        "SQL",
+        "Swagger/OpenAPI",
+        "Grafana",
+        "CloudWatch",
+      ],
+      problem:
+        "Customers needed to bring third-party data from systems such as Amazon S3, SSH servers, Oracle and MongoDB into MasterControl, securely and at scale.",
+      whatIDid: [
+        "Contributed to the Spring Boot Integration Engine running scheduled and event-driven workflows.",
+        "Implemented per-integration container execution on AWS Fargate for long-running jobs and batches of 10k+ records per run.",
+        "Designed a low-code integration framework (JavaScript + JSON configs) for user-defined integrations, reducing custom development.",
+        "Built backend APIs and complex SQL for execution tracking, transformation and reporting, with API-first design (Swagger/OpenAPI).",
+        "Added observability with Grafana dashboards and CloudWatch, and built reusable modules (MX, AQEM, TEMDB, CSV parser, logging).",
+      ],
+      visuals: [
+        "Architecture diagram: triggers → engine → Fargate tasks → sources",
+        "Sample JSON config (fake)",
+        "Redrawn monitoring dashboard",
+      ],
+      outcome: "~10,000 daily workflow executions, serving 20–30 customers after GA.",
+      learned: ["[1–3 lessons in your words]"],
+    },
+    // ---------- PERSONAL ----------
+    {
+      slug: "poster-studio",
+      route: "/projects/poster-studio",
+      group: "personal",
+      title: "Poster Studio",
+      cover: "/covers/poster-studio.png",
+      meta: "UI/UX + build · Figma, React, SVG",
+      result: "A design tool: 5 controls, live preview, undo",
+      role: "UI/UX designer + developer",
+      timeline: "[dates]",
+      team: "Solo",
+      tools: ["Figma", "React", "TypeScript", "SVG"],
+      // Own theme: studio paper #F4F1EA, ink #161616, signal blue #2D4BFF (actions), highlight #FFD23F.
+      // Bricolage Grotesque (display) + IBM Plex Sans / Mono (UI). 1px ink borders, radius 8, hard 8px ink shadow on the app frame.
+      sections: [
+        "Hero + 'View the code on GitHub'",
+        "WORKING TOOL (the centrepiece): toolbar (file name poster-NNNN.png, Undo, Export PNG) + control panel (Pattern segmented: Golden dots / Waves / Tiles; Palette: Garden, Shirty, Rootine, Mono; Density slider 20–100; Seed with Shuffle; Title input max 22 chars with counter; 'Show golden-ratio guides' checkbox) + live A-ratio SVG poster printed with 'No. 0042 · pattern · palette'. Seeded RNG (mulberry32) so settings = poster. Undo stack for pattern/palette/seed. Export downloads a real PNG in the build.",
+        "Problem / research [placeholder] / goal",
+        "Two proto-personas (design student, developer), marked 'confirm with interviews'",
+        "Five design decisions: visible seed, five controls only, undo everything, live preview, guides on demand",
+        "Flow chips + wireframe slots + usability test table [placeholders]",
+        "Design system: button (default/hover/focus/disabled), segmented control, text field (default/focus/limit), tokens",
+        "Code: component tree + pure pattern functions, GitHub link",
+        "What I learned + prev (Integration Engine) / next (Keep It Shirty)",
+      ],
+      learned: ["[...]"],
+    },
+    {
+      slug: "ecommerce-brand",
+      route: "/projects/ecommerce-brand",
+      group: "personal",
+      title: "E-commerce brand",
+      cover: "/covers/ecommerce-brand.png",
+      brand: "Keep It Shirty",
+      meta: "Brand identity · Figma, Illustrator",
+      result: "Logo, store, packaging and social, as one system",
+      role: "Brand designer",
+      timeline: "[dates]",
+      team: "Solo",
+      tools: ["Figma", "Illustrator"],
+      // IDENTITY (v2), built on the golden ratio. No pink-second-button signature any more.
+      // Logo: a heart drawn in ONE continuous thread that ends in a button (monoline, round caps).
+      //   Built on circles: big lobe R, small loop R/φ, button R/φ³, stroke R/φ⁴. Copy the exact SVG paths
+      //   from public/brand/heart-mark-{white,pink,forest}.svg.
+      // Signature: the heart mark stitched inside the side seam (inseam) of every shirt.
+      // Palette: golden-angle hues from heart pink 327°: tangerine +2×137.5° (19.8°), forest +3×137.5° (157.3°).
+      //   heart-pink #E0007A · forest #0E3A29 · tangerine #FF6214 · cream #FFF3ED · pink-ink #B00060
+      //   φ tints of pink: #F25BAD #F79ACD #FAC1E0 #FCD8EC
+      //   Area split: 61.8% cream / 23.6% pink / 9% forest / 5.6% tangerine.
+      //   Text: white on pink (4.7:1), forest on cream (11.7:1), pink-ink on cream (6.4:1).
+      // Type: Fraunces (700/900) + DM Sans, scale 16 · 26 · 42 · 68 · 110. Spacing 8 · 13 · 21 · 34 · 55 · 89.
+      // Pattern: dashed "running stitch" lines in pink as dividers. Pill buttons.
+      sections: [
+        "Hero: small heart mark, 'Keep It Shirty', 'One shirt for every time, everywhere.', chips, plus an INTERACTIVE SHIRT on a pink panel",
+        "Interactive shirt: 6 colours (Heart pink, Blush, Forest, Tangerine, Cotton white, Pink stripe); pop the collar; undo the top button; 'Peek at the inseam' reveals the stitched heart on the side seam; 'Add the tote' (tote with the heart mark). Real <button>s overlay the SVG.",
+        "Brief: problem / idea / who it's for",
+        "The mark: big logo with a 'Show the construction' toggle drawing the golden circles (R, R/φ, button), plus 4 colourways (white on pink, pink on forest, app icon, forest on blush) and 2 wordmark lockups",
+        "Colour by the golden ratio: colour wheel showing the 137.5° steps, swatches, the 61.8/23.6/9/5.6 area bar, and the φ tint scale",
+        "Type scale (16×φ) + Fibonacci spacing bars + voice",
+        "Pick a moment (interactive): the same shirt restyles for office, café, airport, night out",
+        "The range: The Everyday, The Weekend, The Office + The Tote (photo slots)",
+        "Signatures: heart in the inseam, named after moments, doorstep returns",
+        "Packaging & social (photo slots)",
+        "STOREFRONT UX (working): browser-frame shop with a progress stepper (Shirt → Bag → Address → Done). Product page: colour dots, size chips XS–XL plus a crossed-out sold-out XXL, 'Not sure? Find my size' finder (usual size + Relaxed / Extra roomy → our pick + 'Use M'), 'Add to bag' with an inline error pointing to the finder if no size, returns promise under the button. Bag: item, free shipping + returns, Keep shopping / Checkout. Address: guest checkout, 6-digit PIN code field with specific inline errors. Done: pink confirmation with the heart mark.",
+        "UX process: journey chips (reel → product → which size? → bag → guest checkout → doorstep), 4 decisions (size finder next to sizes, errors that help, no account wall, sold out not hidden), wireframe slots, usability test table [placeholders]",
+        "Store components: size chip (rest/selected/focus/sold out), primary button states, field error",
+        "From brand to code: φ tokens snippet + 'View on GitHub' (storefront in React + TypeScript)",
+        "What I learned (3 cards) + prev/next",
+      ],
+      assets: ["public/brand/heart-mark-*.svg", "real product photos when shot"],
+      learned: ["[...]"],
+    },
+    {
+      slug: "plant-app",
+      route: "/projects/plant-app",
+      group: "personal",
+      title: "Plant-care app concept",
+      appName: "Rootine",
+      cover: "/covers/plant-app.png",
+      meta: "Product design · Figma, React prototype",
+      result: "From research to a clickable prototype",
+      role: "Product designer + developer",
+      timeline: "[dates]",
+      team: "Solo",
+      tools: ["Figma", "React", "TypeScript"],
+      // Own theme (not the pixel template): GLASS UI in greens and browns.
+      // Page ground #1C2618 with big flat leaf shapes (moss #2F4A2A, fern #5E8C4A, soil #6B4A2F, clay #B9835A) behind frosted panels.
+      // Dark glass: rgba(28,38,24,0.5) + blur(21px) + 1px border rgba(244,239,227,0.28), linen text #F4EFE3.
+      // Light glass (inside the phone): rgba(244,239,227,0.78) + blur(21px) + 1px rgba(255,255,255,0.6), bark text #2A1D12.
+      // Actions: leaf #3F6B33 with white text; secondary sage #A9C49A with bark text. Fonts: Instrument Serif + Manrope.
+      sections: [
+        "Hero: 'Rootine', 'Water on time, every time.', chips + a WORKING PHONE PROTOTYPE",
+        "Phone: Today list (thirsty plants first, Water button, progress bar), plant detail (moisture %, every / amount / light, tip, Water now), Add plant form (name required with inline error, interval 3/5/7/14 days), glass tab bar",
+        "Problem / research / goal (dark glass cards)",
+        "User flow: nudge → Today list → water + tap → plant page, plus slots for sketches, wireframes, test notes",
+        "Visual system: 8 swatches (Moss, Leaf, Fern, Sage, Bark, Soil, Clay, Linen), the glass recipe, the readability rule, type",
+        "Who it's for: two proto-personas (busy beginner, plant parent), marked 'confirm with interviews'",
+        "Design decisions: thirsty first, kind not guilty, one button per row, progress you can feel + usability test table [placeholders]",
+        "Components and states: the plant row in 4 states (thirsty / due / done / upcoming), Water button (default/pressed/focus), Done chip, name field with error",
+        "Built, not just drawn: isThirsty() logic + .glass token, buttons 'View the code on GitHub' and 'Open the live prototype'",
+        "What I learned + prev (E-commerce brand) / next (Integrations Platform UI)",
+      ],
+      learned: ["[...]"],
+    },
+  ],
+  alsoBuilt: [
+    "Figma-to-code pipeline with MCP (design tokens → production components)",
+    "Connect IDE for Domo: real-time GitHub collaboration, 33% faster app",
+    "Integrations AI: 2nd place, MasterControl Masters Hackathon 2025 (RAG prototype)",
+  ],
+  experience: [
+    {
+      role: "Software Engineer",
+      company: "MasterControl",
+      place: "Salt Lake City, USA",
+      dates: "Jun 2024 – Jun 2026",
+    },
+    {
+      role: "Software Engineer Intern",
+      company: "MasterControl",
+      place: "Salt Lake City, USA",
+      dates: "May – Aug 2023",
+    },
+    {
+      role: "Software Engineer",
+      company: "Persistent Systems (client: Domo)",
+      place: "Pune, India",
+      dates: "Nov 2020 – Jul 2022",
+    },
+  ],
+  contact: {
+    email: "chahhatp86@gmail.com",
+    linkedin: "https://linkedin.com/in/chahhat-pandit-a28ab8131",
+    // No GitHub button for now. Add one later, once this site's repo is public.
+    // Phone number intentionally left off the public site.
+  },
+  resumeUrl: "/resume.pdf",
+  sourceUrl: "[GitHub link to this site's code]",
+  // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.
+  notFound: {
+    title: "This butterfly flew away",
+    homeLink: "Back to the garden",
+  },
+};
