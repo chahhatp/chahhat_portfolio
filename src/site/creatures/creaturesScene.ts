@@ -37,13 +37,14 @@ import {
 import { overAny } from "./steering";
 import { createCreatureInput, type CreatureInput } from "./input";
 import {
-  POPULATION,
   RIPPLE_LIFE,
   bobOffset,
   createWorld,
   fireflyGlow,
+  populationFor,
   resizeWorld,
   stepWorld,
+  type DeviceHints,
   type World,
   keptWhenThinned,
 } from "./world";
@@ -78,11 +79,17 @@ const pageSize = () => ({
   height: document.documentElement.scrollHeight,
 });
 
+/** `deviceMemory` isn't in the DOM typings: it's Chromium-only. */
+function deviceHints(): DeviceHints {
+  const nav: Navigator & { deviceMemory?: number } = navigator;
+  return { cores: nav.hardwareConcurrency || undefined, memoryGb: nav.deviceMemory };
+}
+
 function createScene(width: number, height: number): CreaturesScene {
   const scale = currentArtScale();
   const page = pageSize();
   const phone = scale === ART_PX_PHONE;
-  const population = phone ? POPULATION.phone : POPULATION.desktop;
+  const population = populationFor(phone, deviceHints());
   return {
     width,
     height,

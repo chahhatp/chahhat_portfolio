@@ -25,9 +25,49 @@ function githubPagesFallback(): Plugin {
   };
 }
 
+/** The hero heading's font file (Pixelify Sans Bold, latin), as fontsource names it. */
+const HERO_FONT = /^assets\/pixelify-sans-latin-700-normal-[\w-]+\.woff2$/;
+
+/**
+ * Preloads the hero font so the name in the hero doesn't wait for the CSS to
+ * be parsed before its font starts downloading. The file name is hashed, so
+ * the link is added after bundling.
+ */
+function preloadHeroFont(): Plugin {
+  let base = "/";
+  return {
+    name: "preload-hero-font",
+    apply: "build",
+    configResolved(config) {
+      base = config.base;
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, { bundle }) {
+        const font = Object.keys(bundle ?? {}).find((file) => HERO_FONT.test(file));
+        if (!font)
+          throw new Error("preload-hero-font: Pixelify Sans 700 woff2 not found in bundle");
+        return [
+          {
+            tag: "link",
+            attrs: {
+              rel: "preload",
+              as: "font",
+              type: "font/woff2",
+              href: `${base}${font}`,
+              crossorigin: "",
+            },
+            injectTo: "head",
+          },
+        ];
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: process.env.VITE_BASE ?? "/",
-  plugins: [react(), tailwindcss(), githubPagesFallback()],
+  plugins: [react(), tailwindcss(), preloadHeroFont(), githubPagesFallback()],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "src") },
   },

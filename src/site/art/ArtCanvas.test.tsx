@@ -139,6 +139,21 @@ describe("ArtCanvas", () => {
     expect(detach).toHaveBeenCalledTimes(1);
   });
 
+  it("shares one animation frame between canvases", () => {
+    const first = makeRenderer();
+    const second = makeRenderer();
+    render(
+      <>
+        <ArtCanvas renderer={first} />
+        <ArtCanvas renderer={second} />
+      </>,
+    );
+    expect(frames.size).toBe(1);
+    tick(100);
+    expect(first.draw).toHaveBeenCalledTimes(1);
+    expect(second.draw).toHaveBeenCalledTimes(1);
+  });
+
   it("mounts and unmounts cleanly without a 2D context", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
     const renderer = makeRenderer();

@@ -1,10 +1,9 @@
 import type { RouteObject } from "react-router";
 import { content } from "@/content";
-import OfficeCaseStudy from "@/projects/office/OfficeCaseStudy";
-import CaseStudyPlaceholder from "@/site/CaseStudyPlaceholder";
 import Home from "@/site/Home";
 import NotFound from "@/site/NotFound";
 import RootLayout from "@/site/RootLayout";
+import { RouteLoading } from "@/site/RouteLoading";
 
 // Dev-only pages. `import.meta.env.DEV` is false in production builds, so Vite
 // drops this branch and the lazy chunk never ships to GitHub Pages.
@@ -17,8 +16,10 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
     ]
   : [];
 
-// Personal projects with their own fonts and code load on demand, so the home
-// page bundle stays small.
+type Project = (typeof content.projects)[number];
+
+// Every case study loads on demand, so the home page ships only its own code.
+// Projects with a page of their own come first; the rest share a template.
 const lazyProjects: Record<string, RouteObject["lazy"]> = {
   "poster-studio": async () => ({
     Component: (await import("@/projects/poster-studio/PosterStudioPage")).default,
@@ -28,18 +29,22 @@ const lazyProjects: Record<string, RouteObject["lazy"]> = {
   }),
 };
 
-function projectRoute(project: (typeof content.projects)[number]): RouteObject {
-  const lazy = lazyProjects[project.slug];
-  // Nothing to show while the chunk loads on a first visit; it's quick.
-  if (lazy) return { path: project.route, lazy, HydrateFallback: () => null };
+function templateRoute({ slug, group }: Project): RouteObject["lazy"] {
+  return async () => {
+    const Page =
+      group === "work"
+        ? (await import("@/projects/office/OfficeCaseStudy")).default
+        : (await import("@/site/CaseStudyPlaceholder")).default;
+    return { Component: () => <Page slug={slug} /> };
+  };
+}
+
+function projectRoute(project: Project): RouteObject {
   return {
     path: project.route,
-    element:
-      project.group === "work" ? (
-        <OfficeCaseStudy slug={project.slug} />
-      ) : (
-        <CaseStudyPlaceholder slug={project.slug} />
-      ),
+    lazy: lazyProjects[project.slug] ?? templateRoute(project),
+    // Shown on a first visit while the chunk loads; later navigations keep the old page up.
+    HydrateFallback: RouteLoading,
   };
 }
 

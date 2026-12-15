@@ -7,6 +7,7 @@ import {
   createWorld,
   fireflyGlow,
   keptWhenThinned,
+  populationFor,
   resizeWorld,
   stepWorld,
   type Butterfly,
@@ -271,5 +272,23 @@ describe("keptWhenThinned", () => {
   it("keeps everything at 1 and nothing at 0", () => {
     expect(keptWhenThinned(7, 1)).toBe(true);
     expect(keptWhenThinned(0, 0)).toBe(false);
+  });
+});
+
+describe("populationFor", () => {
+  it("uses the spec numbers on capable or unknown devices", () => {
+    expect(populationFor(false, { cores: 8, memoryGb: 8 })).toEqual(POPULATION.desktop);
+    expect(populationFor(true, {})).toEqual(POPULATION.phone);
+  });
+
+  it("halves the population when cores or memory are low", () => {
+    expect(populationFor(false, { cores: 4, memoryGb: 8 })).toEqual({
+      butterflies: 75,
+      fireflies: 45,
+    });
+    expect(populationFor(true, { cores: 8, memoryGb: 2 })).toEqual({
+      butterflies: 30,
+      fireflies: 20,
+    });
   });
 });

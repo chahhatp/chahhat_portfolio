@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { REDUCED_MOTION_QUERY } from "@/lib/useMediaQuery";
+import { frameLoop } from "./frameLoop";
 import { ART_PX_DESKTOP, ART_PX_PHONE, DESKTOP_QUERY } from "./pixels";
 
 export interface ArtSize {
@@ -43,9 +44,9 @@ export const MAX_FRAME_DT = 0.05;
 const RESIZE_DEBOUNCE_MS = 150;
 
 /**
- * Runs a pixel-art canvas: art-pixel sizing with crisp scaling, a
- * requestAnimationFrame loop that pauses while the tab is hidden or the
- * canvas is off screen, one static frame under `prefers-reduced-motion` or
+ * Runs a pixel-art canvas: art-pixel sizing with crisp scaling, frames from
+ * the page's shared {@link frameLoop} that pause while the tab is hidden or
+ * the canvas is off screen, one static frame under `prefers-reduced-motion` or
  * while `still` is set (redrawn on scroll for scroll-following art), and
  * full cleanup on unmount.
  */
@@ -74,7 +75,7 @@ export function useArtCanvas<Scene>(
     let scene: Scene | null = null;
     let scale = 0;
     let onScreen = true;
-    let frameId = 0;
+    let unsubscribe: (() => void) | null = null;
     let lastFrame = 0;
     let lastDraw = -1;
     let resizeTimer = 0;
@@ -88,24 +89,31 @@ export function useArtCanvas<Scene>(
       if (scene) renderer.draw(ctx, scene, now / 1000, !isStill(), dt);
     };
 
-    const loop = (now: number) => {
+    const stop = () => {
+      unsubscribe?.();
+      unsubscribe = null;
+    };
+
+    // Animated: redraw every frame (capped at `fps`). Still: one static frame, then leave the loop.
+    const onFrame = (now: number) => {
+      if (isStill()) {
+        stop();
+        render(now);
+        return;
+      }
       // Small tolerance so a 60 Hz display still hits e.g. 12 fps evenly.
       if (now - lastFrame >= frameGap - 1) {
         lastFrame = now;
         render(now);
       }
-      frameId = requestAnimationFrame(loop);
     };
 
-    const stop = () => cancelAnimationFrame(frameId);
-
-    // Animated: redraw every frame (capped at `fps`). Still: one static frame.
     const start = () => {
       stop();
       if (document.hidden || !onScreen) return;
       lastFrame = -Infinity;
       lastDraw = -1;
-      frameId = requestAnimationFrame(isStill() ? render : loop);
+      unsubscribe = frameLoop.subscribe(onFrame);
     };
     restartRef.current = start;
 

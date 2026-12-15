@@ -40,6 +40,33 @@ export interface Population {
   readonly fireflies: number;
 }
 
+/** What the browser says about the device; either value may be missing. */
+export interface DeviceHints {
+  /** `navigator.hardwareConcurrency`: logical CPU cores. */
+  readonly cores?: number;
+  /** `navigator.deviceMemory` (Chromium only): GB, rounded down to a power of two. */
+  readonly memoryGb?: number;
+}
+
+/** At or below either limit a device counts as low-end. */
+export const LOW_END = { cores: 4, memoryGb: 4 } as const;
+
+/**
+ * The spec's population (§4b), halved on low-end devices so the simulation
+ * keeps up there. Unknown hints count as capable.
+ */
+export function populationFor(phone: boolean, device: DeviceHints): Population {
+  const base = phone ? POPULATION.phone : POPULATION.desktop;
+  const lowEnd =
+    (device.cores !== undefined && device.cores <= LOW_END.cores) ||
+    (device.memoryGb !== undefined && device.memoryGb <= LOW_END.memoryGb);
+  if (!lowEnd) return base;
+  return {
+    butterflies: Math.round(base.butterflies / 2),
+    fireflies: Math.round(base.fireflies / 2),
+  };
+}
+
 /** Behaviour numbers; flee radii and speeds are from spec §4b. */
 export const BUTTERFLY = {
   speed: [20, 60],

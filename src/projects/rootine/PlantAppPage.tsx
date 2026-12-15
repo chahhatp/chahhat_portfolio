@@ -1,9 +1,10 @@
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
 
+import { Toaster } from "@/components/ui/sonner";
 import { content } from "@/content";
 import { useDocumentMeta } from "@/lib/useDocumentMeta";
 import { CaseStudyTopBar } from "@/site/caseStudy/CaseStudyTopBar";
@@ -50,6 +51,8 @@ export default function PlantAppPage() {
         <LearnedSection />
         <ProjectPager slug={SLUG} style={ROOTINE_PAGER} />
       </main>
+      {/* Toasts only exist on the two prototype pages, so sonner ships in their lazy chunks. */}
+      <Toaster />
     </div>
   );
 }

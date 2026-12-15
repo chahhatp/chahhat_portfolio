@@ -8,14 +8,16 @@ import { WORK_PROJECTS } from "./workProjects";
 
 const copy = content.caseStudy;
 
-function renderAt(path: string) {
+/** Case studies are lazy routes: resolves once the page's heading is in. */
+async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(<RouterProvider router={router} />);
+  await screen.findByRole("heading", { level: 1 });
 }
 
 describe.each(WORK_PROJECTS.map((p) => [p.title, p] as const))("%s case study", (_, project) => {
-  it("has the header: cover, title, result and facts", () => {
-    renderAt(project.route);
+  it("has the header: cover, title, result and facts", async () => {
+    await renderAt(project.route);
     expect(screen.getByRole("heading", { level: 1, name: project.title })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: project.coverAlt })).toHaveAttribute(
       "src",
@@ -27,16 +29,16 @@ describe.each(WORK_PROJECTS.map((p) => [p.title, p] as const))("%s case study", 
     for (const tool of project.tools) expect(within(facts).getByText(tool)).toBeInTheDocument();
   });
 
-  it("has the four sections and the confidentiality note", () => {
-    renderAt(project.route);
+  it("has the four sections and the confidentiality note", async () => {
+    await renderAt(project.route);
     for (const title of Object.values(copy.sections)) {
       expect(screen.getByRole("heading", { level: 2, name: title })).toBeInTheDocument();
     }
     expect(screen.getByText(copy.confidential)).toBeInTheDocument();
   });
 
-  it("draws every listed visual with its caption, marked as sample data", () => {
-    renderAt(project.route);
+  it("draws every listed visual with its caption, marked as sample data", async () => {
+    await renderAt(project.route);
     const figures = screen.getAllByRole("figure");
     expect(figures).toHaveLength(project.visuals.length);
     project.visuals.forEach((visual, i) => {
@@ -47,22 +49,22 @@ describe.each(WORK_PROJECTS.map((p) => [p.title, p] as const))("%s case study", 
     });
   });
 
-  it("sets the page title", () => {
-    renderAt(project.route);
+  it("sets the page title", async () => {
+    await renderAt(project.route);
     expect(document.title).toBe(`${project.title}${copy.titleSuffix}`);
   });
 
-  it("links back to the work section on the home page", () => {
-    renderAt(project.route);
+  it("links back to the work section on the home page", async () => {
+    await renderAt(project.route);
     expect(screen.getByRole("link", { name: copy.allWork })).toHaveAttribute("href", "/#work");
     expect(screen.getByRole("link", { name: copy.backToAll })).toHaveAttribute("href", "/#work");
   });
 });
 
 describe("case-study pager", () => {
-  it("goes through the projects in content order without wrapping", () => {
+  it("goes through the projects in content order without wrapping", async () => {
     const [first, second] = content.projects;
-    renderAt(first.route);
+    await renderAt(first.route);
     const pager = screen.getByRole("navigation", { name: copy.pagerLabel });
     expect(within(pager).queryByRole("link", { name: new RegExp(copy.previous) })).toBeNull();
     expect(

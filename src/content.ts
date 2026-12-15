@@ -880,4 +880,6 @@ const shapes = PATTERNS[settings.pattern](
     pageTitle: "Page not found · Chahhat Pandit",
     homeLink: "Back to the garden",
   },
+  // Not in spec §10: shown while a case-study page's code loads on a first visit.
+  routeLoading: "Loading…",
 };
