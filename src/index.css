@@ -182,3 +182,10 @@
     @apply bg-background font-body text-foreground;
   }
 }
+
+/* Spec §7: the pixel cursor layer replaces the system cursor while it is drawn
+   (fine pointers only; CustomCursor adds and removes this class). */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}

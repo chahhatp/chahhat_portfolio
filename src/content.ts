@@ -295,6 +295,10 @@ export const content = {
   },
   resumeUrl: "/resume.pdf",
   sourceUrl: "[GitHub link to this site's code]",
+  // Not in spec §10: label for the cursor switch (spec §7).
+  cursor: {
+    normalCursor: "Normal cursor",
+  },
   // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.
   notFound: {
     title: "This butterfly flew away",

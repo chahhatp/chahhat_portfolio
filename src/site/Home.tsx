@@ -1,5 +1,6 @@
 import { content } from "@/content";
 import { Creatures } from "@/site/creatures/Creatures";
+import { CustomCursor } from "@/site/cursor/CustomCursor";
 import { AVOID_MARKER } from "@/site/creatures/markers";
 import { GardenCanvas } from "@/site/garden/GardenCanvas";
 import { MeadowCanvas } from "@/site/meadow/MeadowCanvas";
@@ -21,6 +22,7 @@ export default function Home() {
         <GardenCanvas />
       </main>
       <Creatures />
+      <CustomCursor />
     </>
   );
 }
