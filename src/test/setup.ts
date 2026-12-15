@@ -13,3 +13,10 @@ globalThis.ResizeObserver ??= ResizeObserverStub;
 afterEach(() => {
   cleanup();
 });
+
+// jsdom has no canvas backend; returning null lets canvas components bail out
+// quietly instead of logging "Not implemented" errors.
+Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+  configurable: true,
+  value: () => null,
+});
