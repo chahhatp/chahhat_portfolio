@@ -25,7 +25,7 @@ export function CaseStudyHeader({ project }: { project: CaseStudyFacts }) {
         alt={project.coverAlt}
         width={320}
         height={180}
-        className="aspect-video w-full border-4 border-foreground [image-rendering:pixelated]"
+        className="h-auto w-full border-4 border-foreground [image-rendering:pixelated]"
       />
       <h1 className="mt-6 font-heading text-4xl font-bold md:text-5xl">{project.title}</h1>
       <p className="mt-3 text-lg font-bold">{project.result}</p>

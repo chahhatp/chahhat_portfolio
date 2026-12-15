@@ -64,14 +64,27 @@ export function SegmentedStates() {
 
 /** The title Input at rest, focused and at its 22-character limit. */
 export function TextFieldStates() {
-  const { value, limitValue, states } = copy.textField;
+  const { title, value, limitValue, states } = copy.textField;
+  // Read-only demos still need a name; the visible value carries the state too.
+  const label = (state: string) => `${title}: ${state}`;
   return (
     <div className="space-y-3">
-      <Input readOnly value={`${value} · ${states.default}`} className="bg-card" />
-      <Input readOnly value={`${value} · ${states.focus}`} className={cn("bg-card", FOCUS)} />
+      <Input
+        readOnly
+        aria-label={label(states.default)}
+        value={`${value} · ${states.default}`}
+        className="bg-card"
+      />
+      <Input
+        readOnly
+        aria-label={label(states.focus)}
+        value={`${value} · ${states.focus}`}
+        className={cn("bg-card", FOCUS)}
+      />
       <Input
         readOnly
         aria-invalid
+        aria-label={label(states.limit)}
         value={`${limitValue.length}/${TITLE_LIMIT} · ${states.limit}`}
         className="bg-card text-destructive"
       />

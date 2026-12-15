@@ -15,10 +15,11 @@ export function StickyBar() {
   if (!visible) return null;
 
   return (
-    <div className="theme-pixel fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-40 flex justify-center bg-transparent px-3">
+    // The full-width strip lets clicks through; only the pill itself catches them.
+    <div className="theme-pixel pointer-events-none fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-40 flex justify-center bg-transparent px-3">
       <nav
         aria-label={content.nav.stickyLabel}
-        className="flex items-center gap-2 rounded-full border-4 border-foreground bg-card px-3 py-1 shadow-[4px_4px_0_var(--foreground)]"
+        className="pointer-events-auto flex items-center gap-2 rounded-full border-4 border-foreground bg-card px-3 py-1 shadow-[4px_4px_0_var(--foreground)]"
       >
         <HomeBadge className="hidden md:inline-flex" />
         <ul className="flex items-center gap-1">

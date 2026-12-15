@@ -25,6 +25,10 @@ describe("glass stays readable (≥ 4.5:1 whatever is behind it)", () => {
     expect(onGlass(text.mutedOnLight, glass.light, behind)).toBeGreaterThanOrEqual(AA);
     expect(onGlass(text.errorOnLight, glass.light, behind)).toBeGreaterThanOrEqual(AA);
   });
+
+  it.each([ground, ...pageLeaves])("moss eyebrow on light glass over the page's %s", (behind) => {
+    expect(onGlass(palette.moss, glass.light, behind)).toBeGreaterThanOrEqual(AA);
+  });
 });
 
 describe("phone screen", () => {

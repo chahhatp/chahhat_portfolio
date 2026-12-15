@@ -42,7 +42,7 @@ export function VisualSystemSection() {
 
         <div className="flex flex-col gap-5">
           <div className="glass-light rounded-[var(--radius)] p-5 md:p-7">
-            <h3 className={cn(EYEBROW, "text-leaf")}>{copy.recipe.title}</h3>
+            <h3 className={cn(EYEBROW, "text-moss")}>{copy.recipe.title}</h3>
             <p className="mt-3 text-sm leading-relaxed">{copy.recipe.body}</p>
           </div>
           <div className={GLASS_CARD}>
