@@ -22,6 +22,8 @@ const buttonVariants = cva(
         // Frosted surface for the Rootine glass UI (blur 21px, 1px border).
         glass:
           "min-h-11 border bg-card text-card-foreground backdrop-blur-[21px] hover:bg-accent hover:text-accent-foreground",
+        // Poster Studio's yellow secondary action (Shuffle, "Read it on GitHub").
+        highlight: "border border-foreground bg-highlight text-foreground hover:bg-highlight/80",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

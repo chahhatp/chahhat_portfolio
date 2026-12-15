@@ -17,9 +17,10 @@ describe("routes", () => {
 
   it.each(content.projects.map((p) => [p.route, p.title]))(
     "renders %s with its title",
-    (route, title) => {
+    async (route, title) => {
       renderAt(route);
-      expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
+      // Some project pages are lazy-loaded, so wait for the heading.
+      expect(await screen.findByRole("heading", { level: 1, name: title })).toBeInTheDocument();
     },
   );
 

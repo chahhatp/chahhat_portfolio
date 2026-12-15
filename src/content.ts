@@ -485,6 +485,170 @@ export const content = {
     sampleData: "Sample data",
     titleSuffix: " · Chahhat Pandit",
   },
+  // Poster Studio page copy, from the approved board (docs/designs/02-poster-studio-desktop.png).
+  posterStudio: {
+    topBar: "Chahhat Pandit · Personal project",
+    eyebrow: "Personal project · UI/UX design + development",
+    tagline: "Make a poster from rules, not brushes.",
+    intro:
+      "A small web tool I designed and built. Pick a pattern, a palette and a seed, and the poster draws itself. Every poster has a number, so the same settings always make the same poster.",
+    codeLink: "View the code on GitHub",
+    codeUrl: "[GitHub link to src/projects/poster-studio]",
+    tool: {
+      label: "Poster Studio, a working tool",
+      appName: "Poster Studio",
+      undo: "Undo",
+      exportPng: "Export PNG",
+      exported: "Exported",
+      exportFailed: "Couldn't export the poster. Please try again.",
+      controls: "Controls",
+      controlsTitle: "Poster controls",
+      controlsDescription: "Pattern, palette, density, seed and title.",
+      pattern: "Pattern",
+      patterns: { dots: "Golden dots", waves: "Waves", tiles: "Tiles" },
+      palette: "Palette",
+      palettes: { garden: "Garden", shirty: "Shirty", rootine: "Rootine", mono: "Mono" },
+      density: "Density",
+      seed: "Seed",
+      seedPrefix: "No.",
+      seedError: "Use a whole number from 0 to 9999.",
+      shuffle: "Shuffle",
+      title: "Title",
+      characters: "characters",
+      limitReached: "limit reached",
+      guides: "Show golden-ratio guides",
+      posterLabel: "Poster preview",
+    },
+    problem: {
+      eyebrow: "The problem",
+      title: "Generative art lives in code",
+      cards: [
+        {
+          title: "What I saw",
+          body: "Tools for pattern art are either code editors or sliders with no limits. Designers bounce off the first; the second makes mush.",
+        },
+        {
+          title: "Research",
+          body: "[How many designers and developers you spoke to, and the 2–3 things they said most.]",
+        },
+        {
+          title: "The goal",
+          body: "A good-looking poster in under a minute, with only five controls and no wrong answers.",
+        },
+      ],
+    },
+    personas: {
+      eyebrow: "Who it's for",
+      sketch: "Sketch",
+      note: "Proto-persona · [confirm with interviews]",
+      items: [
+        {
+          name: "The design student",
+          body: "Wants striking posters for a portfolio, can't code. Needs: start from something good, then make it hers.",
+        },
+        {
+          name: "The developer",
+          body: "Wants a nice header image for a blog or a talk. Needs: fast, and the same result every time.",
+        },
+      ],
+    },
+    decisions: {
+      eyebrow: "Design decisions",
+      title: "Five choices that shaped it",
+      items: [
+        {
+          title: "The seed is visible",
+          body: '"No. 0042" is printed on the poster, so a result can always be found again.',
+        },
+        {
+          title: "Five controls only",
+          body: "Pattern, palette, density, seed, title. Every combination looks intentional.",
+        },
+        {
+          title: "Undo everything",
+          body: "Shuffling is scary if you lose a good one. Undo makes exploring safe.",
+        },
+        {
+          title: 'Live, never "apply"',
+          body: "The poster redraws as you move the slider, so cause and effect are obvious.",
+        },
+        {
+          title: "Guides on demand",
+          body: "Golden-ratio guides teach layout without cluttering the poster.",
+        },
+      ],
+    },
+    flow: {
+      eyebrow: "Flow, wireframes, testing",
+      label: "User flow",
+      steps: [
+        "Pick a pattern",
+        "Pick a palette",
+        "Shuffle until it clicks",
+        "Add a title",
+        "Export",
+      ],
+      slots: ["Paper sketches", "Low-fi wireframes", "Figma iterations"],
+      table: {
+        caption: "Usability test results",
+        headers: ["Usability task", "Completed", "What I changed"],
+        rows: [
+          ["Make a poster you'd share", "[x / 5]", "[e.g. added Undo after testers lost a poster]"],
+          ["Get back to an earlier poster", "[x / 5]", "[...]"],
+          ["Export it", "[x / 5]", "[...]"],
+        ],
+      },
+    },
+    designSystem: {
+      eyebrow: "Design system",
+      title: "Components, with every state",
+      button: {
+        title: "Button",
+        label: "Export",
+        secondary: "Undo",
+        states: { default: "Default", hover: "Hover", focus: "Focus", disabled: "Disabled" },
+      },
+      segmented: {
+        title: "Segmented control",
+        items: ["Selected", "Rest", "Hover"],
+        note: "One choice at a time, announced as a radio group.",
+      },
+      textField: {
+        title: "Text field",
+        value: "Golden hour",
+        states: { default: "default", focus: "focus", limit: "limit" },
+        limitValue: "Golden hour by the sea",
+      },
+      tokens: {
+        title: "Tokens",
+        note: "Signal blue #2D4BFF · Highlight #FFD23F · Paper #F4F1EA. Bricolage Grotesque for display, IBM Plex for the UI. Radius 8, borders 1px ink.",
+      },
+    },
+    code: {
+      eyebrow: "The code",
+      title: "Same seed, same poster",
+      body: "A seeded random generator means a poster is just its settings. The UI is three React components; each pattern is a pure function from settings to SVG shapes, which makes them easy to test.",
+      link: "Read it on GitHub",
+      snippet: `<PosterStudio>
+  <Toolbar onUndo onExport />
+  <ControlPanel settings onChange />
+  <PosterCanvas settings guides />
+</PosterStudio>
+
+const rng = createRng(settings.seed); // mulberry32
+const shapes = PATTERNS[settings.pattern](
+  { density, colors, box }, rng,
+); // pure: same input, same poster`,
+    },
+    learned: {
+      eyebrow: "What I learned",
+      items: [
+        { title: "Limits make it creative", body: "[Your lesson]" },
+        { title: "Undo is a feature", body: "[Your lesson]" },
+        { title: "[Third lesson]", body: "[Your lesson]" },
+      ],
+    },
+  },
   // For absolute Open Graph image URLs once the site is live (spec §2b).
   siteUrl: "[live site URL]",
   // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.

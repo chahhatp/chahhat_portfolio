@@ -17,20 +17,35 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
     ]
   : [];
 
+// Personal projects with their own fonts and code load on demand, so the home
+// page bundle stays small.
+const lazyProjects: Record<string, RouteObject["lazy"]> = {
+  "poster-studio": async () => ({
+    Component: (await import("@/projects/poster-studio/PosterStudioPage")).default,
+  }),
+};
+
+function projectRoute(project: (typeof content.projects)[number]): RouteObject {
+  const lazy = lazyProjects[project.slug];
+  // Nothing to show while the chunk loads on a first visit; it's quick.
+  if (lazy) return { path: project.route, lazy, HydrateFallback: () => null };
+  return {
+    path: project.route,
+    element:
+      project.group === "work" ? (
+        <OfficeCaseStudy slug={project.slug} />
+      ) : (
+        <CaseStudyPlaceholder slug={project.slug} />
+      ),
+  };
+}
+
 export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
     children: [
       { path: "/", element: <Home /> },
-      ...content.projects.map((project) => ({
-        path: project.route,
-        element:
-          project.group === "work" ? (
-            <OfficeCaseStudy slug={project.slug} />
-          ) : (
-            <CaseStudyPlaceholder slug={project.slug} />
-          ),
-      })),
+      ...content.projects.map(projectRoute),
       ...devRoutes,
       { path: "*", element: <NotFound /> },
     ],

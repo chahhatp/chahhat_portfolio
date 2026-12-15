@@ -116,7 +116,9 @@
 .theme-studio {
   --theme-font-heading: "Bricolage Grotesque", system-ui, sans-serif;
   --theme-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --theme-font-code: "IBM Plex Mono", ui-monospace, monospace;
   --radius: 8px;
+  --highlight: #ffd23f;
   --background: #f4f1ea;
   --foreground: #161616;
   --card: #ffffff;
@@ -142,6 +144,9 @@
   --font-mono: "Space Mono", ui-monospace, monospace;
   --font-heading: var(--theme-font-heading);
   --font-body: var(--theme-font-body);
+  /* Code and file names: the theme's mono face, Space Mono where none is set. */
+  --font-code: var(--theme-font-code, "Space Mono", ui-monospace, monospace);
+  --color-highlight: var(--highlight);
   /*
    * Same steps as shadcn, but safe at both ends: radius 0 (pixel) stays
    * square, and a pill radius (shirty) doesn't turn cards into ovals.
