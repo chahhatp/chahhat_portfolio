@@ -1,12 +1,13 @@
 import { ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { VariantProps } from "class-variance-authority";
+import { Button, type buttonVariants } from "@/components/ui/button";
 import { isPlaceholder } from "@/lib/placeholder";
 import { cn } from "@/lib/utils";
 
 interface GithubLinkProps {
   label: string;
   url: string;
-  variant?: "default" | "highlight";
+  variant?: VariantProps<typeof buttonVariants>["variant"];
   /** Layout classes, used in both states. */
   className?: string;
   /** Extra classes for the button, once it is a real link. */

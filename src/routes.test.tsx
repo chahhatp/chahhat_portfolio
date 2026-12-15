@@ -15,7 +15,8 @@ describe("routes", () => {
     expect(screen.getByRole("heading", { level: 1, name: content.name })).toBeInTheDocument();
   });
 
-  it.each(content.projects.map((p) => [p.route, p.title]))(
+  // Rootine leads with its app name, as on the board; the rest lead with the project title.
+  it.each(content.projects.map((p) => [p.route, p.appName ?? p.title]))(
     "renders %s with its title",
     async (route, title) => {
       renderAt(route);

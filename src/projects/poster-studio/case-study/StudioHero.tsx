@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { content } from "@/content";
-import { GithubLink } from "./GithubLink";
+import { GithubLink } from "@/site/caseStudy/GithubLink";
 
 const copy = content.posterStudio;
 const labels = content.caseStudy.facts;

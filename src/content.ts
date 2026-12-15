@@ -649,6 +649,229 @@ const shapes = PATTERNS[settings.pattern](
       ],
     },
   },
+  // Rootine page copy, from the approved board (docs/designs/04-rootine-desktop.png).
+  rootine: {
+    topBar: "Chahhat Pandit · Personal project",
+    eyebrow: "Personal project · Product design",
+    tagline: "Water on time, every time.",
+    intro:
+      "A plant-care app that knows when each plant is thirsty, so you don't have to remember. I took it from interviews to flows to a glass UI in greens and browns, then built the clickable prototype in React.",
+    hint: "The phone works: water a plant, open one, or add your own.",
+    codeUrl: "[GitHub link to src/projects/rootine]",
+    app: {
+      label: "Rootine, a working prototype",
+      clock: "9:41",
+      greetings: { morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening" },
+      todayTitle: "Today",
+      progress: "{done} of {total} watered today",
+      nothingDue: "Nothing to water today",
+      listLabel: "Your plants",
+      water: "Water",
+      waterLabel: "Water {name}",
+      done: "Done",
+      status: {
+        late: { one: "Thirsty · {n} day late", other: "Thirsty · {n} days late" },
+        due: "Due today",
+        upcoming: { one: "Next in {n} day", other: "Next in {n} days" },
+        done: "Watered just now",
+      },
+      tabs: { label: "Rootine", today: "Today", add: "+ Add plant" },
+      detail: {
+        back: "Back to Today",
+        moisture: "Moisture",
+        moistureNote: "estimated from the schedule",
+        every: "Every",
+        days: "{n} days",
+        amount: "Amount",
+        light: "Light",
+        tip: "Tip",
+        waterNow: "Water now",
+        wateredNow: "Watered today",
+      },
+      add: {
+        title: "Add a plant",
+        nameLabel: "What's it called?",
+        namePlaceholder: "e.g. Kitchen basil",
+        nameError: "Give your plant a name first.",
+        interval: "Water every",
+        intervalHint: "We'll count from today, so water it when you bring it home.",
+        submit: "Add plant",
+        newPlant: {
+          amount: "Not set yet",
+          light: "Not set yet",
+          tip: "Add care notes once you get to know it.",
+        },
+      },
+      toasts: { watered: "{name} watered", added: "{name} added" },
+      // Demo garden: `wateredDaysAgo` is counted back from the visitor's today.
+      demoPlants: [
+        {
+          name: "Boston fern",
+          everyDays: 3,
+          wateredDaysAgo: 4,
+          amount: "A good soak",
+          light: "Bright, indirect",
+          tip: "Likes humid air: mist the fronds or stand it on a tray of wet pebbles.",
+        },
+        {
+          name: "Monstera",
+          everyDays: 7,
+          wateredDaysAgo: 7,
+          amount: "About 500 ml",
+          light: "Bright, indirect",
+          tip: "Let the top few centimetres of soil dry out before you water.",
+        },
+        {
+          name: "Pothos",
+          everyDays: 5,
+          wateredDaysAgo: 5,
+          amount: "About 250 ml",
+          light: "Low to bright",
+          tip: "Droopy leaves mean it's thirsty. It perks up within hours.",
+        },
+        {
+          name: "Snake plant",
+          everyDays: 14,
+          wateredDaysAgo: 4,
+          amount: "A small cup",
+          light: "Anywhere",
+          tip: "Less is more: soggy soil is the one thing that really hurts it.",
+        },
+      ],
+    },
+    problem: [
+      {
+        eyebrow: "The problem",
+        title: "Too much, too little",
+        body: "Every plant needs water on its own schedule. People forget some and drown others. [Add what your interviews found.]",
+      },
+      {
+        eyebrow: "Research",
+        title: "[5] plant owners",
+        body: "[How you found them, what you asked, and the 2–3 things you heard most.]",
+      },
+      {
+        eyebrow: "The goal",
+        title: "One tap a day",
+        body: "Open the app, see who's thirsty, water, tap. Everything else can wait for the plant's own page.",
+      },
+    ],
+    flow: {
+      eyebrow: "User flow",
+      title: "From reminder to watered",
+      steps: [
+        { title: "Morning nudge", note: '"3 plants are thirsty"' },
+        { title: "Today list", note: "Thirsty first" },
+        { title: "Water + tap", note: "Schedule resets" },
+        { title: "Plant page", note: "Moisture, light, tips" },
+      ],
+      slots: ["Paper sketches", "Wireframes", "Usability test notes"],
+    },
+    personas: {
+      eyebrow: "Who it's for",
+      sketch: "Sketch",
+      note: "Proto-persona · [confirm with interviews]",
+      items: [
+        {
+          name: "The busy beginner",
+          body: "Bought three plants for her first flat. Forgets them in a busy week, then overwaters to make up for it.",
+        },
+        {
+          name: "The plant parent",
+          body: "Twenty plants, each with its own needs. Keeps notes in her phone and still mixes them up.",
+        },
+      ],
+    },
+    decisions: {
+      eyebrow: "Design decisions",
+      title: "Small choices, calmer plants",
+      items: [
+        {
+          title: "Thirsty first",
+          body: "The list sorts by how late each plant is, so the one that needs you most is always on top.",
+        },
+        {
+          title: "Kind, not guilty",
+          body: '"Thirsty · 1 day late", never red alarms. People forget plants; the app shouldn\'t scold them.',
+        },
+        {
+          title: "One button per row",
+          body: "Only due plants get a Water button. Everything else is quiet, so there's nothing to misread.",
+        },
+        {
+          title: "Progress you can feel",
+          body: '"2 of 3 watered today" fills as you go. Finishing the list feels like a small win.',
+        },
+      ],
+      table: {
+        caption: "Usability test results",
+        headers: ["Usability task", "Completed", "What I changed"],
+        rows: [
+          ["Water everything that's due", "[x / 5]", "[...]"],
+          ["Find out how much light the fern needs", "[x / 5]", "[...]"],
+          ["Add a new plant", "[x / 5]", "[...]"],
+        ],
+      },
+    },
+    states: {
+      eyebrow: "Components and states",
+      title: "One plant row, four moods",
+      rowsLabel: "The plant row: thirsty, due, done, upcoming",
+      button: { default: "Default", pressed: "Pressed", focus: "Focus", completed: "Completed" },
+      fieldLabel: "Name field with its error",
+    },
+    visual: {
+      eyebrow: "Visual system",
+      title: "Frosted glass over a garden",
+      swatchesTitle: "Greens grow, browns hold",
+      swatches: [
+        { key: "moss", name: "Moss", role: "" },
+        { key: "leaf", name: "Leaf", role: "actions" },
+        { key: "fern", name: "Fern", role: "" },
+        { key: "sage", name: "Sage", role: "" },
+        { key: "bark", name: "Bark", role: "text" },
+        { key: "soil", name: "Soil", role: "" },
+        { key: "clay", name: "Clay", role: "pots" },
+        { key: "linen", name: "Linen", role: "glass" },
+      ],
+      recipe: {
+        title: "The glass recipe",
+        body: "Linen at 78% opacity · 21px blur · 1px white edge at 60%. Dark glass: the garden ground at 50%.",
+      },
+      readable: {
+        title: "Glass that stays readable",
+        body: "Glass is pretty but risky. Text never sits on thin glass: light cards are 78% opaque with bark text, dark ones 50% opaque with linen text, so every line passes 4.5:1 whatever's behind it. A test checks it.",
+      },
+      type: {
+        title: "Instrument Serif",
+        body: "for names and moments; Manrope for everything you tap.",
+      },
+    },
+    code: {
+      eyebrow: "Built, not just drawn",
+      title: "A real React prototype",
+      body: 'The prototype runs on real schedule logic: each plant stores how often it needs water and when it last got some, and "thirsty" is worked out from that. The glass recipe lives in tokens, so Figma and code stay in step.',
+      link: "View the code on GitHub",
+      prototypeLink: "Open the live prototype",
+      snippet: `const isThirsty = (plant, today) =>
+  daysSince(plant.lastWatered, today)
+    >= plant.everyDays;
+
+.glass-light {
+  background: rgb(244 239 227 / 0.78);
+  backdrop-filter: blur(21px);
+  border: 1px solid rgb(255 255 255 / 0.6);
+}`,
+    },
+    learned: {
+      eyebrow: "What I learned",
+      items: [
+        { title: "One job on the home screen", body: "[Your lesson]" },
+        { title: "Glass needs rules", body: "[Your lesson]" },
+        { title: "[Third lesson]", body: "[Your lesson]" },
+      ],
+    },
+  },
   // For absolute Open Graph image URLs once the site is live (spec §2b).
   siteUrl: "[live site URL]",
   // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.

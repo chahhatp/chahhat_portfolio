@@ -1,5 +1,5 @@
 import { content } from "@/content";
-import { GithubLink } from "./GithubLink";
+import { GithubLink } from "@/site/caseStudy/GithubLink";
 import { SectionHeading } from "./SectionHeading";
 
 const copy = content.posterStudio.code;

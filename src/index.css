@@ -103,13 +103,22 @@
   --secondary: #a9c49a;
   --secondary-foreground: #2a1d12;
   --muted: rgb(244 239 227 / 0.12);
-  --muted-foreground: #cfc8b6;
+  --muted-foreground: #ddd6c6; /* 4.9:1 on dark glass even over clay */
   --accent: #a9c49a;
   --accent-foreground: #2a1d12;
   --destructive: #ffb3a1; /* the default red is 3.3:1 on this ground */
   --border: rgb(244 239 227 / 0.28);
   --input: rgb(244 239 227 / 0.28);
   --ring: #f4efe3;
+  /* Rootine palette (tokens.ts holds the same values for the SVG art and tests). */
+  --moss: #2f4a2a;
+  --leaf: #3f6b33;
+  --fern: #5e8c4a;
+  --sage: #a9c49a;
+  --bark: #2a1d12;
+  --soil: #6b4a2f;
+  --clay: #b9835a;
+  --linen: #f4efe3;
 }
 
 /* Poster Studio: paper, ink, signal blue, 8px corners. */
@@ -147,6 +156,14 @@
   /* Code and file names: the theme's mono face, Space Mono where none is set. */
   --font-code: var(--theme-font-code, "Space Mono", ui-monospace, monospace);
   --color-highlight: var(--highlight);
+  --color-moss: var(--moss);
+  --color-leaf: var(--leaf);
+  --color-fern: var(--fern);
+  --color-sage: var(--sage);
+  --color-bark: var(--bark);
+  --color-soil: var(--soil);
+  --color-clay: var(--clay);
+  --color-linen: var(--linen);
   /*
    * Same steps as shadcn, but safe at both ends: radius 0 (pixel) stays
    * square, and a pill radius (shirty) doesn't turn cards into ovals.
@@ -173,6 +190,36 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
+
+/*
+ * Rootine glass (spec §10, plant-app). Dark glass for page panels; light glass
+ * inside the phone, which also swaps the text tokens for its subtree so shadcn
+ * components on it read bark-on-linen. Contrast is checked in rootine/tokens.test.ts.
+ */
+@utility glass {
+  background-color: rgb(28 38 24 / 0.5);
+  border: 1px solid rgb(244 239 227 / 0.28);
+  color: var(--foreground);
+  backdrop-filter: blur(21px);
+}
+
+@utility glass-light {
+  --foreground: #2a1d12;
+  --card: rgb(244 239 227 / 0.78);
+  --card-foreground: #2a1d12;
+  --muted: rgb(42 29 18 / 0.1);
+  --muted-foreground: #4f3d2e;
+  --accent: #a9c49a;
+  --accent-foreground: #2a1d12;
+  --border: rgb(255 255 255 / 0.6);
+  --input: #4f3d2e;
+  --ring: #2a1d12;
+  --destructive: #8a2416;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  backdrop-filter: blur(21px);
 }
 
 @layer base {

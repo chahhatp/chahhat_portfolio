@@ -23,6 +23,9 @@ const lazyProjects: Record<string, RouteObject["lazy"]> = {
   "poster-studio": async () => ({
     Component: (await import("@/projects/poster-studio/PosterStudioPage")).default,
   }),
+  "plant-app": async () => ({
+    Component: (await import("@/projects/rootine/PlantAppPage")).default,
+  }),
 };
 
 function projectRoute(project: (typeof content.projects)[number]): RouteObject {
