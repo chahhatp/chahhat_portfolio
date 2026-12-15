@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router";
 import { FINE_POINTER_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
+import { useRecruiterMode } from "@/site/recruiter/recruiterContext";
 import { cursorStyleFromParam } from "./cursorPrefs";
 import { CursorLayer } from "./CursorLayer";
 import { NormalCursorSwitch } from "./NormalCursorSwitch";
@@ -7,7 +8,8 @@ import { useNormalCursor } from "./useNormalCursor";
 
 /**
  * Custom cursors (spec §7): only for a fine pointer (mouse or trackpad),
- * never under reduced motion, and off when the visitor picks "Normal cursor".
+ * never under reduced motion or in recruiter mode, and off when the visitor
+ * picks "Normal cursor".
  * `?cursor=frog` swaps in option B.
  */
 export function CustomCursor() {
@@ -15,8 +17,9 @@ export function CustomCursor() {
   const reducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
   const [normalCursor, setNormalCursor] = useNormalCursor();
   const [searchParams] = useSearchParams();
+  const { active: recruiter } = useRecruiterMode();
 
-  if (!finePointer || reducedMotion) return null;
+  if (!finePointer || reducedMotion || recruiter) return null;
   return (
     <>
       {!normalCursor && <CursorLayer style={cursorStyleFromParam(searchParams.get("cursor"))} />}

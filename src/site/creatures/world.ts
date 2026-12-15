@@ -449,3 +449,15 @@ export function stepWorld(world: World, input: WorldInput) {
   run(world.butterflies, stepButterfly);
   run(world.fireflies, stepFirefly);
 }
+
+/** Share of creatures still drawn in recruiter mode (spec §4b: "hides 70%"). */
+export const RECRUITER_SHOWN = 0.3;
+
+/**
+ * Whether creature `index` stays visible when only `shown` of them are drawn.
+ * Spread evenly through the list (3 of every 10 for 0.3), so the ones left are
+ * spread across the page.
+ */
+export function keptWhenThinned(index: number, shown: number = RECRUITER_SHOWN): boolean {
+  return index % 10 < Math.round(shown * 10);
+}

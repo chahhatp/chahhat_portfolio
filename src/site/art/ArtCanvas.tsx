@@ -5,15 +5,17 @@ import { useArtCanvas, type ArtRenderer } from "./useArtCanvas";
 interface ArtCanvasProps<Scene> extends Omit<ComponentProps<"div">, "children" | "aria-hidden"> {
   /** A stable object; see {@link ArtRenderer}. */
   renderer: ArtRenderer<Scene>;
+  /** Hold the art still, as under reduced motion (e.g. recruiter mode). */
+  still?: boolean;
 }
 
 /**
  * Decorative pixel-art canvas: hidden from assistive tech and never blocks a
  * click. Extra props (`className` for positioning, `data-*` markers) go to the wrapper.
  */
-export function ArtCanvas<Scene>({ renderer, className, ...rest }: ArtCanvasProps<Scene>) {
+export function ArtCanvas<Scene>({ renderer, still, className, ...rest }: ArtCanvasProps<Scene>) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  useArtCanvas(canvasRef, renderer);
+  useArtCanvas(canvasRef, renderer, still);
 
   return (
     <div

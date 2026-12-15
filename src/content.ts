@@ -295,6 +295,47 @@ export const content = {
   },
   resumeUrl: "/resume.pdf",
   sourceUrl: "[GitHub link to this site's code]",
+  // Not in spec §10: section headings and nav copy (spec §2, §2a, §2c).
+  sections: {
+    about: "About",
+    skills: "Skills",
+    work: "Selected work",
+    experience: "Experience",
+    contact: "Let's build something",
+  },
+  nav: {
+    home: "Chahhat Pandit, home",
+    links: { about: "About", skills: "Skills", work: "Work", contact: "Contact" },
+    resume: "Résumé",
+    email: "Email",
+    menu: "Menu",
+    menuTitle: "Sections",
+    closeMenu: "Close menu",
+    mainLabel: "Main",
+    stickyLabel: "Quick links",
+  },
+  recruiter: {
+    skipToWork: "⏩ Skip to work",
+    barLabel: "Recruiter mode",
+    links: { work: "Work", experience: "Experience" },
+    exit: "✕ Exit recruiter mode",
+  },
+  // Spec §2 item 8, corrected to match how the site is actually built.
+  howIBuiltThis: {
+    trigger: "How I built this ✦",
+    title: "How I built this",
+    description: "A quick tour of the engineering behind this site.",
+    points: [
+      "React 19 + TypeScript + Vite, styled with Tailwind CSS v4 and shadcn/ui; about 160 KB of gzipped JS",
+      "Scroll-driven day → night: the sky, meadow, creatures and cursors are drawn on <canvas> from hand-made sprite maps",
+      "Organic sky: 2-octave value noise warps the colour lookup, with 4×4 Bayer ordered dithering",
+      "Up to 150 butterflies with wander and flee steering, drawn from a pre-rendered sprite atlas",
+      "Accessibility: reduced-motion mode, touch fallback, keyboard focus, normal-cursor toggle, recruiter mode",
+      "Pure logic is unit-tested with Vitest; lint, tests and build run in GitHub Actions before every deploy",
+    ],
+    sourceLabel: "Source code on GitHub",
+    close: "Close",
+  },
   // Not in spec §10: label for the cursor switch (spec §7).
   cursor: {
     normalCursor: "Normal cursor",

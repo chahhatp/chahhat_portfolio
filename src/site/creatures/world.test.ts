@@ -6,6 +6,7 @@ import {
   FIREFLY,
   createWorld,
   fireflyGlow,
+  keptWhenThinned,
   resizeWorld,
   stepWorld,
   type Butterfly,
@@ -257,5 +258,18 @@ describe("resizeWorld", () => {
     expect(world.butterflies[0].x).toBeCloseTo(first.x / 2);
     expect(world.butterflies[0].y).toBeCloseTo(first.y * 2);
     expect(world.butterflies[0].homeY).toBeCloseTo(first.homeY * 2);
+  });
+});
+
+describe("keptWhenThinned", () => {
+  it("keeps 30% of creatures, spread through the list", () => {
+    const kept = Array.from({ length: 150 }, (_, i) => i).filter((i) => keptWhenThinned(i));
+    expect(kept).toHaveLength(45);
+    expect(kept.slice(0, 4)).toEqual([0, 1, 2, 10]);
+  });
+
+  it("keeps everything at 1 and nothing at 0", () => {
+    expect(keptWhenThinned(7, 1)).toBe(true);
+    expect(keptWhenThinned(0, 0)).toBe(false);
   });
 });

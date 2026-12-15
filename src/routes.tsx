@@ -3,6 +3,7 @@ import { content } from "@/content";
 import CaseStudyPlaceholder from "@/site/CaseStudyPlaceholder";
 import Home from "@/site/Home";
 import NotFound from "@/site/NotFound";
+import RootLayout from "@/site/RootLayout";
 
 // Dev-only pages. `import.meta.env.DEV` is false in production builds, so Vite
 // drops this branch and the lazy chunk never ships to GitHub Pages.
@@ -16,11 +17,16 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
   : [];
 
 export const routes: RouteObject[] = [
-  { path: "/", element: <Home /> },
-  ...content.projects.map((project) => ({
-    path: project.route,
-    element: <CaseStudyPlaceholder slug={project.slug} />,
-  })),
-  ...devRoutes,
-  { path: "*", element: <NotFound /> },
+  {
+    element: <RootLayout />,
+    children: [
+      { path: "/", element: <Home /> },
+      ...content.projects.map((project) => ({
+        path: project.route,
+        element: <CaseStudyPlaceholder slug={project.slug} />,
+      })),
+      ...devRoutes,
+      { path: "*", element: <NotFound /> },
+    ],
+  },
 ];

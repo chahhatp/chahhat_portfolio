@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { ART_PX_DESKTOP, ART_PX_PHONE, DESKTOP_QUERY } from "./pixels";
 
 export interface ArtSize {
@@ -45,13 +45,24 @@ const RESIZE_DEBOUNCE_MS = 150;
 /**
  * Runs a pixel-art canvas: art-pixel sizing with crisp scaling, a
  * requestAnimationFrame loop that pauses while the tab is hidden or the
- * canvas is off screen, one static frame under `prefers-reduced-motion`,
- * and full cleanup on unmount.
+ * canvas is off screen, one static frame under `prefers-reduced-motion` or
+ * while `still` is set (redrawn on scroll for scroll-following art), and
+ * full cleanup on unmount.
  */
 export function useArtCanvas<Scene>(
   canvasRef: RefObject<HTMLCanvasElement | null>,
   renderer: ArtRenderer<Scene>,
+  still = false,
 ) {
+  // Read inside the loop, so pausing never tears down the canvas or its scene.
+  const stillRef = useRef(still);
+  const restartRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    stillRef.current = still;
+    restartRef.current?.();
+  }, [still]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -68,10 +79,13 @@ export function useArtCanvas<Scene>(
     let lastDraw = -1;
     let resizeTimer = 0;
 
+    // Reduced motion, or paused by the page (recruiter mode): draw still frames only.
+    const isStill = () => reducedMotion.matches || stillRef.current;
+
     const render = (now: number) => {
       const dt = lastDraw < 0 ? 0 : Math.min(MAX_FRAME_DT, (now - lastDraw) / 1000);
       lastDraw = now;
-      if (scene) renderer.draw(ctx, scene, now / 1000, !reducedMotion.matches, dt);
+      if (scene) renderer.draw(ctx, scene, now / 1000, !isStill(), dt);
     };
 
     const loop = (now: number) => {
@@ -85,14 +99,15 @@ export function useArtCanvas<Scene>(
 
     const stop = () => cancelAnimationFrame(frameId);
 
-    // Animated: redraw every frame (capped at `fps`). Reduced motion: one static frame.
+    // Animated: redraw every frame (capped at `fps`). Still: one static frame.
     const start = () => {
       stop();
       if (document.hidden || !onScreen) return;
       lastFrame = -Infinity;
       lastDraw = -1;
-      frameId = requestAnimationFrame(reducedMotion.matches ? render : loop);
+      frameId = requestAnimationFrame(isStill() ? render : loop);
     };
+    restartRef.current = start;
 
     const build = () => {
       const nextScale = currentArtScale();
@@ -117,7 +132,7 @@ export function useArtCanvas<Scene>(
       resizeTimer = window.setTimeout(build, RESIZE_DEBOUNCE_MS);
     };
     const onScroll = () => {
-      if (reducedMotion.matches) start();
+      if (isStill()) start();
     };
     const onVisibility = () => (document.hidden ? stop() : start());
 
@@ -139,6 +154,7 @@ export function useArtCanvas<Scene>(
     reducedMotion.addEventListener("change", start);
 
     return () => {
+      restartRef.current = null;
       detach?.();
       stop();
       window.clearTimeout(resizeTimer);

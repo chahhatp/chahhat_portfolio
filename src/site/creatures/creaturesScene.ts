@@ -45,6 +45,7 @@ import {
   resizeWorld,
   stepWorld,
   type World,
+  keptWhenThinned,
 } from "./world";
 
 /** Opacity over text cards so the text stays readable (spec §4b). */
@@ -153,14 +154,16 @@ function drawCreatures(
   scrollY: number,
   time: number,
   animate: boolean,
+  thinned: boolean,
 ) {
   const { world, scale } = scene;
+  const shown = (index: number) => !thinned || keptWhenThinned(index);
   const top = scrollY - DRAW_MARGIN;
   const bottom = scrollY + window.innerHeight + DRAW_MARGIN;
   const fade = (x: number, y: number) => (overAny(input.cards, { x, y }) ? OVER_CARD_ALPHA : 1);
 
-  for (const f of world.fireflies) {
-    if (f.y < top || f.y > bottom) continue;
+  world.fireflies.forEach((f, index) => {
+    if (f.y < top || f.y > bottom || !shown(index)) return;
     const darkness = darknessAt(f.y, world.height);
     const cardFade = fade(f.x, f.y);
     const glow = animate ? fireflyGlow(f) : STILL_GLOW;
@@ -180,10 +183,10 @@ function drawCreatures(
       mirrored: f.mirrored,
     };
     drawFrame(ctx, scene.fireflies, fireflyFrame(state), x, y);
-  }
+  });
 
-  for (const b of world.butterflies) {
-    if (b.y < top || b.y > bottom) continue;
+  world.butterflies.forEach((b, index) => {
+    if (b.y < top || b.y > bottom || !shown(index)) return;
     const y = b.y - scrollY + (animate ? bobOffset(b, time) : 0);
     ctx.globalAlpha = butterflyBrightness(darknessAt(b.y, world.height)) * fade(b.x, b.y);
     drawFrame(
@@ -193,16 +196,25 @@ function drawCreatures(
       Math.round(b.x / scale),
       Math.round(y / scale),
     );
-  }
+  });
 
   drawRipples(ctx, scene, scrollY);
   ctx.globalAlpha = 1;
 }
 
+export interface CreaturesRenderer extends ArtRenderer<CreaturesScene> {
+  /** Recruiter mode: draw only 30% of the creatures (`RECRUITER_SHOWN`). */
+  setThinned(thinned: boolean): void;
+}
+
 /** The overlay's renderer; it owns the input tracker and reads it every frame. */
-export function createCreaturesRenderer(): ArtRenderer<CreaturesScene> {
+export function createCreaturesRenderer(): CreaturesRenderer {
   const input = createCreatureInput();
+  let thinned = false;
   return {
+    setThinned: (value) => {
+      thinned = value;
+    },
     followsScroll: true,
     attach: input.listen,
     measure: measureViewport,
@@ -243,7 +255,7 @@ export function createCreaturesRenderer(): ArtRenderer<CreaturesScene> {
         const attempts = spawnAttempts(scrollVelocity, dt, scene.petalRng);
         spawnPetals(scene.petals, attempts, view, scene.petalRng);
       } else {
-        // Reduced motion: no falling petals at all.
+        // Reduced motion or recruiter mode: no falling petals at all.
         clearPetals(scene.petals);
       }
       // Reduced motion: creatures hold still and taps don't scatter them.
@@ -252,7 +264,7 @@ export function createCreaturesRenderer(): ArtRenderer<CreaturesScene> {
 
       ctx.clearRect(0, 0, scene.width, scene.height);
       drawPetals(ctx, scene, input, scrollY);
-      drawCreatures(ctx, scene, input, scrollY, time, animate);
+      drawCreatures(ctx, scene, input, scrollY, time, animate, thinned);
     },
   };
 }
