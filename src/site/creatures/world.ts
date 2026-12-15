@@ -9,6 +9,14 @@
 import { createRng, randomBetween, type Rng } from "@/lib/rng";
 import { allButterflyLooks, FLAP_FRAMES, type ButterflyLook } from "./butterflies";
 import {
+  FIREFLY_FRAMES,
+  FLAP_INTERVAL,
+  advanceBlink,
+  blinkGlow,
+  createBlink,
+  type Blink,
+} from "./fireflies";
+import {
   approach,
   cardForce,
   edgeForce,
@@ -50,7 +58,7 @@ export const FIREFLY = {
   speed: [8, 25],
   fleeRadius: 110,
   fleeSpeed: 220,
-  /** Flashes brighter for this long after a scare (s). */
+  /** Flashes to full glow and flaps twice as fast for this long after a scare (s). */
   excitedFor: 0.8,
   /** Random hovering pauses: how long, and how long between them (s). */
   pause: [0.6, 2],
@@ -63,6 +71,8 @@ export const TAP_SPEED = 340;
 export const RIPPLE_LIFE = 0.5;
 
 const SIDE_KICK = 90;
+/** Sideways speed (px/s) needed to turn a firefly round, so slow drifters don't flicker. */
+const FACING_SPEED = 4;
 const CARD_MARGIN = 24;
 const CARD_PUSH = 45;
 const EDGE_ZONE = 120;
@@ -93,11 +103,16 @@ interface Body {
   idle: number;
 }
 
-export interface Butterfly extends Body {
-  readonly look: ButterflyLook;
+/** Anything with flapping wings. */
+interface Flapper {
   readonly flapInterval: number;
   flapTimer: number;
+  /** Current wing frame. */
   frame: number;
+}
+
+export interface Butterfly extends Body, Flapper {
+  readonly look: ButterflyLook;
   readonly bobPhase: number;
   readonly bobSpeed: number;
   /** Seconds left sitting on a perch (0 = flying). */
@@ -107,9 +122,10 @@ export interface Butterfly extends Body {
   nextLanding: number;
 }
 
-export interface Firefly extends Body {
-  readonly blinkSpeed: number;
-  readonly blinkPhase: number;
+export interface Firefly extends Body, Flapper {
+  readonly blink: Blink;
+  /** Flying left: draw the mirrored sprite. */
+  mirrored: boolean;
   /** Seconds left hovering in place. */
   paused: number;
   nextPause: number;
@@ -203,8 +219,11 @@ export function createWorld(
   });
   const fireflies = Array.from({ length: population.fireflies }, (): Firefly => ({
     ...body(rng, width, height, "firefly"),
-    blinkSpeed: randomBetween(rng, 0.6, 1.6),
-    blinkPhase: rng() * Math.PI * 2,
+    blink: createBlink(rng),
+    flapInterval: between(rng, FLAP_INTERVAL),
+    flapTimer: rng() * FLAP_INTERVAL[1],
+    frame: Math.floor(rng() * FIREFLY_FRAMES.length),
+    mirrored: rng() < 0.5,
     paused: 0,
     nextPause: between(rng, FIREFLY.pauseEvery),
   }));
@@ -298,10 +317,15 @@ function move(c: Body, world: World, dt: number, flurry: number) {
   c.vy = v.y;
   c.x = wrapX(c.x + c.vx * dt, world.width, 20);
   c.y = Math.min(world.height, Math.max(0, c.y + c.vy * dt));
+}
+
+/** Lets a scare wear off. Runs before fleeing, so a creature scared right now is fully excited. */
+function calmDown(c: Body, dt: number) {
   c.excited = Math.max(0, c.excited - dt);
 }
 
 function stepButterfly(b: Butterfly, world: World, time: number, dt: number, env: Env) {
+  calmDown(b, dt);
   const push = threat(b, env, BUTTERFLY.fleeRadius, BUTTERFLY.fleeSpeed);
   const scared = push.x !== 0 || push.y !== 0;
 
@@ -311,7 +335,7 @@ function stepButterfly(b: Butterfly, world: World, time: number, dt: number, env
       b.landed = 0;
       b.vy = -b.speed; // take off upwards
     }
-    advanceFlap(b, dt, 0.35);
+    advanceFlap(b, dt, 0.35, FLAP_FRAMES);
     return;
   }
   if (b.landed > 0) b.landed = 0;
@@ -343,18 +367,20 @@ function stepButterfly(b: Butterfly, world: World, time: number, dt: number, env
     b.vy = v.y;
   }
   move(b, world, dt, env.flurry);
-  advanceFlap(b, dt, b.excited > 0 ? 2.5 : 1);
+  advanceFlap(b, dt, b.excited > 0 ? 2.5 : 1, FLAP_FRAMES);
 }
 
-function advanceFlap(b: Butterfly, dt: number, pace: number) {
-  b.flapTimer -= dt * pace;
-  while (b.flapTimer <= 0) {
-    b.frame = (b.frame + 1) % FLAP_FRAMES;
-    b.flapTimer += b.flapInterval;
+/** Steps the wing frames; `pace` > 1 flaps faster. */
+function advanceFlap(c: Flapper, dt: number, pace: number, frames: number) {
+  c.flapTimer -= dt * pace;
+  while (c.flapTimer <= 0) {
+    c.frame = (c.frame + 1) % frames;
+    c.flapTimer += c.flapInterval;
   }
 }
 
 function stepFirefly(f: Firefly, world: World, time: number, dt: number, env: Env) {
+  calmDown(f, dt);
   const push = threat(f, env, FIREFLY.fleeRadius, FIREFLY.fleeSpeed);
   if (flee(f, world, push, dt, FIREFLY.excitedFor)) {
     f.paused = 0;
@@ -370,6 +396,18 @@ function stepFirefly(f: Firefly, world: World, time: number, dt: number, env: En
     f.vy = v.y;
   }
   move(f, world, dt, env.flurry);
+  advanceBlink(f.blink, dt, world.rng);
+  advanceFlap(f, dt, f.excited > 0 ? 2 : 1, FIREFLY_FRAMES.length);
+  if (f.vx > FACING_SPEED) f.mirrored = false;
+  else if (f.vx < -FACING_SPEED) f.mirrored = true;
+}
+
+/**
+ * Tail glow 0–1: the blink cycle, or a full flash when scared that fades
+ * back into the cycle as the scare wears off.
+ */
+export function fireflyGlow(f: Firefly): number {
+  return Math.max(blinkGlow(f.blink), f.excited / FIREFLY.excitedFor);
 }
 
 /** Advances every creature and ripple by `input.dt`. */

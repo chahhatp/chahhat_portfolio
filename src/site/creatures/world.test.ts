@@ -3,10 +3,13 @@ import {
   BUTTERFLY,
   POPULATION,
   RIPPLE_LIFE,
+  FIREFLY,
   createWorld,
+  fireflyGlow,
   resizeWorld,
   stepWorld,
   type Butterfly,
+  type Firefly,
   type World,
   type WorldInput,
 } from "./world";
@@ -174,6 +177,75 @@ describe("stepWorld", () => {
     const before = world.butterflies.map((c) => [c.x, c.y]);
     run(world, 1, { paused: true, pointer: { x: 100, y: 100 } });
     expect(world.butterflies.map((c) => [c.x, c.y])).toEqual(before);
+  });
+});
+
+describe("fireflies", () => {
+  /** One firefly at a known spot, with pauses switched off. */
+  function loneFirefly(x: number, y: number): { world: World; f: Firefly } {
+    const world = createWorld(WIDTH, HEIGHT, { butterflies: 0, fireflies: 1 });
+    const f = world.fireflies[0];
+    Object.assign(f, { x, y, vx: 0, vy: 0, homeY: y, nextPause: Infinity });
+    return { world, f };
+  }
+
+  /** Counts wing-frame changes over `seconds`. */
+  function flaps(world: World, f: Firefly, seconds: number, overrides: Partial<WorldInput> = {}) {
+    let changes = 0;
+    let frame = f.frame;
+    for (let i = 0; i < seconds * 60; i++) {
+      stepWorld(world, input({ time: i / 60, ...overrides }));
+      if (f.frame !== frame) changes++;
+      frame = f.frame;
+    }
+    return changes;
+  }
+
+  it("flips its wings about every 80 ms", () => {
+    const { world, f } = loneFirefly(500, 3000);
+    const changes = flaps(world, f, 1);
+    expect(changes).toBeGreaterThanOrEqual(10);
+    expect(changes).toBeLessThanOrEqual(15);
+  });
+
+  it("flashes to full glow and flaps twice as fast when scared, then calms down", () => {
+    const calm = loneFirefly(500, 3000);
+    const calmFlaps = flaps(calm.world, calm.f, 0.5);
+
+    const { world, f } = loneFirefly(500, 3000);
+    const pointer = { x: 500, y: 3020 };
+    stepWorld(world, input({ pointer }));
+    expect(fireflyGlow(f)).toBeCloseTo(1);
+    const scaredFlaps = flaps(world, f, 0.5, { pointer });
+    expect(scaredFlaps).toBeGreaterThanOrEqual(calmFlaps * 1.6);
+
+    run(world, FIREFLY.excitedFor + 0.2);
+    expect(f.excited).toBe(0);
+    expect(fireflyGlow(f)).toBeLessThanOrEqual(1);
+  });
+
+  it("faces the way it flies, ignoring tiny sideways drift", () => {
+    const { world, f } = loneFirefly(500, 3000);
+    f.mirrored = false;
+    f.vx = -200;
+    stepWorld(world, input({ dt: 0.01 }));
+    expect(f.mirrored).toBe(true);
+
+    f.vx = 1;
+    f.vy = 30;
+    stepWorld(world, input({ dt: 0.001 }));
+    expect(f.mirrored).toBe(true);
+  });
+
+  it("blinks on its own: lit and dark at different times, out of sync with others", () => {
+    const world = createWorld(WIDTH, HEIGHT, POPULATION.desktop);
+    const glowAt = (t: number) => {
+      run(world, t);
+      return world.fireflies.map(fireflyGlow);
+    };
+    const later = glowAt(2);
+    expect(later.some((g) => g > 0.5)).toBe(true);
+    expect(later.some((g) => g === 0)).toBe(true);
   });
 });
 

@@ -1,27 +1,32 @@
 /**
- * Canvas side of the creatures: one atlas of every butterfly frame plus the
- * firefly glow, a simulated world in page px, and a draw pass that steps the
- * world and paints whatever is on screen.
+ * Canvas side of the creatures: one atlas of every butterfly frame, one of
+ * every firefly state plus its tail glow, a simulated world in page px, and a
+ * draw pass that steps the world and paints whatever is on screen.
  */
 import { buildAtlas, drawFrame, type SpriteAtlas } from "@/site/art/layers";
 import { ART_PX_PHONE } from "@/site/art/pixels";
 import { currentArtScale, measureViewport, type ArtRenderer } from "@/site/art/useArtCanvas";
 import { allButterflyLooks, butterflyFrame, butterflyPixels } from "./butterflies";
 import {
-  blink,
+  HALO_FRAME,
+  LIT_THRESHOLD,
+  allFireflyStates,
   butterflyBrightness,
   darknessAt,
-  fireflyBrightness,
+  fireflyBodyAlpha,
+  fireflyFrame,
+  fireflyGlowFactor,
   fireflyPixels,
+  haloPixels,
 } from "./fireflies";
 import { overAny } from "./steering";
 import { createCreatureInput, type CreatureInput } from "./input";
 import {
-  FIREFLY,
   POPULATION,
   RIPPLE_LIFE,
   bobOffset,
   createWorld,
+  fireflyGlow,
   resizeWorld,
   stepWorld,
   type World,
@@ -29,8 +34,8 @@ import {
 
 /** Opacity over text cards so the text stays readable (spec §4b). */
 const OVER_CARD_ALPHA = 0.4;
-/** Fireflies under reduced motion: a soft, steady glow. */
-const STILL_GLOW = 0.7;
+/** Fireflies under reduced motion: wings still and a soft, steady glow. */
+const STILL_GLOW = 0.6;
 const RIPPLE_COLOR = "#FFFFFF";
 const RIPPLE_RADIUS = { from: 2, to: 12 } as const;
 /** Sprites this close past the viewport edge (screen px) are still drawn. */
@@ -42,7 +47,8 @@ interface CreaturesScene {
   height: number;
   scale: number;
   readonly butterflies: SpriteAtlas;
-  readonly firefly: SpriteAtlas;
+  /** The 4 firefly states × 2 facings, then the tail halo at {@link HALO_FRAME}. */
+  readonly fireflies: SpriteAtlas;
   readonly world: World;
   lastScrollY: number;
 }
@@ -66,7 +72,7 @@ function createScene(width: number, height: number): CreaturesScene {
         butterflyPixels(look, true),
       ]),
     ),
-    firefly: buildAtlas([fireflyPixels()]),
+    fireflies: buildAtlas([...allFireflyStates().map(fireflyPixels), haloPixels()]),
     world: createWorld(page.width, page.height, population),
     lastScrollY: window.scrollY,
   };
@@ -108,12 +114,25 @@ function drawCreatures(
 
   for (const f of world.fireflies) {
     if (f.y < top || f.y > bottom) continue;
-    const lit = animate ? blink(time, f.blinkSpeed, f.blinkPhase) : STILL_GLOW;
-    const flash = f.excited / FIREFLY.excitedFor;
-    const glow = Math.max(fireflyBrightness(darknessAt(f.y, world.height)) * lit, flash);
-    if (glow < 0.02) continue;
-    ctx.globalAlpha = glow * fade(f.x, f.y);
-    drawFrame(ctx, scene.firefly, 0, Math.round(f.x / scale), Math.round((f.y - scrollY) / scale));
+    const darkness = darknessAt(f.y, world.height);
+    const cardFade = fade(f.x, f.y);
+    const glow = animate ? fireflyGlow(f) : STILL_GLOW;
+    const x = Math.round(f.x / scale);
+    const y = Math.round((f.y - scrollY) / scale);
+
+    // Glow first, from the tail only, so the bug sits on top of its light.
+    const haloAlpha = glow * fireflyGlowFactor(darkness) * cardFade;
+    if (haloAlpha > 0.01) {
+      ctx.globalAlpha = haloAlpha;
+      drawFrame(ctx, scene.fireflies, HALO_FRAME, x, y);
+    }
+    ctx.globalAlpha = fireflyBodyAlpha(darkness) * cardFade;
+    const state = {
+      frame: animate ? f.frame : 0,
+      lit: glow >= LIT_THRESHOLD,
+      mirrored: f.mirrored,
+    };
+    drawFrame(ctx, scene.fireflies, fireflyFrame(state), x, y);
   }
 
   for (const b of world.butterflies) {
