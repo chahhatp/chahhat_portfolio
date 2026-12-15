@@ -12,6 +12,7 @@ import {
   SOIL,
   SOIL_SPECKLE,
   STEM,
+  flowerPerches,
   flowerSway,
   generateFlowers,
   headAnchor,
@@ -159,5 +160,18 @@ describe("flowerSway", () => {
 
   it("holds still without animation", () => {
     for (const f of flowers) expect(flowerSway(f, 5, false)).toBe(0);
+  });
+});
+
+describe("flowerPerches", () => {
+  it("puts one perch just above each flower head", () => {
+    const flowers = generateFlowers(WIDTH);
+    const perches = flowerPerches(WIDTH);
+    expect(perches).toHaveLength(flowers.length);
+    perches.forEach((perch, i) => {
+      const anchor = headAnchor(flowers[i]);
+      const headTop = anchor.y + Math.min(...headPixels(flowers[i]).map((p) => p.y));
+      expect(perch).toEqual({ x: anchor.x, y: headTop - 1 });
+    });
   });
 });

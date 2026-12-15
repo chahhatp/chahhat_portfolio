@@ -198,6 +198,15 @@ export function headPixels(flower: Flower): Pixel[] {
   }
 }
 
+/** Top of each flower head in art px: where a butterfly can land. */
+export function flowerPerches(width: number): { x: number; y: number }[] {
+  return generateFlowers(width).map((flower) => {
+    const anchor = headAnchor(flower);
+    const top = Math.min(...headPixels(flower).map((p) => p.y));
+    return { x: anchor.x, y: anchor.y + top - 1 };
+  });
+}
+
 /** Head offset in art px: −1, 0 or +1 on a slow sine (0 when not animating). */
 export function flowerSway(flower: Flower, time: number, animate: boolean): number {
   return swayOffset(time, flower.speed, flower.phase, 1, animate);

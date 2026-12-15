@@ -1,5 +1,5 @@
 import { ArtCanvas } from "@/site/art/ArtCanvas";
-import type { ArtRenderer } from "@/site/art/useArtCanvas";
+import { measureViewport, type ArtRenderer } from "@/site/art/useArtCanvas";
 import { scrollProgress } from "./scrollProgress";
 import { createSkyScene, drawSkyFrame, type SkyScene } from "./skyScene";
 
@@ -11,10 +11,7 @@ interface SkyView {
 
 const skyRenderer: ArtRenderer<SkyView> = {
   followsScroll: true,
-  measure: (scale) => ({
-    width: Math.ceil(window.innerWidth / scale),
-    height: Math.ceil(window.innerHeight / scale),
-  }),
+  measure: measureViewport,
   // The sky only depends on width; a height change (e.g. a phone's URL bar) reuses it.
   build: ({ width, height }, previous) => ({
     scene: previous?.scene.width === width ? previous.scene : createSkyScene(width),

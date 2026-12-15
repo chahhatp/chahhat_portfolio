@@ -1,6 +1,7 @@
 import { ArtCanvas } from "@/site/art/ArtCanvas";
 import { buildAtlas, drawFrame, pixelLayer, type Layer, type SpriteAtlas } from "@/site/art/layers";
 import { measureBand, type ArtRenderer } from "@/site/art/useArtCanvas";
+import { MEADOW_PERCH_MARKER } from "@/site/creatures/markers";
 import {
   DEPTHS,
   MEADOW_HEIGHT,
@@ -63,5 +64,11 @@ const meadowRenderer: ArtRenderer<MeadowScene> = {
 
 /** The floating grass island with swaying flowers, pinned to the bottom of its container. */
 export function MeadowCanvas() {
-  return <ArtCanvas renderer={meadowRenderer} className="absolute inset-x-0 bottom-0" />;
+  return (
+    <ArtCanvas
+      renderer={meadowRenderer}
+      className="absolute inset-x-0 bottom-0"
+      {...MEADOW_PERCH_MARKER}
+    />
+  );
 }

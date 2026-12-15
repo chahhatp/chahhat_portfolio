@@ -79,9 +79,23 @@ describe("ArtCanvas", () => {
     tick(1000);
     tick(1016);
     expect(renderer.draw).toHaveBeenCalledTimes(2);
-    expect(renderer.draw).toHaveBeenLastCalledWith(expect.anything(), { width: 100 }, 1.016, true);
+    expect(renderer.draw).toHaveBeenLastCalledWith(
+      expect.anything(),
+      { width: 100 },
+      1.016,
+      true,
+      expect.closeTo(0.016, 5),
+    );
     unmount();
     expect(frames.size).toBe(0);
+  });
+
+  it("passes the time since the previous frame, capped so physics never jumps", () => {
+    const renderer = makeRenderer();
+    render(<ArtCanvas renderer={renderer} />);
+    tick(0);
+    tick(2000);
+    expect(renderer.draw.mock.calls.map((call) => call[4])).toEqual([0, 0.05]);
   });
 
   it("caps redraws at `fps`", () => {
@@ -99,7 +113,7 @@ describe("ArtCanvas", () => {
     tick(500);
     tick(516);
     expect(renderer.draw).toHaveBeenCalledTimes(1);
-    expect(renderer.draw).toHaveBeenCalledWith(expect.anything(), { width: 100 }, 0.5, false);
+    expect(renderer.draw).toHaveBeenCalledWith(expect.anything(), { width: 100 }, 0.5, false, 0);
   });
 
   it("pauses while the tab is hidden and resumes when it is shown", () => {
@@ -113,6 +127,16 @@ describe("ArtCanvas", () => {
     act(() => document.dispatchEvent(new Event("visibilitychange")));
     tick(100);
     expect(renderer.draw).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts the renderer's listeners on mount and stops them on unmount", () => {
+    const detach = vi.fn();
+    const renderer = { ...makeRenderer(), attach: vi.fn(() => detach) };
+    const { unmount } = render(<ArtCanvas renderer={renderer} />);
+    expect(renderer.attach).toHaveBeenCalledTimes(1);
+    expect(detach).not.toHaveBeenCalled();
+    unmount();
+    expect(detach).toHaveBeenCalledTimes(1);
   });
 
   it("mounts and unmounts cleanly without a 2D context", () => {
