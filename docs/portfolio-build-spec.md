@@ -451,6 +451,25 @@ All cursors get a 1 px white outline (alpha ~0.9) around opaque pixels. The fire
 
 ---
 
+### Firefly creature (the ones that roam the page, NOT the cursor)
+
+Keep it **simple**: almost a dot, but it should just read as a bug. 5×3 art px, facing right; mirror it when flying left. Two wing frames, flipped every ~80 ms.
+
+Colours: `Y` glowing tail `#FFF27A` (dim, between blinks: `#AA9846`) · `d` body `#3A3846` · `k` head `#282834` · `W` wing `#D6ECFF` at 65% alpha.
+
+```
+Wings up    Wings down
+..WW.       .....
+YYddk       YYddk
+YY...       YYWW.
+```
+
+- **Glow** comes only from the `Y` tail pixels: a soft radial halo of radius ~4.5 art px, `#FFE95C`, alpha 0.6 → 0, drawn under the sprite.
+- **Blink:** each firefly runs its own cycle of glow up (~250 ms) → hold (300–700 ms) → fade (~400 ms) → dark (1–3 s, random). About 1 in 4 does a double blink. While dark, the tail uses the dim colour; the tiny body stays faintly visible.
+- **Visibility by time of day:** body alpha 0.5 in daylight, 1.0 at dusk and night; glow ×0.3 in daylight.
+- **Fleeing:** flash to full glow, flap twice as fast, then resume blinking.
+- Pre-render the 4 states (wings up/down × lit/dim) once per scale and use a cached halo sprite.
+
 ## 10. Content placeholders (`src/content.ts`)
 
 ```ts
