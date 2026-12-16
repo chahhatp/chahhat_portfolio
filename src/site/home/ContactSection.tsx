@@ -12,7 +12,7 @@ import { headingId } from "./homeStyles";
 const CONTACT_BUTTON =
   "border-contact-ink bg-contact-ink font-heading text-foreground shadow-none hover:bg-contact-ink/90";
 
-/** Spec §2 item 7: centred dark card with email, LinkedIn and Résumé. No phone, no GitHub. */
+/** Spec §2 item 7: centred dark card with email, LinkedIn, GitHub and Résumé. No phone. */
 export function ContactSection() {
   return (
     <HomeSection section="contact" className="pb-16 md:pb-24">
@@ -36,6 +36,11 @@ export function ContactSection() {
           <Button asChild variant="pixel" className={CONTACT_BUTTON}>
             <a href={content.contact.linkedin} target="_blank" rel="noreferrer">
               {content.home.linkedin}
+            </a>
+          </Button>
+          <Button asChild variant="pixel" className={CONTACT_BUTTON}>
+            <a href={content.contact.github} target="_blank" rel="noreferrer">
+              {content.home.github}
             </a>
           </Button>
           <Button asChild variant="pixel" className={CONTACT_BUTTON}>

@@ -59,7 +59,7 @@ describe("home sections", () => {
     );
   });
 
-  it("offers email, LinkedIn and Résumé in the contact card, and no GitHub", () => {
+  it("offers email, LinkedIn, GitHub and Résumé in the contact card", () => {
     renderHome();
     const contact = within(section("contact"));
     expect(contact.getByRole("link", { name: content.contact.email })).toHaveAttribute(
@@ -68,6 +68,9 @@ describe("home sections", () => {
     );
     expect(contact.getByRole("link", { name: content.home.linkedin })).toBeInTheDocument();
     expect(contact.getByRole("link", { name: content.nav.resume })).toBeInTheDocument();
-    expect(contact.queryByRole("link", { name: /github/i })).toBeNull();
+    expect(contact.getByRole("link", { name: content.home.github })).toHaveAttribute(
+      "href",
+      content.contact.github,
+    );
   });
 });

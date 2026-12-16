@@ -410,7 +410,8 @@ export const content = {
   contact: {
     email: "chahhatp86@gmail.com",
     linkedin: "https://linkedin.com/in/chahhat-pandit-a28ab8131",
-    // No GitHub button in the nav or contact card yet (spec §10b); the repo link lives in "How I built this".
+    // Added on request (spec §10b had left GitHub off the contact card).
+    github: "https://github.com/chahhatp",
     // Phone number intentionally left off the public site.
   },
   resumeUrl: "/resume.pdf",
@@ -448,6 +449,7 @@ export const content = {
     hiddenProjects: ["ecommerce-brand"] as readonly string[],
     alsoBuilt: "Also built:",
     linkedin: "LinkedIn",
+    github: "GitHub",
     footer: "© 2026 Chahhat Pandit · made of pixels",
   },
   nav: {
