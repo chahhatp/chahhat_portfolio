@@ -9,7 +9,7 @@ export const content = {
   tagline: "Full-stack developer · I design what I build",
   about: [
     "I'm a full-stack developer who builds enterprise integration platforms end to end, from the screens customers click to the AWS services running behind them.",
-    "At MasterControl I built the integrations platform frontend from scratch and designed every screen in it, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",
+    "At MasterControl I built the integrations platform frontend from scratch and helped design its UI, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",
   ],
   quickFacts: {
     basedIn: "Pune, India",
@@ -63,15 +63,15 @@ export const content = {
       coverAlt: "Pixel art: a little shop with integration boxes on its shelves",
       meta: "MasterControl · React, TypeScript, microservices (ADAPT platform)",
       result: "20 no-code integrations customers self-install",
-      role: "Frontend lead for the Integrations tab: design + build",
+      role: "Frontend lead for the Integrations tab: build + UI design support",
       timeline: "2024 – 2026",
       team: "[team size]",
       tools: ["React", "TypeScript", "Microservices", "AWS Secrets Manager", "Localization"],
       problem:
         "Customers needed to connect MasterControl to their ERP, HR, equipment, labeling, LMS, CMMS and database systems without writing code or waiting on engineers.",
       whatIDid: [
-        "Built the integrations platform frontend from scratch on the ADAPT microservices platform and designed every screen in the Integrations tab.",
-        "Designed a no-code marketplace: browse by category, read use cases, available actions and installation requirements, then self-install.",
+        "Built the integrations platform frontend from scratch on the ADAPT microservices platform and helped design the screens in the Integrations tab.",
+        "Helped design a no-code marketplace: browse by category, read use cases, available actions and installation requirements, then self-install.",
         "Built a guided setup flow (General → Configuration). Credentials such as passkeys and private keys go to AWS Secrets Manager and are never sent back to the UI.",
         "Built operational views: a searchable status table, execution history with filtering, logs and summaries, Run Now, enable/disable, and a change-history panel showing who changed what and when.",
         "Designed the backend data structures and translation data for marketplace listings.",
