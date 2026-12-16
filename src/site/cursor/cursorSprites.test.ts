@@ -22,7 +22,7 @@ const STYLES: CursorStyle[] = ["classic", "frog"];
 describe("cursor maps", () => {
   it("keep the spec's sizes", () => {
     for (const [map, w, h] of [
-      [DART_FROG, 12, 10],
+      [DART_FROG, 12, 12],
       [FROG_HAND, 17, 15],
       [BIRD, 14, 10],
     ] as const) {
@@ -54,8 +54,8 @@ describe("cursorFrames", () => {
   it("outlines the frog 1 px out: the map grows by 2 in each direction", () => {
     const { idle } = cursorFrames("classic", "day");
     const b = unionBounds([idle]);
-    expect([b.width, b.height]).toEqual([14, 12]);
-    // Map (2, 0) is ink, so the pixel above it is outline and it sits at (3, 1).
+    expect([b.width, b.height]).toEqual([14, 14]);
+    // Map (2, 0) is frog skin, so the pixel above it is outline and it sits at (3, 1).
     expect(at(idle, 3, 1)?.color).toBe(DART_FROG.palette.k);
     expect(isOutline(at(idle, 3, 0))).toBe(true);
   });

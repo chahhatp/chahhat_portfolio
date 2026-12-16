@@ -14,7 +14,7 @@ import {
   FIREFLY_CURSOR,
   FIREFLY_GLOW,
   FROG_HAND,
-  FROG_INK,
+  FROG_SKIN,
   NIGHT_SPOT,
   PECK_LAST_ROW,
   SUNSET_RIM,
@@ -85,7 +85,7 @@ export function mixHex(from: string, to: string, t: number): string {
 /** Spots turn glowing blue and tint the ink around them (option B, night). */
 function glowingSpots(cells: readonly Cell[]): Cell[] {
   const spots = cells.filter((c) => c.char === "B");
-  const glow = mixHex(FROG_INK, NIGHT_SPOT, SPOT_GLOW.mix);
+  const glow = mixHex(FROG_SKIN, NIGHT_SPOT, SPOT_GLOW.mix);
   return cells.map((c) => {
     if (c.char === "B") return { ...c, color: NIGHT_SPOT };
     const near = spots.some((s) => Math.hypot(s.x - c.x, s.y - c.y) <= SPOT_GLOW.radius);
