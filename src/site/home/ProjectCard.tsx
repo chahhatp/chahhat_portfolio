@@ -36,7 +36,7 @@ export function ProjectCard({ project, tone }: ProjectCardProps) {
         className="aspect-video w-full [image-rendering:pixelated]"
       />
       <h4 className="mt-4 font-pixel text-xl font-bold text-white">{project.title}</h4>
-      <p className="mt-2 text-xs leading-relaxed">{project.meta}</p>
+      <p className="mt-2 text-sm leading-relaxed">{project.meta}</p>
       <p className="mt-3 mb-3 text-sm leading-snug font-bold text-white">{project.result}</p>
       <Link
         to={project.route}

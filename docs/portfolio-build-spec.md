@@ -620,7 +620,7 @@ export const content = {
       slug: "plant-app", route: "/projects/plant-app", group: "personal",
       title: "Plant-care app concept", appName: "Rootine", cover: "/covers/plant-app.png",
       meta: "Product design · Figma, React prototype",
-      result: "From research to a clickable prototype",
+      result: "From idea to a clickable prototype",
       role: "Product designer + developer", timeline: "[dates]", team: "Solo",
       tools: ["Figma", "React", "TypeScript"],
       // Own theme (not the pixel template): GLASS UI in greens and browns.

@@ -358,7 +358,7 @@ export const content = {
       appName: "Rootine",
       cover: "/covers/plant-app.png",
       meta: "Product design · Figma, React prototype",
-      result: "From research to a clickable prototype",
+      result: "From idea to a clickable prototype",
       role: "Product designer + developer",
       timeline: "[dates]",
       team: "Solo",
@@ -371,10 +371,10 @@ export const content = {
       sections: [
         "Hero: 'Rootine', 'Water on time, every time.', chips + a WORKING PHONE PROTOTYPE",
         "Phone: Today list (thirsty plants first, Water button, progress bar), plant detail (moisture %, every / amount / light, tip, Water now), Add plant form (name required with inline error, interval 3/5/7/14 days), glass tab bar",
-        "Problem / research / goal (dark glass cards)",
+        "Problem / goal (dark glass cards)",
         "User flow: nudge → Today list → water + tap → plant page",
         "Visual system: 8 swatches (Moss, Leaf, Fern, Sage, Bark, Soil, Clay, Linen), the glass recipe, the readability rule, type",
-        "Who it's for: two proto-personas (busy beginner, plant parent), marked 'confirm with interviews'",
+        "Who it's for: two personas (busy beginner, plant parent)",
         "Design decisions: thirsty first, kind not guilty, one button per row, progress you can feel",
         "Components and states: the plant row in 4 states (thirsty / due / done / upcoming), Water button (default/pressed/focus), Done chip, name field with error",
         "Built, not just drawn: isThirsty() logic + .glass token, buttons 'View the code on GitHub' and 'Open the live prototype'",
@@ -952,7 +952,7 @@ const shapes = PATTERNS[settings.pattern](
     eyebrow: "Personal project · Product design",
     tagline: "Water on time, every time.",
     intro:
-      "A plant-care app that knows when each plant is thirsty, so you don't have to remember. I took it from interviews to flows to a glass UI in greens and browns, then built the clickable prototype in React.",
+      "A plant-care app that knows when each plant is thirsty, so you don't have to remember. I took it from idea to flows to a glass UI in greens and browns, then built the clickable prototype in React.",
     hint: "The phone works: water a plant, open one, or add your own.",
     codeUrl: "https://github.com/chahhatp/chahhat_portfolio/tree/main/src/projects/rootine",
     app: {

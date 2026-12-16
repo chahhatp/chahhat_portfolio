@@ -28,7 +28,7 @@ export function ContactSection() {
         </h2>
         <a
           href={emailHref()}
-          className="inline-flex min-h-11 items-center text-sm break-all text-white underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center text-base break-all text-white underline-offset-4 hover:underline"
         >
           {content.contact.email}
         </a>

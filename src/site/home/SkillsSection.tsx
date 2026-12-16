@@ -24,7 +24,7 @@ export function SkillsSection() {
         {GROUPS.map((group) => (
           <li key={group}>
             <Card className={`${PIXEL_CARD} h-full gap-4 p-5 md:p-7`} {...AVOID_MARKER}>
-              <h3 className="font-pixel text-2xl font-bold">{content.home.skillGroups[group]}</h3>
+              <h3 className="font-pixel text-xl font-bold">{content.home.skillGroups[group]}</h3>
               <ul className="flex flex-wrap gap-2" aria-label={content.home.skillGroups[group]}>
                 {content.skills[group].map((skill) => (
                   <li key={skill}>

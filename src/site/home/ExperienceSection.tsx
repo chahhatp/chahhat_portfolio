@@ -14,8 +14,8 @@ export function ExperienceSection() {
               className="h-full gap-2 rounded-none border-[3px] border-exp-border bg-exp-card p-5 text-night-text shadow-none"
               {...AVOID_MARKER}
             >
-              <h3 className="font-pixel text-lg font-bold text-white">{job.role}</h3>
-              <p className="text-xs leading-relaxed">
+              <h3 className="font-pixel text-xl font-bold text-white">{job.role}</h3>
+              <p className="text-sm leading-relaxed">
                 {job.company} · {job.dates}
               </p>
             </Card>
