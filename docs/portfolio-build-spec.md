@@ -93,10 +93,10 @@ The canvas background is fixed full-screen behind the content. What it draws dep
    - **Résumé download button**, always visible in both the top nav and the sticky bar: a small pixel button with a download icon, linking to `content.resumeUrl` (a PDF, with the `download` attribute). It should always be one click away.
    - **"Skip to work" / recruiter mode** (see section 2a).
 2. **Hero**
-   - Name: **`CHAHHAT PANDIT`** in **white**, Pixelify Sans Bold ~104 px, letter-spacing 4px.
+   - Name: **`Chahhat Pandit`** (mixed case) in **white**, Pixelify Sans Bold 96 px (`lg:text-8xl`; 72 px on tablets), letter-spacing 4px.
      - Hard pixel shadow `6px 6px 0 #3B82C4` + faint "ground" shadow `0 34px 0 rgba(43,45,66,0.10)`.
      - **Floats in the air:** slow bob (translateY ±8 px, ~4 s ease-in-out loop) with a tiny 1° tilt. The faint shadow shrinks or grows opposite to the bob.
-   - Tagline: `Senior full-stack developer · Design-led, from Figma to production` (white, Space Mono Bold 22 px, shadow `2px 2px 0 #3B82C4`).
+   - Tagline: `Senior full-stack developer · Design-led, from Figma to production` (white, Space Mono Bold 20 px (`md:text-xl`), shadow `2px 2px 0 #3B82C4`).
    - Buttons: **View my work** (pink `#FF5FA2`, white text) and **Résumé** (white). Both have a 4 px `#2B2D42` border and a hard `4px 4px 0 #2B2D42` shadow. On press, the button moves 4 px down and right and the shadow disappears.
 3. **About**: cream card (`#FFF8F0`, 4 px border, `8px 8px 0` hard shadow). Left: heading + 2 short paragraphs. Right: a "Quick facts" box (`#DFF1FF`) with Based in, Education, and "Open to: full-stack & graphic design roles".
 4. **Skills**: white heading with shadow `#B9607A`. Three cream cards side by side:
@@ -177,7 +177,7 @@ Design mobile-first with Tailwind breakpoints (`sm` 640, `md` 768, `lg` 1024, `x
 
 **Home (390 px reference)**
 - **Nav**: logo badge + Résumé button + a menu button that opens a shadcn **Sheet** with the links. The sticky pill bar after the hero shows Work · Résumé · Email.
-- **Hero**: name on two lines (`CHAHHAT` / `PANDIT`, ~56 px Pixelify, same white + shadow + float). Tagline below. "View my work" and "Résumé" become full-width stacked pixel buttons, with "Skip to work »" under them.
+- **Hero**: name on two lines (`Chahhat` / `Pandit`, 60 px Pixelify (`text-6xl`), same white + shadow + float). Tagline below. "View my work" and "Résumé" become full-width stacked pixel buttons, with "Skip to work »" under them.
 - **Art scale**: 1 art pixel = **3 screen px** on phones (4 on desktop), so the meadow, sprites and stars stay crisp but not huge.
 - **Sky by scroll fraction**: phone pages are much taller, so the sky is mapped to scroll progress (0 → 1), not to fixed pixel positions. Day at the top, night at the bottom, on any screen.
 - **Creatures**: 60 butterflies + 40 fireflies. **No custom cursor on touch**: a tap makes nearby butterflies and fireflies scatter, with a small pixel ripple where you tapped.

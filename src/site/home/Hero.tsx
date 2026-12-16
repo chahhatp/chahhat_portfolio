@@ -19,8 +19,7 @@ function NameLines() {
   );
 }
 
-const NAME =
-  "font-pixel text-[56px] leading-none font-bold tracking-[4px] uppercase md:text-7xl lg:text-[104px]";
+const NAME = "font-pixel text-6xl leading-none font-bold tracking-[4px] md:text-7xl lg:text-8xl";
 
 /** Spec §2 item 2: the floating name, tagline, the two main buttons and "Skip to work". */
 export function Hero() {
@@ -41,7 +40,7 @@ export function Hero() {
               <NameLines />
             </h1>
           </div>
-          <p className="mt-8 font-mono text-base font-bold text-balance text-white text-shadow-tagline md:text-[22px]">
+          <p className="mt-8 font-mono text-base font-bold text-balance text-white text-shadow-tagline md:text-xl">
             {/* Phones: role and pitch on their own lines; md+: one line joined by " · ". */}
             {content.tagline.split(" · ").map((part, i) => (
               <span key={part} className="block md:inline">
