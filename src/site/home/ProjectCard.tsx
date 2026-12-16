@@ -15,7 +15,8 @@ interface ProjectCardProps {
 
 /**
  * Night card with the pixel cover, title, meta and one-line result. The
- * "View case study" link stretches over the card, so the whole card is clickable.
+ * "View case study" link stretches over the card, so the whole card is clickable;
+ * it sits at the bottom (mt-auto) so links line up across a row of cards.
  */
 export function ProjectCard({ project, tone }: ProjectCardProps) {
   return (
@@ -36,11 +37,11 @@ export function ProjectCard({ project, tone }: ProjectCardProps) {
       />
       <h4 className="mt-4 font-pixel text-xl font-bold text-white">{project.title}</h4>
       <p className="mt-2 text-xs leading-relaxed">{project.meta}</p>
-      <p className="mt-3 text-sm leading-snug font-bold text-white">{project.result}</p>
+      <p className="mt-3 mb-3 text-sm leading-snug font-bold text-white">{project.result}</p>
       <Link
         to={project.route}
         className={cn(
-          "mt-3 inline-flex min-h-11 items-center self-start text-sm underline underline-offset-4 outline-none after:absolute after:inset-0 focus-visible:ring-4 focus-visible:ring-white",
+          "mt-auto inline-flex min-h-11 items-center self-start text-sm underline underline-offset-4 outline-none after:absolute after:inset-0 focus-visible:ring-4 focus-visible:ring-white",
           tone.text,
         )}
       >
