@@ -67,7 +67,7 @@ export function ColourSection() {
                   className="block h-[55px] rounded-[13px]"
                   style={{ background: tint }}
                 />
-                <p className="mt-[8px] text-[10px] font-semibold md:text-xs">{tint.slice(1)}</p>
+                <p className="mt-[8px] text-xs font-semibold">{tint.slice(1)}</p>
               </li>
             ))}
           </ul>

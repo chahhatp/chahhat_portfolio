@@ -12,7 +12,10 @@ interface VisualFigureProps {
   picture?: boolean;
 }
 
-/** A recreated visual: drawing (scrolls sideways if wide), caption and a "Sample data" tag. */
+/**
+ * A recreated visual: drawing, caption and a "Sample data" tag. Mockups reflow to
+ * fit a phone; code keeps its lines and scrolls sideways instead.
+ */
 export function VisualFigure({ caption, children, picture = true }: VisualFigureProps) {
   return (
     <figure className="border-4 border-foreground bg-background">
@@ -20,7 +23,7 @@ export function VisualFigure({ caption, children, picture = true }: VisualFigure
         <div
           role={picture ? "img" : undefined}
           aria-label={picture ? caption : undefined}
-          className="w-max min-w-full"
+          className={picture ? "w-full" : "w-max min-w-full"}
         >
           {children}
         </div>

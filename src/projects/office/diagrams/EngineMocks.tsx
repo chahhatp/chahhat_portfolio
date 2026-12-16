@@ -5,7 +5,7 @@ import type { BeforeAfterVisual, CodeVisual, DashboardVisual } from "../officeTy
 export function BeforeAfterMock({ visual }: { visual: BeforeAfterVisual }) {
   const { before, after } = visual;
   return (
-    <div className="grid w-[34rem] grid-cols-2 gap-3">
+    <div className="grid w-full max-w-[34rem] gap-3 sm:grid-cols-2">
       <div className="space-y-2 border-4 border-foreground bg-card p-3">
         <span className="font-heading">{before.label}</span>
         <code className="block border-2 border-foreground bg-foreground px-2 py-3 text-center text-lg text-background">
@@ -52,7 +52,7 @@ const BAR = { width: 14, gap: 6, height: 60 } as const;
 /** Small pixel bar charts of sample values. */
 export function DashboardMock({ visual }: { visual: DashboardVisual }) {
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-wrap gap-3">
       {visual.panels.map((panel) => {
         const max = Math.max(1, ...panel.values);
         const width = panel.values.length * (BAR.width + BAR.gap) - BAR.gap;

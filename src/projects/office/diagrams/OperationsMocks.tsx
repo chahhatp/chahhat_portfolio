@@ -25,8 +25,8 @@ function HistoryPanel({ title, entries }: { title: string; entries: readonly His
 
 export function StatusMock({ visual }: { visual: StatusVisual }) {
   return (
-    <div className="flex items-start gap-3">
-      <div className="w-[22rem] border-4 border-foreground bg-card">
+    <div className="flex flex-wrap items-start gap-3">
+      <div className="w-full max-w-[22rem] border-4 border-foreground bg-card">
         <div className="grid grid-cols-[1.4fr_1fr_1fr] border-b-4 border-foreground font-heading text-sm">
           {visual.columns.map((column) => (
             <span key={column} className="px-2 py-1">
@@ -61,7 +61,7 @@ export function StatusMock({ visual }: { visual: StatusVisual }) {
 
 export function ScheduleMock({ visual }: { visual: ScheduleVisual }) {
   return (
-    <div className="flex items-start gap-3">
+    <div className="flex flex-wrap items-start gap-3">
       <div className="w-60 space-y-2 border-4 border-foreground bg-card p-3">
         <div className="flex items-center justify-between">
           <span className="font-heading">{visual.toggleLabel}</span>

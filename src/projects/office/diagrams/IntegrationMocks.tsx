@@ -6,9 +6,9 @@ import { MOCK_BUTTON, MOCK_FIELD } from "./mockStyles";
 
 export function MarketplaceMock({ visual }: { visual: MarketplaceVisual }) {
   return (
-    <div className="w-[34rem] space-y-3">
+    <div className="w-full max-w-[34rem] space-y-3">
       <div className={cn(MOCK_FIELD, "text-muted-foreground")}>{visual.search}</div>
-      <ul className="grid grid-cols-3 gap-3">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {visual.items.map((item) => (
           <li
             key={item.name}
@@ -29,8 +29,8 @@ export function MarketplaceMock({ visual }: { visual: MarketplaceVisual }) {
 
 export function SetupMock({ visual }: { visual: SetupVisual }) {
   return (
-    <div className="w-[34rem] space-y-3">
-      <ol className="grid grid-cols-2 gap-3">
+    <div className="w-full max-w-[34rem] space-y-3">
+      <ol className="grid gap-3 sm:grid-cols-2">
         {visual.steps.map((step) => (
           <li key={step.title} className="space-y-2 border-4 border-foreground bg-card p-3">
             <span className="font-heading">{step.title}</span>
