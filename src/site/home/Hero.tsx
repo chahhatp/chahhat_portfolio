@@ -41,8 +41,14 @@ export function Hero() {
               <NameLines />
             </h1>
           </div>
-          <p className="mt-8 font-mono text-base font-bold text-white text-shadow-tagline md:text-[22px]">
-            {content.tagline}
+          <p className="mt-8 font-mono text-base font-bold text-balance text-white text-shadow-tagline md:text-[22px]">
+            {/* Phones: role and pitch on their own lines; md+: one line joined by " · ". */}
+            {content.tagline.split(" · ").map((part, i) => (
+              <span key={part} className="block md:inline">
+                {i > 0 && <span className="hidden md:inline"> · </span>}
+                {part}
+              </span>
+            ))}
           </p>
         </div>
         <div className="mt-8 flex w-full max-w-sm flex-col gap-4 sm:w-auto sm:max-w-none sm:flex-row">

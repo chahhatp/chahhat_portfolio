@@ -6,7 +6,7 @@ import type { WorkProject } from "@/projects/office/officeTypes";
 export const content = {
   name: "Chahhat Pandit",
   initials: "CP",
-  tagline: "Senior full-stack developer · Design is my superpower",
+  tagline: "Senior full-stack developer · A designer's eye, an engineer's hands",
   about: [
     "I'm a senior full-stack developer with US work experience. I build enterprise integration platforms end to end, from the screens customers click to the AWS services running behind them.",
     "After my MS in Computer Science at San Diego State University, I joined MasterControl, a US software company in Salt Lake City, first as an intern and then as a software engineer. There I built the integrations platform frontend from scratch and helped design its UI, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",

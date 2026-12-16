@@ -96,7 +96,7 @@ The canvas background is fixed full-screen behind the content. What it draws dep
    - Name: **`CHAHHAT PANDIT`** in **white**, Pixelify Sans Bold ~104 px, letter-spacing 4px.
      - Hard pixel shadow `6px 6px 0 #3B82C4` + faint "ground" shadow `0 34px 0 rgba(43,45,66,0.10)`.
      - **Floats in the air:** slow bob (translateY ±8 px, ~4 s ease-in-out loop) with a tiny 1° tilt. The faint shadow shrinks or grows opposite to the bob.
-   - Tagline: `Senior full-stack developer · Design is my superpower` (white, Space Mono Bold 22 px, shadow `2px 2px 0 #3B82C4`).
+   - Tagline: `Senior full-stack developer · A designer's eye, an engineer's hands` (white, Space Mono Bold 22 px, shadow `2px 2px 0 #3B82C4`).
    - Buttons: **View my work** (pink `#FF5FA2`, white text) and **Résumé** (white). Both have a 4 px `#2B2D42` border and a hard `4px 4px 0 #2B2D42` shadow. On press, the button moves 4 px down and right and the shadow disappears.
 3. **About**: cream card (`#FFF8F0`, 4 px border, `8px 8px 0` hard shadow). Left: heading + 2 short paragraphs. Right: a "Quick facts" box (`#DFF1FF`) with Based in, Education, and "Open to: full-stack & graphic design roles".
 4. **Skills**: white heading with shadow `#B9607A`. Three cream cards side by side:
@@ -476,7 +476,7 @@ YY...       YYWW.
 export const content = {
   name: "Chahhat Pandit",
   initials: "CP",
-  tagline: "Senior full-stack developer · Design is my superpower",
+  tagline: "Senior full-stack developer · A designer's eye, an engineer's hands",
   about: [
     "I'm a full-stack developer who builds enterprise integration platforms end to end, from the screens customers click to the AWS services running behind them.",
     "At MasterControl I built the integrations platform frontend from scratch and helped design its UI, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",
