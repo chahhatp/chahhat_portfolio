@@ -49,8 +49,11 @@ import {
   keptWhenThinned,
 } from "./world";
 
-/** Opacity over text cards so the text stays readable (spec §4b). */
-const OVER_CARD_ALPHA = 0.4;
+/**
+ * Opacity over marked text (spec §4b said 0.4). Creatures already fly behind the
+ * solid cards, so in practice this is how pale they turn passing behind the hero name.
+ */
+const OVER_CARD_ALPHA = 0.15;
 /** Fireflies under reduced motion: wings still and a soft, steady glow. */
 const STILL_GLOW = 0.6;
 const RIPPLE_COLOR = "#FFFFFF";

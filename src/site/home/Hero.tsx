@@ -27,11 +27,8 @@ export function Hero() {
   return (
     <section id={HERO_ID} className="theme-pixel relative flex min-h-svh flex-col bg-transparent">
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 pt-24 pb-48 text-center md:pb-56">
-        {/* Frosted, see-through panel: creatures passing behind it blur, so the name stays readable. */}
-        <div
-          {...AVOID_MARKER}
-          className="rounded-[28px] border-2 border-white/50 bg-white/15 px-5 py-8 shadow-[0_8px_32px_rgb(0_0_0/0.08)] backdrop-blur-md md:px-12 md:py-10"
-        >
+        {/* Marked so butterflies and fireflies turn pale while they pass behind the name. */}
+        <div {...AVOID_MARKER} className="px-5 py-8">
           <div className="relative">
             {/* Faint ground shadow: shrinks while the name rises (motion stops under reduced motion). */}
             <p
