@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -36,13 +36,14 @@ describe("recruiter mode", () => {
 
     const bar = recruiterBar();
     expect(bar).toBeInTheDocument();
+    // The home page has Résumé links of its own, so look inside the bar.
     for (const name of [
       content.recruiter.links.work,
       content.recruiter.links.experience,
       content.nav.resume,
       content.nav.email,
     ]) {
-      expect(screen.getByRole("link", { name })).toBeInTheDocument();
+      expect(within(bar as HTMLElement).getByRole("link", { name })).toBeInTheDocument();
     }
     expect(document.activeElement).toHaveAttribute("id", "work");
     expect(localStorage.getItem(RECRUITER_KEY)).toBe("true");

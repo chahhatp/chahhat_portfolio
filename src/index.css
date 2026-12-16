@@ -60,6 +60,26 @@
   --border: #2b2d42;
   --input: #2b2d42;
   --ring: #2b2d42;
+  /* Home sections (spec §2). */
+  --sky-shadow: #3b82c4;
+  --skills-shadow: #b9607a;
+  --facts: #dff1ff;
+  --chip-blue: #bfe6ff;
+  --chip-pink: #ffd1e8;
+  --chip-green: #dcf7c8;
+  --night-card: #1a1c40;
+  --night-text: #e8e9f5;
+  --border-1: #ffb3d1;
+  --border-2: #9ef01a;
+  --border-3: #ffd23f;
+  --border-4: #4ff0d0;
+  --border-5: #ff9e5e;
+  --border-6: #b9a8ff;
+  --exp-card: rgb(20 22 52 / 0.85);
+  --exp-border: #5b6bc9;
+  --contact-card: rgb(10 11 28 / 0.88);
+  --contact-border: #ffe95c;
+  --contact-ink: #fff7a8;
 }
 
 /* Keep It Shirty: cream, forest, heart pink, pill corners. */
@@ -164,6 +184,27 @@
   --color-soil: var(--soil);
   --color-clay: var(--clay);
   --color-linen: var(--linen);
+  --color-sky-shadow: var(--sky-shadow);
+  --color-facts: var(--facts);
+  --color-chip-blue: var(--chip-blue);
+  --color-chip-pink: var(--chip-pink);
+  --color-chip-green: var(--chip-green);
+  --color-night-card: var(--night-card);
+  --color-night-text: var(--night-text);
+  --color-border-1: var(--border-1);
+  --color-border-2: var(--border-2);
+  --color-border-3: var(--border-3);
+  --color-border-4: var(--border-4);
+  --color-border-5: var(--border-5);
+  --color-border-6: var(--border-6);
+  --color-exp-card: var(--exp-card);
+  --color-exp-border: var(--exp-border);
+  --color-contact-card: var(--contact-card);
+  --color-contact-border: var(--contact-border);
+  --color-contact-ink: var(--contact-ink);
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-ground: ground 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 0.5s steps(2, jump-none) infinite;
   /*
    * Same steps as shadcn, but safe at both ends: radius 0 (pixel) stays
    * square, and a pill radius (shirty) doesn't turn cards into ovals.
@@ -220,6 +261,55 @@
   border: 1px solid var(--border);
   color: var(--foreground);
   backdrop-filter: blur(21px);
+}
+
+/* Hero name (spec §2): slow bob with a 1° tilt; the ground shadow shrinks as it rises. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+@keyframes ground {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.94);
+    opacity: 0.7;
+  }
+}
+
+/* Project cards: a 2-frame flicker of the border pixels on hover. */
+@keyframes shimmer {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.35);
+  }
+}
+
+@utility text-shadow-hero {
+  text-shadow: 6px 6px 0 var(--sky-shadow);
+}
+
+@utility text-shadow-tagline {
+  text-shadow: 2px 2px 0 var(--sky-shadow);
+}
+
+@utility text-shadow-skills {
+  text-shadow: 4px 4px 0 var(--skills-shadow);
+}
+
+@utility text-shadow-ink {
+  text-shadow: 3px 3px 0 var(--foreground);
 }
 
 @layer base {

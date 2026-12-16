@@ -424,11 +424,36 @@ export const content = {
   sourceUrl: "https://github.com/chahhatp/chahhat_portfolio",
   // Not in spec §10: section headings and nav copy (spec §2, §2a, §2c).
   sections: {
-    about: "About",
+    about: "About me",
     skills: "Skills",
     work: "Selected work",
     experience: "Experience",
     contact: "Let's build something",
+  },
+  // Not in spec §10: home section labels, from the approved board (docs/designs/01-home-desktop.png).
+  home: {
+    viewWork: "View my work",
+    quickFacts: {
+      title: "Quick facts",
+      basedIn: "Based in",
+      education: "Education",
+      experience: "Experience",
+      openTo: "Open to",
+    },
+    skillGroups: {
+      fullstack: "Full-stack",
+      design: "Design & UX",
+      ai: "AI-assisted dev",
+    },
+    workSubtitle: "Each project has its own page.",
+    groups: {
+      work: { title: "Office projects", subtitle: "At MasterControl" },
+      personal: { title: "Personal projects", subtitle: "UI/UX design + code, made on my own" },
+    },
+    viewCaseStudy: "View case study →",
+    alsoBuilt: "Also built:",
+    linkedin: "LinkedIn",
+    footer: "© 2026 Chahhat Pandit · made of pixels",
   },
   nav: {
     home: "Chahhat Pandit, home",
