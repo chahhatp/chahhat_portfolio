@@ -440,7 +440,7 @@ export const content = {
     linkedin: "https://linkedin.com/in/chahhat-pandit-a28ab8131",
     // Added on request (spec §10b had left GitHub off the contact card).
     github: "https://github.com/chahhatp",
-    // Phone number intentionally left off the public site.
+    // Phone number stays off the pages; it is only in the downloadable résumé PDF.
   },
   resumeUrl: "/resume.pdf",
   sourceUrl: "https://github.com/chahhatp/chahhat_portfolio",

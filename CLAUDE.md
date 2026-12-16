@@ -32,7 +32,7 @@ Reviewers will read this code on GitHub. Code quality is part of the portfolio.
 
 - All text comes from `src/content.ts`. Never hard-code copy in components.
 - **Never invent facts:** no made-up metrics, research results, testimonials, dates or links. Unknown values stay as `[bracketed placeholders]`.
-- Don't put the phone number anywhere on the site.
+- The phone number appears only in the downloadable résumé (`public/resume.pdf`), never in page copy or components.
 - MasterControl and Domo work is confidential: **no real screenshots**. Use the pixel covers, redrawn mockups with fake names ("Acme ERP") and diagrams, plus the line "Visuals are recreated to respect confidentiality."
 - Keep It Shirty says "relaxed / loose fit", not "boyfriend". Its signature is the **heart stitched in the inseam**, not a pink second button.
 
