@@ -7,7 +7,7 @@ import { NAV_SECTIONS, emailHref } from "./navTargets";
 import { ResumeButton } from "./ResumeButton";
 import { useScrolledPast } from "./useScrolledPast";
 
-/** Pixel buttons inside the pill drop their hard shadow, which would merge with the pill's border. */
+/** Pixel buttons (CP, Contact, Résumé) inside the pill drop their hard shadow, which would merge with the pill's border. */
 const IN_PILL = "shadow-none active:translate-x-0 active:translate-y-0";
 
 /**
@@ -29,7 +29,7 @@ export function StickyBar() {
         <ul className="flex items-center gap-1">
           {NAV_SECTIONS.map((section) => (
             <li key={section} className={section === "work" ? undefined : "hidden md:block"}>
-              <SectionLink section={section} />
+              <SectionLink section={section} className={IN_PILL} />
             </li>
           ))}
         </ul>

@@ -43,7 +43,7 @@ export function WorkSection() {
           </section>
         );
       })}
-      <p className="max-w-[72ch] text-sm leading-relaxed text-white [text-shadow:1px_1px_0_var(--foreground)]">
+      <p className="text-sm leading-relaxed text-white [text-shadow:1px_1px_0_var(--foreground)]">
         {content.home.alsoBuilt} {content.alsoBuilt.join(" · ")}
       </p>
     </HomeSection>

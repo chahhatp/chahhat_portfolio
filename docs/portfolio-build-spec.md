@@ -651,7 +651,7 @@ export const content = {
   experience: [
     { role: "Software Engineer", company: "MasterControl", place: "Salt Lake City, USA", dates: "Jun 2024 – Jun 2026" },
     { role: "Software Engineer Intern", company: "MasterControl", place: "Salt Lake City, USA", dates: "May – Aug 2023" },
-    { role: "Software Engineer", company: "Persistent Systems (client: Domo)", place: "Pune, India", dates: "Nov 2020 – Jul 2022" },
+    { role: "Software Engineer", company: "Persistent Systems", place: "Pune, India", dates: "Nov 2020 – Jul 2022" },
   ],
   contact: {
     email: "chahhatp86@gmail.com",

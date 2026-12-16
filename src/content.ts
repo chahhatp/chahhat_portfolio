@@ -405,7 +405,7 @@ export const content = {
     },
     {
       role: "Software Engineer",
-      company: "Persistent Systems (client: Domo)",
+      company: "Persistent Systems",
       place: "Pune, India",
       dates: "Nov 2020 – Jul 2022",
     },
