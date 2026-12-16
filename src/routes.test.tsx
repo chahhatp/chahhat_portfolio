@@ -25,8 +25,8 @@ describe("routes", () => {
     },
   );
 
-  it("has a route for all six case studies", () => {
-    expect(content.projects).toHaveLength(6);
+  it("has a route for all seven projects", () => {
+    expect(content.projects).toHaveLength(7);
   });
 
   it("shows the 404 page with a link home for unknown paths", () => {

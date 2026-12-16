@@ -384,6 +384,31 @@ export const content = {
         "Prev (E-commerce brand) / next (Integrations Platform UI)",
       ],
     },
+    {
+      // A browser game with its own repo and live build (github.com/chahhatp/city-light).
+      slug: "city-light",
+      route: "/projects/city-light",
+      group: "personal",
+      title: "City Light",
+      cover: "/covers/city-light.png",
+      coverAlt:
+        "Pixel art: a dark Indian city skyline with temple towers, one glowing light in the street and red eyes in the shadows",
+      meta: "Browser game · React Three Fiber, Three.js, TypeScript",
+      result: "Survival horror in a medieval Indian city, playable in the browser",
+      role: "Game design + development",
+      timeline: "[dates]",
+      team: "[team size]",
+      tools: [
+        "TypeScript",
+        "React 19",
+        "Three.js",
+        "React Three Fiber",
+        "Drei",
+        "Zustand",
+        "Vite",
+        "Web Audio API",
+      ],
+    },
   ],
   alsoBuilt: [
     "Figma-to-code pipeline with MCP (design tokens → production components)",
@@ -1153,6 +1178,47 @@ const shapes = PATTERNS[settings.pattern](
   },
   // For absolute Open Graph image URLs once the site is live (spec §2b).
   siteUrl: "https://chahhatp.github.io/chahhat_portfolio/",
+  // City Light page copy, from the game's README (github.com/chahhatp/city-light).
+  cityLight: {
+    tagline: "When light dies, something awakens.",
+    playLabel: "Play the game",
+    playUrl: "https://chahhatp.github.io/city-light/",
+    codeLabel: "View the code on GitHub",
+    codeUrl: "https://github.com/chahhatp/city-light",
+    sections: {
+      game: "The game",
+      goal: "How to play",
+      controls: "Controls",
+      built: "How it's built",
+    },
+    premise:
+      "A top-down survival horror game set in a medieval Indian city that has fallen into darkness. You aren't a character: you are a small floating light. Guide it through stone streets, courtyards and stepwells to push back the dark, rescue survivors, fight what hunts in the shadows and restore power to the city.",
+    goal: "Find the 3 missing electrical components (Main Fuse, Voltage Regulator, Power Switch), bring them to the Central Power Plant and switch the city's lights back on.",
+    alongTheWay: [
+      "Light up the city: activate 19 light sources, from oil lamps and braziers to street lanterns, to make your light stronger.",
+      "Find weapons: a Dagger, Short Sword, Indian Talwar and Heavy Sword are hidden around the city.",
+      "Fight 10 monsters of 4 kinds: fast Stalkers, aggressive Ravagers, slow Brutes that block narrow streets, and Possessed spirits that dim your light.",
+      "Save 6 survivors before monsters drag them off to their lairs.",
+      "Stay alive: monsters drain your light's health, and it flickers and dims as it weakens.",
+    ],
+    replay:
+      "The component locations change every game, and progress saves automatically in your browser.",
+    controls: [
+      { input: "Mouse move, or arrow keys", action: "Move your light through the streets" },
+      { input: "Left click", action: "Interact, collect, attack, or send out a light pulse" },
+      { input: "1 – 4", action: "Switch weapon" },
+      { input: "Esc", action: "Pause" },
+      { input: "M", action: "Mute or unmute audio" },
+    ],
+    built: [
+      "The whole city on one screen: a fixed top-down 3D view of 400+ procedurally laid-out buildings across 7 districts.",
+      "Real-time lighting: dynamic point lights, shadows and a darkness layer that reveals the city only where light reaches.",
+      "Monster AI: a 10-state behaviour system (patrol, investigate, chase, attack, abduct, flee…) with A* pathfinding along the streets.",
+      "Procedural art: materials, textures and geometry are generated in code, with no image files.",
+      "Generated sound: all audio is synthesised at runtime with the Web Audio API.",
+      "Built for performance: instanced and batched geometry, frame loops that avoid allocations, quality settings and automatic save and load.",
+    ],
+  },
   // Not in spec §10: copy for the 404 page (spec §2b), kept here so no text lives in components.
   notFound: {
     title: "This butterfly flew away",

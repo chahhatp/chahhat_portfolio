@@ -30,6 +30,9 @@ const lazyProjects: Record<string, RouteObject["lazy"]> = {
   "plant-app": async () => ({
     Component: (await import("@/projects/rootine/PlantAppPage")).default,
   }),
+  "city-light": async () => ({
+    Component: (await import("@/projects/city-light/CityLightPage")).default,
+  }),
 };
 
 function templateRoute({ slug }: Project): RouteObject["lazy"] {
