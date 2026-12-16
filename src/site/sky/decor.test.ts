@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   STARS_FROM_Y,
   SUN,
+  CLOUD_BAND,
   cloudX,
   generateClouds,
   generateStars,
@@ -41,9 +42,10 @@ describe("generateStars", () => {
 });
 
 describe("generateClouds", () => {
-  it("places clouds in the day zone with puffs inside their box", () => {
+  it("places clouds in the band above the name with puffs inside their box", () => {
     for (const cloud of generateClouds(360)) {
-      expect(cloud.y).toBeLessThan(250);
+      expect(cloud.y).toBeGreaterThanOrEqual(CLOUD_BAND.top);
+      expect(cloud.y).toBeLessThanOrEqual(CLOUD_BAND.bottom);
       for (const p of cloud.puffs) {
         expect(p.dx - p.r).toBeGreaterThanOrEqual(0);
         expect(p.dx + p.r).toBeLessThan(cloud.width);

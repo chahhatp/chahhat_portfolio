@@ -64,7 +64,13 @@ export function generateStars(width: number, seed = 11): Star[] {
   return stars;
 }
 
-/** Small pixel clouds from overlapping circles, in the day zone. */
+/**
+ * Rows (art pixels) a cloud's top may start on: a band near the top of the sky, so
+ * clouds float above the hero name instead of drifting behind it.
+ */
+export const CLOUD_BAND = { top: 6, bottom: 45 } as const;
+
+/** Small pixel clouds from overlapping circles, in a band above the hero name. */
 export function generateClouds(width: number, seed = 5): Cloud[] {
   const rng = createRng(seed);
   const count = Math.max(3, Math.round(width / 70));
@@ -81,7 +87,7 @@ export function generateClouds(width: number, seed = 5): Cloud[] {
     const placed = puffs.map((p) => ({ ...p, dy: maxR * 2 - p.r }));
     return {
       x: rng() * width,
-      y: Math.round(randomBetween(rng, 18, 230)),
+      y: Math.round(randomBetween(rng, CLOUD_BAND.top, CLOUD_BAND.bottom)),
       speed: randomBetween(rng, 0.8, 2.4),
       puffs: placed,
       width: Math.max(...placed.map((p) => p.dx + p.r)) + 1,
