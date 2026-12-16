@@ -7,6 +7,11 @@ import { headingId, PIXEL_CARD } from "./homeStyles";
 const facts = content.home.quickFacts;
 const FACT_KEYS = ["basedIn", "education", "experience", "openTo"] as const;
 
+/** A fact is one line or several; each line gets its own row. */
+function lines(value: string | readonly string[]): readonly string[] {
+  return typeof value === "string" ? [value] : value;
+}
+
 /** Spec §2 item 3: cream card with two paragraphs, and the "Quick facts" box beside them. */
 export function AboutSection() {
   return (
@@ -35,11 +40,15 @@ export function AboutSection() {
           <h3 id="quick-facts-heading" className="font-pixel text-xl">
             {facts.title}
           </h3>
-          <dl className="mt-3 space-y-3 text-sm leading-relaxed">
+          <dl className="mt-4 space-y-4 text-sm leading-relaxed">
             {FACT_KEYS.map((key) => (
               <div key={key}>
-                <dt className="inline">{facts[key]}: </dt>
-                <dd className="inline">{content.quickFacts[key]}</dd>
+                <dt className="font-bold">{facts[key]}</dt>
+                {lines(content.quickFacts[key]).map((line) => (
+                  <dd key={line} className="mt-1">
+                    {line}
+                  </dd>
+                ))}
               </div>
             ))}
           </dl>

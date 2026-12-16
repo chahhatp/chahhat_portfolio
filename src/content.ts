@@ -6,16 +6,19 @@ import type { WorkProject } from "@/projects/office/officeTypes";
 export const content = {
   name: "Chahhat Pandit",
   initials: "CP",
-  tagline: "Full-stack developer · I design what I build",
+  tagline: "Senior full-stack developer · I design what I build",
   about: [
-    "I'm a full-stack developer who builds enterprise integration platforms end to end, from the screens customers click to the AWS services running behind them.",
-    "At MasterControl I built the integrations platform frontend from scratch and helped design its UI, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",
+    "I'm a senior full-stack developer with US work experience. I build enterprise integration platforms end to end, from the screens customers click to the AWS services running behind them.",
+    "After my MS in Computer Science at San Diego State University, I joined MasterControl, a US software company in Salt Lake City, first as an intern and then as a software engineer. There I built the integrations platform frontend from scratch and helped design its UI, including a no-code marketplace that let customers self-install 20 integrations. I care about making complex tools simple for non-technical people, and this site is where I show the design side of that.",
   ],
   quickFacts: {
     basedIn: "Pune, India",
-    education:
-      "MS Computer Science, San Diego State University (2024) · B.Tech Computer Engineering, Dr. Babasaheb Ambedkar Technological University (2020)",
-    experience: "~4 years (MasterControl, Persistent Systems)",
+    // Each line is shown on its own row.
+    education: [
+      "MS Computer Science, San Diego State University, USA (2024)",
+      "B.Tech Computer Engineering, Dr. Babasaheb Ambedkar Technological University (2020)",
+    ],
+    experience: ["4+ years", "US master's degree (San Diego State University)"],
     openTo: "Full-stack, frontend & design-engineer roles",
   },
   skills: {
