@@ -444,6 +444,8 @@ export const content = {
       personal: { title: "Personal projects", subtitle: "UI/UX design + code, made on my own" },
     },
     viewCaseStudy: "View case study →",
+    // Case studies kept off the home grid for now (their pages still work). Remove a slug to show it again.
+    hiddenProjects: ["ecommerce-brand"] as readonly string[],
     alsoBuilt: "Also built:",
     linkedin: "LinkedIn",
     footer: "© 2026 Chahhat Pandit · made of pixels",

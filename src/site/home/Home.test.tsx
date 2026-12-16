@@ -33,15 +33,19 @@ describe("home sections", () => {
     );
   });
 
-  it("links a card to each of the six case studies, in two groups", () => {
+  it("links a card to each shown case study, in two groups", () => {
     renderHome();
     const work = section("work");
     for (const group of Object.values(content.home.groups)) {
       expect(within(work).getByRole("heading", { name: group.title })).toBeInTheDocument();
     }
     for (const project of content.projects) {
-      const link = within(work).getByRole("link", { name: new RegExp(project.title) });
-      expect(link).toHaveAttribute("href", project.route);
+      const link = within(work).queryByRole("link", { name: new RegExp(project.title) });
+      if (content.home.hiddenProjects.includes(project.slug)) {
+        expect(link).toBeNull();
+      } else {
+        expect(link).toHaveAttribute("href", project.route);
+      }
     }
   });
 

@@ -6,7 +6,10 @@ import { ProjectCard } from "./ProjectCard";
 type Group = keyof typeof content.home.groups;
 const GROUPS: readonly Group[] = ["work", "personal"];
 
-/** Spec §2 item 5: "Office projects" and "Personal projects", three cards each, then "Also built". */
+/** Projects shown on the home grid; `home.hiddenProjects` keeps a case study off it for now. */
+const shown = content.projects.filter((p) => !content.home.hiddenProjects.includes(p.slug));
+
+/** Spec §2 item 5: "Office projects" and "Personal projects", then "Also built". */
 export function WorkSection() {
   return (
     <HomeSection section="work" heading="ink">
@@ -14,7 +17,7 @@ export function WorkSection() {
         {content.home.workSubtitle}
       </p>
       {GROUPS.map((group, groupIndex) => {
-        const projects = content.projects.filter((p) => p.group === group);
+        const projects = shown.filter((p) => p.group === group);
         const copy = content.home.groups[group];
         return (
           <section key={group} aria-labelledby={`${group}-projects`} className="mb-10">
@@ -34,7 +37,7 @@ export function WorkSection() {
                 <li key={project.slug}>
                   <ProjectCard
                     project={project}
-                    tone={CARD_TONES[(groupIndex * projects.length + i) % CARD_TONES.length]}
+                    tone={CARD_TONES[(groupIndex * 3 + i) % CARD_TONES.length]}
                   />
                 </li>
               ))}
