@@ -105,6 +105,18 @@
   --border: #0e3a29;
   --input: #0e3a29;
   --ring: #e0007a;
+  /* Golden-ratio palette (spec §10; tokens.ts holds the same values for SVG art and tests). */
+  --heart: #e0007a;
+  --forest: #0e3a29;
+  --tangerine: #ff6214;
+  --cream: #fff3ed;
+  --pink-ink: #b00060;
+  --tint-1: #f25bad;
+  --tint-2: #f79acd;
+  --tint-3: #fac1e0;
+  --tint-4: #fcd8ec;
+  --blush: #fcd8ec;
+  --code-ground: #08241a;
 }
 
 /* Rootine: dark glass over the leaf ground, linen text, leaf actions. */
@@ -202,6 +214,17 @@
   --color-contact-card: var(--contact-card);
   --color-contact-border: var(--contact-border);
   --color-contact-ink: var(--contact-ink);
+  --color-heart: var(--heart);
+  --color-blush: var(--blush);
+  --color-forest: var(--forest);
+  --color-tangerine: var(--tangerine);
+  --color-cream: var(--cream);
+  --color-pink-ink: var(--pink-ink);
+  --color-tint-1: var(--tint-1);
+  --color-tint-2: var(--tint-2);
+  --color-tint-3: var(--tint-3);
+  --color-tint-4: var(--tint-4);
+  --color-code-ground: var(--code-ground);
   --animate-float: float 4s ease-in-out infinite;
   --animate-ground: ground 4s ease-in-out infinite;
   --animate-shimmer: shimmer 0.5s steps(2, jump-none) infinite;
@@ -310,6 +333,11 @@
 
 @utility text-shadow-ink {
   text-shadow: 3px 3px 0 var(--foreground);
+}
+
+/* Keep It Shirty dividers: a dashed pink "running stitch". */
+@utility stitch {
+  border-top: 3px dashed var(--heart);
 }
 
 @layer base {

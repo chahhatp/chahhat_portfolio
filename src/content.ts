@@ -675,6 +675,330 @@ const shapes = PATTERNS[settings.pattern](
     },
   },
   // Rootine page copy, from the approved board (docs/designs/04-rootine-desktop.png).
+  // Keep It Shirty page copy, from the approved board (docs/designs/03-keep-it-shirty-desktop.png).
+  shirty: {
+    topBar: "Chahhat Pandit · Personal project",
+    eyebrow: "Personal project · Brand identity",
+    tagline: "One shirt for every time, everywhere.",
+    intro:
+      "An online store for women's loose, relaxed-fit shirts, with tote bags to carry the day. Every shirt hides a small stitched heart in its inseam. I designed the identity end to end and set every rule with the golden ratio: the logo, the palette, the type and the spacing.",
+    chips: {
+      role: "Role: brand designer",
+      tools: "Tools: Figma, Illustrator",
+      team: "Team: solo",
+      timeline: "Timeline: {timeline}",
+    },
+    codeUrl: "https://github.com/chahhatp/chahhat_portfolio/tree/main/src/projects/keep-it-shirty",
+    colours: {
+      heartPink: "Heart pink",
+      blush: "Blush",
+      forest: "Forest",
+      tangerine: "Tangerine",
+      cottonWhite: "Cotton white",
+      pinkStripe: "Pink stripe",
+    },
+    playground: {
+      title: "Play with the shirt",
+      hint: "Tap the collar. Tap the top button. Then peek inside.",
+      colourLabel: "Shirt colour",
+      peek: "Peek at the inseam",
+      collar: "Pop the collar",
+      button: "Undo the button",
+      tote: "Add the tote",
+      art: "A {colour} shirt",
+      artCollar: "collar popped",
+      artButton: "top button undone",
+      artInseam: "the side seam folded open to show the stitched heart",
+      artTote: "with the heart-mark tote",
+    },
+    brief: [
+      {
+        eyebrow: "The problem",
+        title: "Loose shirts, wrong cut",
+        body: "Women love the easy fit of a big shirt, but men's shirts aren't cut, coloured or sized for them. [Add what you found in research.]",
+      },
+      {
+        eyebrow: "The idea",
+        title: "One shirt, everywhere",
+        body: "One relaxed shirt for the office, the café, the airport and a night out, with a tote that matches. Made with love, and it shows on the inside.",
+      },
+      {
+        eyebrow: "Who it's for",
+        title: "City women, 22–30",
+        body: "Early-career and creative. They find brands in reels and buy when a brand feels real and the risk is low.",
+      },
+    ],
+    mark: {
+      eyebrow: "The mark",
+      title: "A heart, sewn in one thread",
+      body: "One line of thread loops into a heart and ends in a button. I rebuilt it on golden-ratio circles so every curve has a reason: the big lobe has radius R, the small loop R/φ, the button R/φ³ and the thread R/φ⁴.",
+      show: "Show the construction",
+      hide: "Hide the construction",
+      labels: { big: "R", small: "R/φ", button: "R/φ² · button R/φ³" },
+      logo: "The Keep It Shirty heart mark",
+      colourways: "Colourways",
+      colourwayNames: ["White on pink", "Pink on forest", "App icon", "Forest on blush"],
+      lockups: "Wordmark lockups",
+      lockupTagline: "One shirt · every time · everywhere",
+    },
+    colour: {
+      eyebrow: "Colour, by the golden ratio",
+      title: "Three hues, 137.5° apart",
+      wheel:
+        "Colour wheel: heart pink at 327°, tangerine two golden-angle steps on, forest one more",
+      wheelNote:
+        "Start at heart pink (327°) and add the golden angle, 137.5°, again and again. Two steps out lands on tangerine; one more lands on forest green.",
+      swatches: [
+        { name: "Heart pink", note: "#E0007A · 327°" },
+        { name: "Forest", note: "#0E3A29 · 157.3°" },
+        { name: "Tangerine", note: "#FF6214 · 19.8°" },
+        { name: "Cream", note: "#FFF3ED · ground" },
+      ],
+      areaTitle: "Area split: each share is the last one ÷ φ",
+      area: { cream: "61.8% cream", pink: "23.6% pink", forest: "9%", tangerine: "5.6% tangerine" },
+      areaNote: "Forest 9% and tangerine 5.6% split the last 14.6% by φ again.",
+      tintsTitle: "Pink tints: each step closes the gap to white by 61.8%",
+    },
+    type: {
+      eyebrow: "Type scale · 16 × φ",
+      samples: ["Shirty.", "Big shirt energy", "The Chai Break", "Relaxed fit, dropped shoulders"],
+      body: "100% cotton poplin, pre-washed. Fraunces for headlines, DM Sans for everything else.",
+      sizes: "Sizes: 110 · 68 · 42 · 26 · 16 px.",
+      spacingEyebrow: "Spacing · Fibonacci",
+      spacingNote:
+        "Every gap, padding and radius on this page comes from this scale. Voice: bold, cheeky, warm, like her best friend texting.",
+    },
+    moments: {
+      eyebrow: "One shirt, every moment",
+      title: "Pick a moment",
+      sameShirt: "Same shirt: Heart pink.",
+      items: [
+        {
+          id: "monday",
+          name: "The Monday Meeting",
+          when: "9:30 AM · Office",
+          body: "Buttoned up, collar down, tucked into the matching trouser. The tote holds the laptop.",
+        },
+        {
+          id: "chai",
+          name: "The Chai Break",
+          when: "[time] · Café",
+          body: "[Describe how the shirt is styled for the café.]",
+        },
+        {
+          id: "checkout",
+          name: "The Late Checkout",
+          when: "[time] · Airport",
+          body: "[Describe how the shirt is styled for the airport.]",
+        },
+        {
+          id: "night",
+          name: "The Night Out",
+          when: "[time] · Night out",
+          body: "[Describe how the shirt is styled for a night out.]",
+        },
+      ],
+    },
+    range: {
+      eyebrow: "The range",
+      title: "Shirts. And one tote.",
+      items: [
+        {
+          name: "The Everyday",
+          photo: "Everyday shirt photo",
+          body: "Clean, relaxed shirts in colours men's shirts don't come in.",
+        },
+        {
+          name: "The Weekend",
+          photo: "Weekend shirt photo",
+          body: "Bolder colours and the pink stripe, cut a little longer.",
+        },
+        {
+          name: "The Office",
+          photo: "Office shirt photo",
+          body: "A crisper cut for work days, with an optional matching trouser.",
+        },
+        {
+          name: "The Tote",
+          photo: "Tote bag photo",
+          body: "Canvas, roomy enough for a laptop and a spare shirt. [Add details]",
+        },
+      ],
+    },
+    signatures: {
+      label: "Signatures",
+      items: [
+        {
+          title: "A heart in the inseam",
+          body: "Every shirt has the mark stitched inside its side seam. You know it's there; everyone else just sees a great shirt.",
+        },
+        {
+          title: "Named after moments",
+          body: 'Shirts are called "The Chai Break" or "The Late Checkout", never product codes.',
+        },
+        { title: "Doorstep returns", body: "If it doesn't fit, we pick it up from your door." },
+      ],
+    },
+    store: {
+      eyebrow: "Storefront UX",
+      title: "Shop it for real",
+      intro:
+        'Loose shirts make sizing scary, so the store\'s main job is to answer "which size?" before she has to ask. Try the whole path: pick a colour, use the size finder, add to bag, check out.',
+      label: "Keep It Shirty shop, a working prototype",
+      steps: { shirt: "Shirt", bag: "Bag", address: "Address", done: "Done" },
+      stepsLabel: "Checkout progress",
+      stepCurrent: "{step} (current step)",
+      product: {
+        collection: "The Everyday",
+        name: "The Chai Break",
+        price: "₹[price]",
+        fabric: "100% cotton poplin",
+        colour: "Colour: {colour}",
+        colourLabel: "Colour",
+        size: "Size",
+        soldOut: "{size}, sold out",
+        findSize: "Not sure? Find my size",
+        addToBag: "Add to bag",
+        sizeError: "Pick a size first. Not sure? Use “Find my size” above.",
+        returns: "Wrong size? We pick it up from your door, free.",
+        art: "The Chai Break shirt in {colour}",
+      },
+      finder: {
+        title: "Find my size",
+        usual: "Your usual size",
+        fit: "How do you like it?",
+        fits: { relaxed: "Relaxed", roomy: "Extra roomy" },
+        pick: "Our pick: {size}",
+        sizedUp: "One size up from your usual, for extra room.",
+        same: "Our shirts are cut loose, so your usual size already fits relaxed.",
+        capped: "{size} is the roomiest size in stock right now.",
+        use: "Use {size}",
+        close: "Close",
+      },
+      bag: {
+        title: "Your bag",
+        item: "{name} · {colour} · {size}",
+        perks: "Free shipping and free doorstep returns",
+        keepShopping: "Keep shopping",
+        checkout: "Checkout",
+      },
+      address: {
+        title: "Where should it go?",
+        guest: "Guest checkout: no account needed.",
+        name: "Full name",
+        nameError: "Enter the name for the delivery.",
+        street: "Address",
+        streetError: "Enter the street address.",
+        pin: "PIN code",
+        pinHint: "6 digits, like 411001",
+        errors: {
+          empty: "Enter your PIN code.",
+          notDigits: "PIN codes only use numbers.",
+          tooShort: "PIN codes have 6 digits. This one has {count}.",
+          tooLong: "PIN codes have 6 digits. This one has {count}.",
+          leadingZero: "PIN codes don't start with 0.",
+        },
+        back: "Back to bag",
+        submit: "Place order",
+      },
+      done: {
+        title: "It's on its way",
+        body: "Thanks, {name}. Your shirt ships to {pin}. If it doesn't fit, we pick it up from your door.",
+        again: "Shop again",
+      },
+    },
+    process: {
+      eyebrow: "UX process",
+      title: "From reel to doorstep",
+      journey: [
+        "Sees a reel",
+        "Product page",
+        '"Which size?"',
+        "Bag",
+        "Guest checkout",
+        "Doorstep",
+      ],
+      journeyLabel: "Customer journey",
+      decisions: [
+        {
+          title: "The biggest fear: size",
+          body: 'So the size finder sits right next to the size buttons, and the returns promise sits right under "Add to bag".',
+        },
+        {
+          title: "Errors that help",
+          body: "No size picked? The message points to the finder. Wrong PIN code? It says exactly what's missing.",
+        },
+        {
+          title: "No account wall",
+          body: "Guest checkout and a 3-step progress bar, so she always knows how close she is.",
+        },
+        {
+          title: "Sold out, not hidden",
+          body: "Sold-out sizes stay visible but crossed out, so nobody wonders if their size exists.",
+        },
+      ],
+      slots: ["Store wireframes", "Mobile product page", "Usability test notes"],
+      table: {
+        caption: "Usability tests",
+        columns: ["Usability task", "Completed", "What I changed"],
+        rows: [
+          ["Find your size without help", "[x / 5]", "[...]"],
+          ["Buy a shirt as a guest", "[x / 5]", "[...]"],
+          ["Tell me the returns policy", "[x / 5]", "[...]"],
+        ],
+      },
+    },
+    components: {
+      eyebrow: "Store components",
+      chip: "Size chip",
+      chipStates: ["Rest", "Selected", "Focus", "Sold out"],
+      button: "Primary button and field",
+      buttonStates: ["Add to bag", "Hover", "Disabled"],
+      fieldExample: "4110",
+      fieldError: "PIN codes have 6 digits",
+    },
+    packaging: {
+      eyebrow: "Packaging & social",
+      title: "Unboxing, then Instagram",
+      slots: ["Shipping box", "Thank-you card", "Swing tag", "Launch post", "Reel cover"],
+    },
+    code: {
+      eyebrow: "From brand to code",
+      title: "The rules become tokens",
+      body: "The same golden-ratio rules, exported as design tokens, the way I wire Figma to code at work. The storefront above is built from them: change the shirt colour and every screen follows.",
+      snippet: `:root {
+  --phi: 1.618;
+  --heart-pink: #E0007A;  /* 327°           */
+  --tangerine: #FF6214;   /* +2 × 137.5°    */
+  --forest: #0E3A29;      /* +3 × 137.5°    */
+  --cream: #FFF3ED;
+  --space: 8px 13px 21px 34px 55px 89px;
+  --type: 16px 26px 42px 68px 110px;
+}`,
+      cardTitle: "Read the storefront code",
+      cardBody:
+        "React + TypeScript. Size finder, bag and checkout are small, tested components that read these tokens.",
+      link: "View on GitHub",
+    },
+    learned: {
+      eyebrow: "What I learned",
+      title: "Three lessons",
+      items: [
+        {
+          title: "A signature sells",
+          body: "In a buyer panel, plain shirts didn't stand out. A signature detail plus free doorstep returns took interest from 1 in 6 to 3 in 6. The heart in the inseam is that signature now.",
+        },
+        {
+          title: "No fake hype",
+          body: '"200 numbered pieces" read as pressure. Urgency is only ever real, like a launch price with a fixed end date.',
+        },
+        {
+          title: "Rules over taste",
+          body: "Building the mark, palette and spacing on φ made every decision explainable, and made the hand-off to code easy.",
+        },
+      ],
+    },
+  },
   rootine: {
     topBar: "Chahhat Pandit · Personal project",
     eyebrow: "Personal project · Product design",

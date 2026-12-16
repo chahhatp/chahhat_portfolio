@@ -19,22 +19,22 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
 type Project = (typeof content.projects)[number];
 
 // Every case study loads on demand, so the home page ships only its own code.
-// Projects with a page of their own come first; the rest share a template.
+// The personal projects have pages of their own; the work projects share a template.
 const lazyProjects: Record<string, RouteObject["lazy"]> = {
   "poster-studio": async () => ({
     Component: (await import("@/projects/poster-studio/PosterStudioPage")).default,
+  }),
+  "ecommerce-brand": async () => ({
+    Component: (await import("@/projects/keep-it-shirty/KeepItShirtyPage")).default,
   }),
   "plant-app": async () => ({
     Component: (await import("@/projects/rootine/PlantAppPage")).default,
   }),
 };
 
-function templateRoute({ slug, group }: Project): RouteObject["lazy"] {
+function templateRoute({ slug }: Project): RouteObject["lazy"] {
   return async () => {
-    const Page =
-      group === "work"
-        ? (await import("@/projects/office/OfficeCaseStudy")).default
-        : (await import("@/site/CaseStudyPlaceholder")).default;
+    const Page = (await import("@/projects/office/OfficeCaseStudy")).default;
     return { Component: () => <Page slug={slug} /> };
   };
 }

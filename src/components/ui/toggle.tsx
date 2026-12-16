@@ -14,6 +14,8 @@ const toggleVariants = cva(
         // Poster Studio segmented control: ink fill marks the chosen option.
         segmented:
           "border border-input bg-card hover:bg-muted hover:text-foreground data-[state=on]:bg-foreground data-[state=on]:text-background",
+        // Keep It Shirty pill chips: forest outline, filled when on (size, colour, shirt toggles).
+        pill: "min-h-11 rounded-full border-2 border-foreground bg-card px-4 font-semibold text-foreground hover:bg-accent hover:text-accent-foreground data-[state=on]:bg-foreground data-[state=on]:text-background data-[state=on]:hover:bg-foreground/90",
       },
       size: {
         default: "h-9 min-w-9 px-2",
