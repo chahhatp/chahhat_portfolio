@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { content } from "@/content";
 import { assetUrl } from "@/lib/assetUrl";
+import { isPlaceholder } from "@/lib/placeholder";
 import { CARD_CLASS } from "./caseStudyStyles";
 
 export interface CaseStudyFacts {
@@ -31,8 +32,11 @@ export function CaseStudyHeader({ project }: { project: CaseStudyFacts }) {
       <p className="mt-3 text-lg font-bold">{project.result}</p>
       <dl className="mt-6 grid gap-4 sm:grid-cols-3">
         <Fact label={labels.role}>{project.role}</Fact>
-        <Fact label={labels.timeline}>{project.timeline}</Fact>
-        <Fact label={labels.team}>{project.team}</Fact>
+        {/* Facts still waiting for real data stay hidden until content.ts has them. */}
+        {!isPlaceholder(project.timeline) && (
+          <Fact label={labels.timeline}>{project.timeline}</Fact>
+        )}
+        {!isPlaceholder(project.team) && <Fact label={labels.team}>{project.team}</Fact>}
         <div className="sm:col-span-3">
           <dt className="font-heading text-sm uppercase">{labels.tools}</dt>
           <dd className="mt-2 flex flex-wrap gap-2">

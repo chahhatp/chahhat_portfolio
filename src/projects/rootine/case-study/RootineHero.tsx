@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { content } from "@/content";
 import { RootineApp } from "../app/RootineApp";
 import { EYEBROW } from "./styles";
+import { isPlaceholder } from "@/lib/placeholder";
 
 const copy = content.rootine;
 const labels = content.caseStudy.facts;
@@ -23,7 +24,7 @@ export function RootineHero({ project }: { project: RootineFacts }) {
     [labels.tools, project.tools.join(", ")],
     [labels.team, project.team],
     [labels.timeline, project.timeline],
-  ] as const;
+  ].filter(([, value]) => !isPlaceholder(value)); // hide [placeholders] until content.ts has them
 
   return (
     <header className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">

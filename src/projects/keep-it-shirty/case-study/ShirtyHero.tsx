@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { content } from "@/content";
 import { fill } from "@/lib/fill";
+import { isPlaceholder } from "@/lib/placeholder";
 import { HeartMark } from "../HeartMark";
 import { ShirtPlayground } from "../ShirtPlayground";
 import { EYEBROW } from "./styles";
@@ -9,12 +10,9 @@ const copy = content.shirty;
 
 /** Hero: heart mark, brand name, tagline, intro, fact chips and the shirt playground. */
 export function ShirtyHero({ brand, timeline }: { brand: string; timeline: string }) {
-  const chips = [
-    copy.chips.role,
-    copy.chips.tools,
-    copy.chips.team,
-    fill(copy.chips.timeline, { timeline }),
-  ];
+  const chips = [copy.chips.role, copy.chips.tools, copy.chips.team];
+  // The timeline chip waits until content.ts has real dates.
+  if (!isPlaceholder(timeline)) chips.push(fill(copy.chips.timeline, { timeline }));
   return (
     <header className="grid items-center gap-[34px] lg:grid-cols-2 lg:gap-[55px]">
       <div>

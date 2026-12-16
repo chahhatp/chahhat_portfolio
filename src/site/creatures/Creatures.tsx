@@ -5,7 +5,9 @@ import { createCreaturesRenderer } from "./creaturesScene";
 
 /**
  * Butterflies and fireflies flying across the whole page (spec §4b): one
- * fixed, click-through canvas above the content and below the cursor layer.
+ * fixed, click-through canvas. It sits above the sky, meadow and garden but
+ * below the home sections (z-10), so creatures roam behind the text cards,
+ * headings and the hero name instead of over them.
  * Recruiter mode pauses them, stops the petals and hides 70%.
  */
 export function Creatures() {
@@ -17,5 +19,5 @@ export function Creatures() {
     renderer.setThinned(recruiter);
   }, [renderer, recruiter]);
 
-  return <ArtCanvas renderer={renderer} still={recruiter} className="fixed inset-0 z-20" />;
+  return <ArtCanvas renderer={renderer} still={recruiter} className="fixed inset-0 z-[5]" />;
 }

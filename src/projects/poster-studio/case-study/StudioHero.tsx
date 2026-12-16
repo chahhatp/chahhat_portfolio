@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { content } from "@/content";
 import { GithubLink } from "@/site/caseStudy/GithubLink";
 import { EYEBROW } from "./styles";
+import { isPlaceholder } from "@/lib/placeholder";
 
 const copy = content.posterStudio;
 const labels = content.caseStudy.facts;
@@ -21,7 +22,7 @@ export function StudioHero({ project }: { project: StudioFacts }) {
     [labels.tools, project.tools.join(", ")],
     [labels.team, project.team],
     [labels.timeline, project.timeline],
-  ] as const;
+  ].filter(([, value]) => !isPlaceholder(value)); // hide [placeholders] until content.ts has them
 
   return (
     <header className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
