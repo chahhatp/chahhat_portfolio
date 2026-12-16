@@ -32,7 +32,7 @@ import {
 } from "./steering";
 
 export const POPULATION = {
-  desktop: { butterflies: 150, fireflies: 90 },
+  desktop: { butterflies: 100, fireflies: 90 }, // spec §4b said 150 butterflies; cut to 100
   phone: { butterflies: 60, fireflies: 40 },
 } as const satisfies Record<string, Population>;
 export interface Population {

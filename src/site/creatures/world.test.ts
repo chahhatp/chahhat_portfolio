@@ -54,7 +54,7 @@ const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.le
 describe("createWorld", () => {
   it("spawns the spec's population on desktop and phones", () => {
     const desktop = createWorld(WIDTH, HEIGHT, POPULATION.desktop);
-    expect(desktop.butterflies).toHaveLength(150);
+    expect(desktop.butterflies).toHaveLength(100);
     expect(desktop.fireflies).toHaveLength(90);
     const phone = createWorld(390, 8000, POPULATION.phone);
     expect(phone.butterflies).toHaveLength(60);
@@ -79,8 +79,8 @@ describe("createWorld", () => {
 
   it("gives every creature its own seed and timing", () => {
     const world = createWorld(WIDTH, HEIGHT, POPULATION.desktop);
-    expect(new Set(world.butterflies.map((b) => b.seed)).size).toBeGreaterThan(140);
-    expect(new Set(world.butterflies.map((b) => b.flapInterval)).size).toBe(150);
+    expect(new Set(world.butterflies.map((b) => b.seed)).size).toBeGreaterThan(90);
+    expect(new Set(world.butterflies.map((b) => b.flapInterval)).size).toBe(100);
   });
 });
 
@@ -283,7 +283,7 @@ describe("populationFor", () => {
 
   it("halves the population when cores or memory are low", () => {
     expect(populationFor(false, { cores: 4, memoryGb: 8 })).toEqual({
-      butterflies: 75,
+      butterflies: 50,
       fireflies: 45,
     });
     expect(populationFor(true, { cores: 8, memoryGb: 2 })).toEqual({
