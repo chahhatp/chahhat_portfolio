@@ -37,7 +37,6 @@ export function BagStep({ colour, size, headingRef, onBack, onCheckout }: BagSte
               size,
             })}
           </p>
-          <p className="text-sm">{copy.product.price}</p>
         </div>
       </div>
       <p className="mt-[13px] text-sm font-semibold">{copy.bag.perks}</p>

@@ -10,10 +10,6 @@ export const TITLE =
 /** White card with a forest outline and a 21px radius (spacing scale). */
 export const CARD = "rounded-[21px] border-2 border-foreground bg-card p-[21px] md:p-[34px]";
 
-/** Dashed grey photo slot for material that hasn't been shot yet. */
-export const SLOT =
-  "flex items-center justify-center rounded-[21px] border-2 border-dashed border-foreground bg-card p-[21px] text-center text-sm";
-
 export const SHIRTY_PAGER: ProjectPagerStyle = {
   rule: "border-t-[3px] border-dashed border-heart",
   previous: {

@@ -139,7 +139,6 @@ export const content = {
         },
       ],
       outcome: "20 self-installable integrations released to customers.",
-      learned: ["[1–3 lessons in your words]"],
     } satisfies WorkProject,
     {
       slug: "scheduled-integrations",
@@ -214,7 +213,6 @@ export const content = {
       ],
       outcome:
         "Customers schedule integrations in plain language, alongside manual and ERP-triggered runs.",
-      learned: ["[1–3 lessons in your words]"],
     } satisfies WorkProject,
     {
       slug: "integration-engine",
@@ -281,7 +279,6 @@ export const content = {
         },
       ],
       outcome: "~10,000 daily workflow executions, serving 20–30 customers after GA.",
-      learned: ["[1–3 lessons in your words]"],
     } satisfies WorkProject,
     // ---------- PERSONAL ----------
     {
@@ -301,15 +298,14 @@ export const content = {
       sections: [
         "Hero + 'View the code on GitHub'",
         "WORKING TOOL (the centrepiece): toolbar (file name poster-NNNN.png, Undo, Export PNG) + control panel (Pattern segmented: Golden dots / Waves / Tiles; Palette: Garden, Shirty, Rootine, Mono; Density slider 20–100; Seed with Shuffle; Title input max 22 chars with counter; 'Show golden-ratio guides' checkbox) + live A-ratio SVG poster printed with 'No. 0042 · pattern · palette'. Seeded RNG (mulberry32) so settings = poster. Undo stack for pattern/palette/seed. Export downloads a real PNG in the build.",
-        "Problem / research [placeholder] / goal",
-        "Two proto-personas (design student, developer), marked 'confirm with interviews'",
+        "Problem / goal",
+        "Two personas (design student, developer)",
         "Five design decisions: visible seed, five controls only, undo everything, live preview, guides on demand",
-        "Flow chips + wireframe slots + usability test table [placeholders]",
+        "Flow chips",
         "Design system: button (default/hover/focus/disabled), segmented control, text field (default/focus/limit), tokens",
         "Code: component tree + pure pattern functions, GitHub link",
-        "What I learned + prev (Integration Engine) / next (Keep It Shirty)",
+        "Prev (Integration Engine) / next (Keep It Shirty)",
       ],
-      learned: ["[...]"],
     },
     {
       slug: "ecommerce-brand",
@@ -344,17 +340,15 @@ export const content = {
         "Colour by the golden ratio: colour wheel showing the 137.5° steps, swatches, the 61.8/23.6/9/5.6 area bar, and the φ tint scale",
         "Type scale (16×φ) + Fibonacci spacing bars + voice",
         "Pick a moment (interactive): the same shirt restyles for office, café, airport, night out",
-        "The range: The Everyday, The Weekend, The Office + The Tote (photo slots)",
+        "The range: The Everyday, The Weekend, The Office + The Tote (shirt illustrations)",
         "Signatures: heart in the inseam, named after moments, doorstep returns",
-        "Packaging & social (photo slots)",
         "STOREFRONT UX (working): browser-frame shop with a progress stepper (Shirt → Bag → Address → Done). Product page: colour dots, size chips XS–XL plus a crossed-out sold-out XXL, 'Not sure? Find my size' finder (usual size + Relaxed / Extra roomy → our pick + 'Use M'), 'Add to bag' with an inline error pointing to the finder if no size, returns promise under the button. Bag: item, free shipping + returns, Keep shopping / Checkout. Address: guest checkout, 6-digit PIN code field with specific inline errors. Done: pink confirmation with the heart mark.",
-        "UX process: journey chips (reel → product → which size? → bag → guest checkout → doorstep), 4 decisions (size finder next to sizes, errors that help, no account wall, sold out not hidden), wireframe slots, usability test table [placeholders]",
+        "UX process: journey chips (reel → product → which size? → bag → guest checkout → doorstep), 4 decisions (size finder next to sizes, errors that help, no account wall, sold out not hidden)",
         "Store components: size chip (rest/selected/focus/sold out), primary button states, field error",
         "From brand to code: φ tokens snippet + 'View on GitHub' (storefront in React + TypeScript)",
         "What I learned (3 cards) + prev/next",
       ],
       assets: ["public/brand/heart-mark-*.svg", "real product photos when shot"],
-      learned: ["[...]"],
     },
     {
       slug: "plant-app",
@@ -378,15 +372,14 @@ export const content = {
         "Hero: 'Rootine', 'Water on time, every time.', chips + a WORKING PHONE PROTOTYPE",
         "Phone: Today list (thirsty plants first, Water button, progress bar), plant detail (moisture %, every / amount / light, tip, Water now), Add plant form (name required with inline error, interval 3/5/7/14 days), glass tab bar",
         "Problem / research / goal (dark glass cards)",
-        "User flow: nudge → Today list → water + tap → plant page, plus slots for sketches, wireframes, test notes",
+        "User flow: nudge → Today list → water + tap → plant page",
         "Visual system: 8 swatches (Moss, Leaf, Fern, Sage, Bark, Soil, Clay, Linen), the glass recipe, the readability rule, type",
         "Who it's for: two proto-personas (busy beginner, plant parent), marked 'confirm with interviews'",
-        "Design decisions: thirsty first, kind not guilty, one button per row, progress you can feel + usability test table [placeholders]",
+        "Design decisions: thirsty first, kind not guilty, one button per row, progress you can feel",
         "Components and states: the plant row in 4 states (thirsty / due / done / upcoming), Water button (default/pressed/focus), Done chip, name field with error",
         "Built, not just drawn: isThirsty() logic + .glass token, buttons 'View the code on GitHub' and 'Open the live prototype'",
-        "What I learned + prev (E-commerce brand) / next (Integrations Platform UI)",
+        "Prev (E-commerce brand) / next (Integrations Platform UI)",
       ],
-      learned: ["[...]"],
     },
   ],
   alsoBuilt: [
@@ -503,7 +496,6 @@ export const content = {
       problem: "The problem",
       whatIDid: "What I did",
       result: "Result",
-      learned: "What I learned",
     },
     facts: { role: "Role", timeline: "Timeline", team: "Team", tools: "Tools" },
     confidential: "Visuals are recreated to respect confidentiality.",
@@ -553,10 +545,6 @@ export const content = {
           body: "Tools for pattern art are either code editors or sliders with no limits. Designers bounce off the first; the second makes mush.",
         },
         {
-          title: "Research",
-          body: "[How many designers and developers you spoke to, and the 2–3 things they said most.]",
-        },
-        {
           title: "The goal",
           body: "A good-looking poster in under a minute, with only five controls and no wrong answers.",
         },
@@ -564,8 +552,6 @@ export const content = {
     },
     personas: {
       eyebrow: "Who it's for",
-      sketch: "Sketch",
-      note: "Proto-persona · [confirm with interviews]",
       items: [
         {
           name: "The design student",
@@ -604,7 +590,7 @@ export const content = {
       ],
     },
     flow: {
-      eyebrow: "Flow, wireframes, testing",
+      eyebrow: "User flow",
       label: "User flow",
       steps: [
         "Pick a pattern",
@@ -613,16 +599,6 @@ export const content = {
         "Add a title",
         "Export",
       ],
-      slots: ["Paper sketches", "Low-fi wireframes", "Figma iterations"],
-      table: {
-        caption: "Usability test results",
-        headers: ["Usability task", "Completed", "What I changed"],
-        rows: [
-          ["Make a poster you'd share", "[x / 5]", "[e.g. added Undo after testers lost a poster]"],
-          ["Get back to an earlier poster", "[x / 5]", "[...]"],
-          ["Export it", "[x / 5]", "[...]"],
-        ],
-      },
     },
     designSystem: {
       eyebrow: "Design system",
@@ -664,14 +640,6 @@ const rng = createRng(settings.seed); // mulberry32
 const shapes = PATTERNS[settings.pattern](
   { density, colors, box }, rng,
 ); // pure: same input, same poster`,
-    },
-    learned: {
-      eyebrow: "What I learned",
-      items: [
-        { title: "Limits make it creative", body: "[Your lesson]" },
-        { title: "Undo is a feature", body: "[Your lesson]" },
-        { title: "[Third lesson]", body: "[Your lesson]" },
-      ],
     },
   },
   // Rootine page copy, from the approved board (docs/designs/04-rootine-desktop.png).
@@ -715,7 +683,7 @@ const shapes = PATTERNS[settings.pattern](
       {
         eyebrow: "The problem",
         title: "Loose shirts, wrong cut",
-        body: "Women love the easy fit of a big shirt, but men's shirts aren't cut, coloured or sized for them. [Add what you found in research.]",
+        body: "Women love the easy fit of a big shirt, but men's shirts aren't cut, coloured or sized for them.",
       },
       {
         eyebrow: "The idea",
@@ -782,20 +750,20 @@ const shapes = PATTERNS[settings.pattern](
         {
           id: "chai",
           name: "The Chai Break",
-          when: "[time] · Café",
-          body: "[Describe how the shirt is styled for the café.]",
+          when: "4:30 PM · Café",
+          body: "Sleeves rolled, top button open, one side tucked into wide-leg jeans. The tote holds a book.",
         },
         {
           id: "checkout",
           name: "The Late Checkout",
-          when: "[time] · Airport",
-          body: "[Describe how the shirt is styled for the airport.]",
+          when: "11:00 AM · Airport",
+          body: "Worn open over a white tee with joggers. Roomy enough to nap in; the tote fits in the overhead bin.",
         },
         {
           id: "night",
           name: "The Night Out",
-          when: "[time] · Night out",
-          body: "[Describe how the shirt is styled for a night out.]",
+          when: "9:00 PM · Night out",
+          body: "Collar popped, knotted at the waist over a black skirt, gold hoops. The tote stays home tonight.",
         },
       ],
     },
@@ -805,23 +773,19 @@ const shapes = PATTERNS[settings.pattern](
       items: [
         {
           name: "The Everyday",
-          photo: "Everyday shirt photo",
           body: "Clean, relaxed shirts in colours men's shirts don't come in.",
         },
         {
           name: "The Weekend",
-          photo: "Weekend shirt photo",
           body: "Bolder colours and the pink stripe, cut a little longer.",
         },
         {
           name: "The Office",
-          photo: "Office shirt photo",
           body: "A crisper cut for work days, with an optional matching trouser.",
         },
         {
           name: "The Tote",
-          photo: "Tote bag photo",
-          body: "Canvas, roomy enough for a laptop and a spare shirt. [Add details]",
+          body: "Canvas, roomy enough for a laptop and a spare shirt.",
         },
       ],
     },
@@ -851,7 +815,6 @@ const shapes = PATTERNS[settings.pattern](
       product: {
         collection: "The Everyday",
         name: "The Chai Break",
-        price: "₹[price]",
         fabric: "100% cotton poplin",
         colour: "Colour: {colour}",
         colourLabel: "Colour",
@@ -937,16 +900,6 @@ const shapes = PATTERNS[settings.pattern](
           body: "Sold-out sizes stay visible but crossed out, so nobody wonders if their size exists.",
         },
       ],
-      slots: ["Store wireframes", "Mobile product page", "Usability test notes"],
-      table: {
-        caption: "Usability tests",
-        columns: ["Usability task", "Completed", "What I changed"],
-        rows: [
-          ["Find your size without help", "[x / 5]", "[...]"],
-          ["Buy a shirt as a guest", "[x / 5]", "[...]"],
-          ["Tell me the returns policy", "[x / 5]", "[...]"],
-        ],
-      },
     },
     components: {
       eyebrow: "Store components",
@@ -956,11 +909,6 @@ const shapes = PATTERNS[settings.pattern](
       buttonStates: ["Add to bag", "Hover", "Disabled"],
       fieldExample: "4110",
       fieldError: "PIN codes have 6 digits",
-    },
-    packaging: {
-      eyebrow: "Packaging & social",
-      title: "Unboxing, then Instagram",
-      slots: ["Shipping box", "Thank-you card", "Swing tag", "Launch post", "Reel cover"],
     },
     code: {
       eyebrow: "From brand to code",
@@ -1092,12 +1040,7 @@ const shapes = PATTERNS[settings.pattern](
       {
         eyebrow: "The problem",
         title: "Too much, too little",
-        body: "Every plant needs water on its own schedule. People forget some and drown others. [Add what your interviews found.]",
-      },
-      {
-        eyebrow: "Research",
-        title: "[5] plant owners",
-        body: "[How you found them, what you asked, and the 2–3 things you heard most.]",
+        body: "Every plant needs water on its own schedule. People forget some and drown others.",
       },
       {
         eyebrow: "The goal",
@@ -1114,12 +1057,9 @@ const shapes = PATTERNS[settings.pattern](
         { title: "Water + tap", note: "Schedule resets" },
         { title: "Plant page", note: "Moisture, light, tips" },
       ],
-      slots: ["Paper sketches", "Wireframes", "Usability test notes"],
     },
     personas: {
       eyebrow: "Who it's for",
-      sketch: "Sketch",
-      note: "Proto-persona · [confirm with interviews]",
       items: [
         {
           name: "The busy beginner",
@@ -1152,15 +1092,6 @@ const shapes = PATTERNS[settings.pattern](
           body: '"2 of 3 watered today" fills as you go. Finishing the list feels like a small win.',
         },
       ],
-      table: {
-        caption: "Usability test results",
-        headers: ["Usability task", "Completed", "What I changed"],
-        rows: [
-          ["Water everything that's due", "[x / 5]", "[...]"],
-          ["Find out how much light the fern needs", "[x / 5]", "[...]"],
-          ["Add a new plant", "[x / 5]", "[...]"],
-        ],
-      },
     },
     states: {
       eyebrow: "Components and states",
@@ -1211,14 +1142,6 @@ const shapes = PATTERNS[settings.pattern](
   backdrop-filter: blur(21px);
   border: 1px solid rgb(255 255 255 / 0.6);
 }`,
-    },
-    learned: {
-      eyebrow: "What I learned",
-      items: [
-        { title: "One job on the home screen", body: "[Your lesson]" },
-        { title: "Glass needs rules", body: "[Your lesson]" },
-        { title: "[Third lesson]", body: "[Your lesson]" },
-      ],
     },
   },
   // For absolute Open Graph image URLs once the site is live (spec §2b).

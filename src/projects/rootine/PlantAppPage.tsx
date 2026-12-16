@@ -13,7 +13,6 @@ import { CodeSection } from "./case-study/CodeSection";
 import { DecisionsSection } from "./case-study/DecisionsSection";
 import { FlowSection } from "./case-study/FlowSection";
 import { LeafBackground } from "./case-study/LeafBackground";
-import { LearnedSection } from "./case-study/LearnedSection";
 import { PersonasSection } from "./case-study/PersonasSection";
 import { ProblemSection } from "./case-study/ProblemSection";
 import { RootineHero } from "./case-study/RootineHero";
@@ -48,7 +47,6 @@ export default function PlantAppPage() {
         <StatesSection />
         <VisualSystemSection />
         <CodeSection />
-        <LearnedSection />
         <ProjectPager slug={SLUG} style={ROOTINE_PAGER} />
       </main>
       {/* Toasts only exist on the two prototype pages, so sonner ships in their lazy chunks. */}

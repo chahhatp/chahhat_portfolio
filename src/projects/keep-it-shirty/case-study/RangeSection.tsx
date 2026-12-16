@@ -1,15 +1,25 @@
 import { content } from "@/content";
 import { cn } from "@/lib/utils";
+import { Shirt } from "../Shirt";
+import type { ShirtLook } from "../Shirt";
 import { SectionHeading } from "./SectionHeading";
 
 const copy = content.shirty.range;
 
-/** Card grounds left to right: blush, a deeper tint, forest, white (photo slot tinted cream). */
+/** Card grounds left to right: blush, a deeper tint, forest, white (art panel tinted cream). */
 const TONES = [
   { card: "bg-blush", slot: "bg-card" },
   { card: "bg-tint-3", slot: "bg-card" },
-  { card: "bg-forest text-cream", slot: "bg-card text-forest" },
+  { card: "bg-forest text-cream", slot: "bg-card" },
   { card: "bg-card", slot: "bg-cream" },
+];
+
+/** The shirt drawn for each line of the range; the last card shows it with the tote. */
+const LOOKS: readonly ShirtLook[] = [
+  { colour: "heartPink" },
+  { colour: "pinkStripe" },
+  { colour: "cottonWhite", collarUp: true },
+  { colour: "blush", tote: true },
 ];
 
 export function RangeSection() {
@@ -24,11 +34,11 @@ export function RangeSection() {
           >
             <div
               className={cn(
-                "flex aspect-[4/5] items-center justify-center rounded-[13px] p-[13px] text-center text-sm",
+                "flex aspect-[4/5] items-center justify-center rounded-[13px] p-[13px]",
                 TONES[i].slot,
               )}
             >
-              {item.photo}
+              <Shirt {...LOOKS[i]} />
             </div>
             <h3 className="mt-[13px] font-heading text-[26px] font-bold">{item.name}</h3>
             <p className="mt-[8px] text-sm leading-relaxed">{item.body}</p>

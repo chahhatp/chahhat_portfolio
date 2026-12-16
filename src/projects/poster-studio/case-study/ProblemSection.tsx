@@ -5,12 +5,12 @@ import { STUDIO_CARD } from "./styles";
 
 const copy = content.posterStudio.problem;
 
-/** What I saw, research and the goal; the goal card is highlighted. */
+/** What I saw and the goal; the goal card is highlighted. */
 export function ProblemSection() {
   return (
     <section>
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} />
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2">
         {copy.cards.map((card, i) => (
           <li
             key={card.title}

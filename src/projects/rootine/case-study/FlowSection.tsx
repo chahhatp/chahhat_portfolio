@@ -1,11 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import { content } from "@/content";
 import { SectionHeading } from "./SectionHeading";
-import { GLASS_CARD } from "./styles";
 
 const copy = content.rootine.flow;
 
-/** Nudge → Today → water → plant page, then slots for sketches, wireframes and test notes. */
+/** Nudge → Today → water → plant page. */
 export function FlowSection() {
   const last = copy.steps.length - 1;
   return (
@@ -28,16 +27,6 @@ export function FlowSection() {
           </li>
         ))}
       </ol>
-      <ul className="mt-6 grid gap-5 md:grid-cols-3">
-        {copy.slots.map((slot) => (
-          <li
-            key={slot}
-            className={`${GLASS_CARD} flex aspect-[4/3] items-center justify-center border-dashed text-sm text-muted-foreground`}
-          >
-            {slot}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

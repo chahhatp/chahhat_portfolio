@@ -16,7 +16,6 @@ import { CodeSection } from "./case-study/CodeSection";
 import { DecisionsSection } from "./case-study/DecisionsSection";
 import { DesignSystemSection } from "./case-study/DesignSystemSection";
 import { FlowSection } from "./case-study/FlowSection";
-import { LearnedSection } from "./case-study/LearnedSection";
 import { PersonasSection } from "./case-study/PersonasSection";
 import { ProblemSection } from "./case-study/ProblemSection";
 import { StudioHero } from "./case-study/StudioHero";
@@ -50,7 +49,6 @@ export default function PosterStudioPage() {
         <FlowSection />
         <DesignSystemSection />
         <CodeSection />
-        <LearnedSection />
         <ProjectPager slug={SLUG} style={STUDIO_PAGER} />
       </main>
       {/* Toasts only exist on the two prototype pages, so sonner ships in their lazy chunks. */}

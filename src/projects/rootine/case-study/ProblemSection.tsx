@@ -1,11 +1,11 @@
 import { content } from "@/content";
 import { EYEBROW, GLASS_CARD } from "./styles";
 
-/** The problem, the research and the goal, as three dark glass cards. */
+/** The problem and the goal, as two dark glass cards. */
 export function ProblemSection() {
   return (
     <section aria-label={content.caseStudy.sections.problem}>
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2">
         {content.rootine.problem.map((card) => (
           <li key={card.eyebrow} className={GLASS_CARD}>
             <h2 className={EYEBROW}>{card.eyebrow}</h2>

@@ -32,9 +32,6 @@ export default function OfficeCaseStudy({ slug }: { slug: string }) {
       <CaseSection title={sections.result}>
         <p>{project.outcome}</p>
       </CaseSection>
-      <CaseSection title={sections.learned}>
-        <Bullets items={project.learned} />
-      </CaseSection>
     </CaseStudyLayout>
   );
 }

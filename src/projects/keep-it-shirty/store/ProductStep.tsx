@@ -68,9 +68,7 @@ export function ProductStep({
         >
           {copy.name}
         </h3>
-        <p className="mt-[13px] text-sm">
-          <span className="text-lg font-bold">{copy.price}</span> · {copy.fabric}
-        </p>
+        <p className="mt-[13px] text-sm">{copy.fabric}</p>
         <p id={`${id}-colour`} className="mt-[21px] text-sm font-semibold">
           {fill(copy.colour, { colour: colours[colour] })}
         </p>

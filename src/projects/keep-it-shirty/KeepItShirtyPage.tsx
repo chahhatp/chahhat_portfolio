@@ -15,7 +15,6 @@ import { ComponentsSection } from "./case-study/ComponentsSection";
 import { LearnedSection } from "./case-study/LearnedSection";
 import { MarkSection } from "./case-study/MarkSection";
 import { MomentsSection } from "./case-study/MomentsSection";
-import { PackagingSection } from "./case-study/PackagingSection";
 import { ProcessSection } from "./case-study/ProcessSection";
 import { RangeSection } from "./case-study/RangeSection";
 import { ShirtyHero } from "./case-study/ShirtyHero";
@@ -51,7 +50,6 @@ export default function KeepItShirtyPage() {
         <StoreSection />
         <ProcessSection />
         <ComponentsSection />
-        <PackagingSection />
         <CodeSection />
         <LearnedSection />
         <ProjectPager slug={SHIRTY_SLUG} style={SHIRTY_PAGER} />

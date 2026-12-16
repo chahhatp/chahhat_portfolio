@@ -104,5 +104,4 @@ export interface WorkProject {
   readonly whatIDid: readonly string[];
   readonly visuals: readonly OfficeVisual[];
   readonly outcome: string;
-  readonly learned: readonly string[];
 }

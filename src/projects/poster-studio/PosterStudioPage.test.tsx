@@ -74,13 +74,13 @@ describe("Poster Studio page", () => {
     expect(within(frame).getByText("poster-0007.png")).toBeInTheDocument();
   });
 
-  it("shows the case-study sections and the usability table", async () => {
+  it("shows the case-study sections and the user flow", async () => {
     await renderPage();
     for (const title of [copy.problem.title, copy.decisions.title, copy.designSystem.title]) {
       expect(screen.getByRole("heading", { level: 2, name: title })).toBeInTheDocument();
     }
-    const table = screen.getByRole("table", { name: copy.flow.table.caption });
-    expect(within(table).getAllByRole("row")).toHaveLength(copy.flow.table.rows.length + 1);
+    const flow = screen.getByRole("list", { name: copy.flow.label });
+    expect(within(flow).getAllByRole("listitem")).toHaveLength(copy.flow.steps.length);
   });
 
   it("links to the neighbouring projects and back to all work", async () => {

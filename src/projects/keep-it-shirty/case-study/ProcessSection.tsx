@@ -1,16 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { content } from "@/content";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./SectionHeading";
-import { CARD, SLOT } from "./styles";
+import { CARD } from "./styles";
 
 const copy = content.shirty.process;
 
@@ -44,39 +36,6 @@ export function ProcessSection() {
           </li>
         ))}
       </ul>
-      <ul className="mt-[21px] grid gap-[21px] md:grid-cols-3">
-        {copy.slots.map((slot) => (
-          <li key={slot} className={cn(SLOT, "min-h-[233px]")}>
-            {slot}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-[21px] overflow-x-auto rounded-[21px] border-2 border-foreground bg-card">
-        <Table>
-          <caption className="sr-only">{copy.table.caption}</caption>
-          <TableHeader className="bg-blush">
-            <TableRow className="border-tint-3">
-              {copy.table.columns.map((col) => (
-                <TableHead
-                  key={col}
-                  className="h-auto px-[21px] py-[13px] font-semibold text-foreground"
-                >
-                  {col}
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {copy.table.rows.map(([task, done, changed]) => (
-              <TableRow key={task} className="border-tint-3">
-                <TableCell className="px-[21px] py-[13px]">{task}</TableCell>
-                <TableCell className="px-[21px] py-[13px]">{done}</TableCell>
-                <TableCell className="px-[21px] py-[13px]">{changed}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
     </section>
   );
 }
