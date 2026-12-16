@@ -90,9 +90,11 @@ describe("Poster Studio page", () => {
       "href",
       "/work/integration-engine",
     );
-    expect(within(pager).getByRole("link", { name: "Keep It Shirty" })).toHaveAttribute(
+    // Keep It Shirty is hidden for now, so next skips to the plant-care app.
+    expect(within(pager).queryByRole("link", { name: "Keep It Shirty" })).toBeNull();
+    expect(within(pager).getByRole("link", { name: "Plant-care app concept" })).toHaveAttribute(
       "href",
-      "/projects/ecommerce-brand",
+      "/projects/plant-app",
     );
     expect(within(pager).getByRole("link", { name: content.caseStudy.backToAll })).toHaveAttribute(
       "href",

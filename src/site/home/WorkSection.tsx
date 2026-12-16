@@ -1,13 +1,11 @@
 import { content } from "@/content";
+import { LISTED_PROJECTS } from "@/site/caseStudy/listedProjects";
 import { HomeSection } from "./HomeSection";
 import { CARD_TONES } from "./homeStyles";
 import { ProjectCard } from "./ProjectCard";
 
 type Group = keyof typeof content.home.groups;
 const GROUPS: readonly Group[] = ["work", "personal"];
-
-/** Projects shown on the home grid; `home.hiddenProjects` keeps a case study off it for now. */
-const shown = content.projects.filter((p) => !content.home.hiddenProjects.includes(p.slug));
 
 /** Spec §2 item 5: "Office projects" and "Personal projects", then "Also built". */
 export function WorkSection() {
@@ -17,7 +15,7 @@ export function WorkSection() {
         {content.home.workSubtitle}
       </p>
       {GROUPS.map((group, groupIndex) => {
-        const projects = shown.filter((p) => p.group === group);
+        const projects = LISTED_PROJECTS.filter((p) => p.group === group);
         const copy = content.home.groups[group];
         return (
           <section key={group} aria-labelledby={`${group}-projects`} className="mb-10">

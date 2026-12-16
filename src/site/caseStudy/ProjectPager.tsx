@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { content } from "@/content";
 import { cn } from "@/lib/utils";
 import { neighbours } from "@/site/caseStudy/caseStudyNav";
+import { pagerProjects } from "@/site/caseStudy/listedProjects";
 import { SECTION_IDS } from "@/site/sections";
 
 const copy = content.caseStudy;
@@ -24,7 +25,7 @@ export interface ProjectPagerStyle {
 
 /** Previous / Back to all work / Next for a personal project, styled by its theme (spec §2b). */
 export function ProjectPager({ slug, style }: { slug: string; style: ProjectPagerStyle }) {
-  const { previous, next } = neighbours(content.projects, slug);
+  const { previous, next } = neighbours(pagerProjects(slug), slug);
   return (
     <nav
       aria-label={copy.pagerLabel}

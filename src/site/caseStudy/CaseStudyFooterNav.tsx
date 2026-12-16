@@ -3,12 +3,13 @@ import { Button } from "@/components/ui/button";
 import { content } from "@/content";
 import { SECTION_IDS } from "@/site/sections";
 import { neighbours } from "./caseStudyNav";
+import { pagerProjects } from "./listedProjects";
 
 const copy = content.caseStudy;
 
 /** "← Previous project / Next project →" plus "Back to all work" (spec §2b). */
 export function CaseStudyFooterNav({ slug }: { slug: string }) {
-  const { previous, next } = neighbours(content.projects, slug);
+  const { previous, next } = neighbours(pagerProjects(slug), slug);
   return (
     <nav aria-label={copy.pagerLabel} className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
