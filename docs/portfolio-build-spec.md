@@ -97,7 +97,7 @@ The canvas background is fixed full-screen behind the content. What it draws dep
      - Hard pixel shadow `6px 6px 0 #3B82C4` + faint "ground" shadow `0 34px 0 rgba(43,45,66,0.10)`.
      - **Floats in the air:** slow bob (translateY ±8 px, ~4 s ease-in-out loop) with a tiny 1° tilt. The faint shadow shrinks or grows opposite to the bob.
    - Tagline: `Senior full-stack developer · Design-led, from Figma to production` (white, Space Mono Bold 20 px (`md:text-xl`), shadow `2px 2px 0 #3B82C4`).
-   - Buttons: **View my work** (pink `#FF5FA2`, white text) and **Résumé** (white). Both have a 4 px `#2B2D42` border and a hard `4px 4px 0 #2B2D42` shadow. On press, the button moves 4 px down and right and the shadow disappears.
+   - Button: **View my work** (pink `#FF5FA2`, white text). The résumé lives only in the top nav and sticky bar. It has a 4 px `#2B2D42` border and a hard `4px 4px 0 #2B2D42` shadow. On press, the button moves 4 px down and right and the shadow disappears.
 3. **About**: cream card (`#FFF8F0`, 4 px border, `8px 8px 0` hard shadow). Left: heading + 2 short paragraphs. Right: a "Quick facts" box (`#DFF1FF`) with Based in, Education, and "Open to: full-stack & graphic design roles".
 4. **Skills**: white heading with shadow `#B9607A`. Three cream cards side by side:
    - **Full-stack**: tag chips in `#BFE6FF`.
@@ -116,7 +116,7 @@ The canvas background is fixed full-screen behind the content. What it draws dep
    - **Show the design side of engineering work**: wherever possible, case studies include the UX thinking (user problem, flows, before/after screens, wireframes or sketches), not just the tech stack.
    - **Case study pages**: see section 2b.
 6. **Experience**: 3-column row of cards (`rgba(20,22,52,0.85)`, 3 px border `#5B6BC9`) showing Role, Company and Dates.
-7. **Contact**: centred dark card (`rgba(10,11,28,0.88)`, 4 px border `#FFE95C`). Heading **"Let's build something"** in `#FFF7A8`, email, and buttons: LinkedIn, Résumé (`#FFF7A8` background, dark text). No GitHub button for now.
+7. **Contact**: centred dark card (`rgba(10,11,28,0.88)`, 4 px border `#FFE95C`). Heading **"Let's build something"** in `#FFF7A8`, email, and buttons: LinkedIn and GitHub (`#FFF7A8` background, dark text). No Résumé button here: it is in the top nav and sticky bar.
 8. **"How I built this"**: a small link in the footer ("How I built this ✦" with a pixel icon) that opens a short panel. It's a quick proof of engineering skill for technical recruiters, so keep it to 5–6 bullet points plus a GitHub link to the site's source:
    - Vite + TypeScript, no framework, ~X KB of JS (fill in the real number at build time)
    - All art drawn procedurally on `<canvas>` from hand-made sprite maps, with no image assets
@@ -177,7 +177,7 @@ Design mobile-first with Tailwind breakpoints (`sm` 640, `md` 768, `lg` 1024, `x
 
 **Home (390 px reference)**
 - **Nav**: logo badge + Résumé button + a menu button that opens a shadcn **Sheet** with the links. The sticky pill bar after the hero shows Work · Résumé · Email.
-- **Hero**: name on two lines (`Chahhat` / `Pandit`, 60 px Pixelify (`text-6xl`), same white + shadow + float). Tagline below. "View my work" and "Résumé" become full-width stacked pixel buttons, with "Skip to work »" under them.
+- **Hero**: name on two lines (`Chahhat` / `Pandit`, 60 px Pixelify (`text-6xl`), same white + shadow + float). Tagline below. "View my work" becomes a full-width pixel button, with "Skip to work »" under them.
 - **Art scale**: 1 art pixel = **3 screen px** on phones (4 on desktop), so the meadow, sprites and stars stay crisp but not huge.
 - **Sky by scroll fraction**: phone pages are much taller, so the sky is mapped to scroll progress (0 → 1), not to fixed pixel positions. Day at the top, night at the bottom, on any screen.
 - **Creatures**: 60 butterflies + 40 fireflies. **No custom cursor on touch**: a tap makes nearby butterflies and fireflies scatter, with a small pixel ripple where you tapped.

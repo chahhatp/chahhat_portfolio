@@ -483,7 +483,7 @@ export const content = {
   nav: {
     home: "Chahhat Pandit, home",
     links: { about: "About", skills: "Skills", work: "Work", contact: "Contact" },
-    resume: "Résumé",
+    resume: "Resume",
     email: "Email",
     menu: "Menu",
     menuTitle: "Sections",

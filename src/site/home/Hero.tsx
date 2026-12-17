@@ -1,7 +1,5 @@
-import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { content } from "@/content";
-import { assetUrl } from "@/lib/assetUrl";
 import { AVOID_MARKER } from "@/site/creatures/markers";
 import { MeadowCanvas } from "@/site/meadow/MeadowCanvas";
 import { sectionHref } from "@/site/nav/navTargets";
@@ -53,16 +51,6 @@ export function Hero() {
         <div className="mt-8 flex w-full max-w-sm flex-col gap-4 sm:w-auto sm:max-w-none sm:flex-row">
           <Button asChild variant="pixel" className="font-heading text-base">
             <a href={sectionHref("work")}>{content.home.viewWork}</a>
-          </Button>
-          <Button
-            asChild
-            variant="pixel"
-            className="bg-card font-heading text-base hover:bg-card/90"
-          >
-            <a href={assetUrl(content.resumeUrl)} download>
-              <Download aria-hidden="true" />
-              {content.nav.resume}
-            </a>
           </Button>
         </div>
         <div {...AVOID_MARKER}>
