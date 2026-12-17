@@ -2,7 +2,6 @@ import { Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { content } from "@/content";
 import { CaseSection, CaseStudyLayout } from "@/site/caseStudy/CaseStudyLayout";
-import { GithubLink } from "@/site/caseStudy/GithubLink";
 
 const SLUG = "city-light";
 const copy = content.cityLight;
@@ -17,7 +16,7 @@ function Bullets({ items }: { items: readonly string[] }) {
   );
 }
 
-/** /projects/city-light: what the game is, how to play, how it's built, and the live link. */
+/** /projects/city-light: what the game is, how to play, how it's built, and the live link. The source is private, so there is no code link. */
 export default function CityLightPage() {
   const project = content.projects.find((p) => p.slug === SLUG);
   const coverAlt = project?.coverAlt;
@@ -29,19 +28,13 @@ export default function CityLightPage() {
       <CaseSection title={copy.sections.game}>
         <p className="font-heading text-xl italic">{copy.tagline}</p>
         <p>{copy.premise}</p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="flex flex-col sm:flex-row">
           <Button asChild variant="pixel" className="min-h-11 font-heading text-base">
             <a href={copy.playUrl} target="_blank" rel="noreferrer">
               <Gamepad2 aria-hidden="true" />
               {copy.playLabel}
             </a>
           </Button>
-          <GithubLink
-            label={copy.codeLabel}
-            url={copy.codeUrl}
-            variant="pixel"
-            buttonClassName="bg-card font-heading text-base hover:bg-card/90"
-          />
         </div>
       </CaseSection>
       <CaseSection title={copy.sections.goal}>

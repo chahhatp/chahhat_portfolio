@@ -27,15 +27,13 @@ describe("City Light page", () => {
     }
   });
 
-  it("links to the live game and the code, each in a new tab", async () => {
+  it("links to the live game in a new tab, and not to the private source", async () => {
     await renderPage();
     const play = screen.getByRole("link", { name: copy.playLabel });
     expect(play).toHaveAttribute("href", copy.playUrl);
     expect(play).toHaveAttribute("target", "_blank");
-    expect(screen.getByRole("link", { name: copy.codeLabel })).toHaveAttribute(
-      "href",
-      copy.codeUrl,
-    );
+    const links = screen.getAllByRole("link").map((link) => link.getAttribute("href") ?? "");
+    expect(links.some((href) => href.includes("github.com/chahhatp/city-light"))).toBe(false);
   });
 
   it("lists every control", async () => {

@@ -385,7 +385,7 @@ export const content = {
       ],
     },
     {
-      // A browser game with its own repo and live build (github.com/chahhatp/city-light).
+      // A browser game with its own (private) repo and a public live build.
       slug: "city-light",
       route: "/projects/city-light",
       group: "personal",
@@ -1178,13 +1178,11 @@ const shapes = PATTERNS[settings.pattern](
   },
   // For absolute Open Graph image URLs once the site is live (spec §2b).
   siteUrl: "https://chahhatp.github.io/chahhat_portfolio/",
-  // City Light page copy, from the game's README (github.com/chahhatp/city-light).
+  // City Light page copy, from the game's README. The source is private: no code link.
   cityLight: {
     tagline: "When light dies, something awakens.",
     playLabel: "Play the game",
     playUrl: "https://chahhatp.github.io/city-light/",
-    codeLabel: "View the code on GitHub",
-    codeUrl: "https://github.com/chahhatp/city-light",
     sections: {
       game: "The game",
       goal: "How to play",
